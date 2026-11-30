@@ -84,7 +84,7 @@ for (const p of projects) {
   if (p.image && !existsSync(join(ROOT, p.image.slice(1)))) fail(`project ${p.slug}`, `missing image ${p.image}`);
 }
 for (const c of P.cvFiles) if (!existsSync(join(ROOT, c.file.slice(1)))) fail("cv", `missing ${c.file} (run npm run assets)`);
-for (const f of ["sitemap.xml", "robots.txt", "CNAME", "assets/js/chat-knowledge.js", "worker/knowledge.js", "assets/img/og.jpg"]) if (!existsSync(join(ROOT, f))) fail(f, "missing");
+for (const f of ["sitemap.xml", "robots.txt", "CNAME", "assets/js/chat-data.js", "knowledge/profile.md", "knowledge/personality.md", "worker/knowledge.js", "assets/img/og.jpg"]) if (!existsSync(join(ROOT, f))) fail(f, "missing");
 
 if (process.argv.includes("--external")) {
   for (const url of externals) {

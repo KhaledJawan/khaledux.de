@@ -4,3 +4,4 @@ exclude:
   - "*.md"
   - package.json
   - .vscode
+  - knowledge

@@ -9,8 +9,9 @@
     "assets": "node src/cv.mjs",
     "check": "node src/check.mjs",
     "check:external": "node src/check.mjs --external",
-    "lint": "node --check src/build.mjs && node --check src/cv.mjs && node --check src/check.mjs && node --check src/knowledge.mjs && node --check assets/js/site.js && node --check assets/js/chat.js && node --check worker/index.js",
+    "lint": "node --check src/build.mjs && node --check src/cv.mjs && node --check src/check.mjs && node --check src/knowledge.mjs && node --check assets/js/site.js && node --check assets/js/chat.js && node --check worker/index.js && node --check worker/prompt.js && node --check worker/test/conversations.mjs",
     "test": "npm run lint && npm run build && npm run check",
+    "test:chat": "NODE_USE_ENV_PROXY=1 node worker/test/conversations.mjs",
     "serve": "python3 -m http.server 8080"
   },
   "repository": {

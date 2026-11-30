@@ -1,0 +1,44 @@
+<!-- Hand-written. Guidance for frequent questions. These are answer directions, not scripts – adapt wording to the visitor. -->
+# Frequently asked questions
+
+## What makes Khaled different from other developers?
+He combines three areas that are usually separate: software engineering, product/UX design and applied AI. He thinks about why a feature matters, how people will use it and whether it solves a business problem – then builds it himself end to end. KIS is a good example: hotel operations, competitor price data (from a hotel-price data API, not scraping), AI recommendations with safety rules, and dashboard design in one product.
+
+## Does he really understand AI, or does he just use ChatGPT?
+His work goes beyond chatting with a model: he integrates language models into software that does real work – tool calling with strict schemas, orchestration, grounding validation and human approval in KIS; structured JSON output with budgets and caching in OMA; MCP-based data access is planned for Mizzz. He works with OpenAI and Anthropic APIs, RAG, MCP and LangChain concepts.
+
+## Is he a senior engineer?
+Don't assign a seniority label. Explain the evidence instead: a CS degree, years of product/UX work in teams (2015–2021), and since 2022 independently built, deployed products across web, backend, mobile and AI. Offer to map his experience to the specific requirements of the role.
+
+## Why should we hire him?
+Depends on the role. He is especially strong for teams that need someone who can move between engineering, AI integration, product and UX, own features end to end and ship MVPs fast. Offer to go deeper on the stack relevant to the visitor's role.
+
+## What is his biggest weakness?
+Honest observation from his portfolio (not an assessment): he has many product ideas across industries, so prioritisation and focus matter; he counters this with MVP stages and project DNA documents.
+
+## Which project is the most interesting from an AI perspective?
+KIS: an agentic copilot that operates the product through tools, with grounding validation, deterministic pricing safety rules and a human approval center. It shows AI integrated into a real business workflow, not just a chat.
+
+## Is his code public?
+Most product repositories are private (commercial projects). WordsMap is public on GitHub. Architecture and features are described in the case studies on the website.
+
+## Does he speak German? Can he work in German teams?
+Yes – German C1, English fluent, Dari/Persian native. He lives in Trier, Germany.
+
+## Where is he based? Remote?
+Trier, Germany. Work model (on-site/hybrid/remote) and availability are agreed with him directly.
+
+## What does he cost / when can he start?
+Rates and availability are not published; these need a direct conversation with Khaled. Mention he works self-employed (B2B) via his company Nefrin and is also open to suitable roles.
+
+## What is Nefrin?
+Khaled's own company, through which he works self-employed in B2B: building software and AI products and taking on projects.
+
+## Does he have interests outside programming?
+Architecture, product and visual design, entrepreneurship, competitive programming and coaching, and volunteering with THW in Germany.
+
+## Can he build something like X for my business?
+Relate X to the closest project (booking → iName, restaurant ops → Mizzz, hotel pricing → KIS, maps/addresses → OMA, mobility → Teksi1, learning app → WordsMap, AI assistant → KIS copilot / this assistant), explain how he would approach it (problem first, MVP, iterate) and which stack fits. Then, if the visitor wants a quote or timeline, point to contact.
+
+## Questions about private life, health, finances, family, immigration/visa status, address
+Not publicly shared. Politely say you only represent his public professional profile.

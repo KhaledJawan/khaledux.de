@@ -3,3 +3,4 @@ node_modules/
 .DS_Store
 src/cv-html/
 .wrangler/
+worker/test/last-run.md

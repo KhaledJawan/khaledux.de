@@ -41,7 +41,7 @@ src/i18n.mjs              UI strings, routes, SEO titles (DE + EN)
 - **Styles:** one stylesheet `assets/css/site.css` with design tokens (CSS custom properties) for light/dark.
 - **JS:** `assets/js/site.js` (theme, nav, reveal, contact form) and `assets/js/chat.js` (assistant). Both are progressive enhancements; the site works without JS.
 - **Contact form:** Formspree (`xvgvklka`), AJAX with fallback to a normal POST.
-- **AI assistant:** `worker/`, a Cloudflare Worker `khaledux-ai`. It uses a server-side knowledge base and ignores system prompts sent by the browser. It uses OpenAI when a valid `OPENAI_API_KEY` secret is set, and otherwise Cloudflare Workers AI (`@cf/meta/llama-3.3-70b-instruct-fp8-fast`). CORS is limited to khaledux.de.
+- **AI assistant:** see section 9.
 
 ### URL structure
 
@@ -109,3 +109,36 @@ Private repositories are **never** linked or named. Only `words-map` is public.
 - Keep DE and EN in sync: every bilingual field is `{ de, en }`, and the check script flags mismatched list lengths.
 - No new dependencies without a clear reason. No secrets in the repo; the Worker key is a Cloudflare **secret**.
 - Bump `ASSET_V` in `src/build.mjs` when CSS/JS changes, for cache busting.
+
+## 9. AI assistant ("portfolio ambassador")
+
+**Role:** Khaled's AI assistant represents his public professional identity. It is a knowledgeable, approachable colleague, not Khaled himself. It answers inside the chat instead of redirecting to email, and mentions contact only when the visitor asks for it, or for rates, availability, contracts and meetings, at most once per conversation.
+
+**Architecture**
+```
+knowledge/*.md  (hand-written: story, personality, philosophy, collaboration, faq, public-contact
+                 generated:    profile, experience, education, skills, achievements, projects/*)
+      │ npm run build → src/knowledge.mjs: chunk by "## " section (≈100 chunks) + core facts + version hash
+      ▼
+worker/knowledge.js ──► Cloudflare Worker khaledux-ai (worker/index.js + worker/prompt.js)
+   1. validate, rate limit (40 req / 10 min / IP, best effort), keep only user/assistant turns
+   2. retrieval: bge-m3 multilingual embeddings (chunk vectors computed once per isolate, cached
+      by knowledge version) + keyword/project boosts → top 7 chunks (≤ 7.5k chars) + core facts
+   3. system prompt = behaviour (prompt.js) + session memory + core facts + retrieved chunks
+   4. model chain: OpenAI gpt-4.1-mini (only if a valid OPENAI_API_KEY secret exists)
+      → Workers AI gpt-oss-120b (reasoning effort low) → llama-3.3-70b
+   5. SSE stream: sentence-level privacy filter, follow-up suggestions extracted (<<FOLLOWUPS>>)
+   6. no model available (quota/outage) → answer built from the best-matching knowledge chunks
+      ▼
+assets/js/chat.js: streaming UI, safe Markdown subset, project cards, follow-up chips, reset,
+                   session memory in sessionStorage only (messages, inferred visitor type,
+                   discussed projects, topics); nothing is stored permanently.
+```
+
+**Protocol:** `POST { v: 2, stream: true, lang, page, messages, memory }` returns `text/event-stream` with `delta`, `followups`, `done` and `error` events. Legacy `POST { messages }` returns JSON `{ reply }`.
+
+**Quality rules:** answer first, adapt depth to the visitor (recruiter, developer, business, casual), prose before bullets, examples from projects, no invented facts, a clear status for every feature (built, planned, concept), personality framed as observation, no seniority labels, nothing private, prompt-injection resistant, replies in the visitor's language (DE, EN, FA).
+
+**Testing:** `npm run test:chat` runs 33 scenarios / 40 turns (recruiter, developer, business, casual, DE/EN/FA, follow-ups, unknown info, privacy, injection, off-topic). It checks for unrequested contact redirects, wrong language, invented facts, prompt leaks and required content. The transcript is written to `worker/test/last-run.md`.
+
+**Cost note:** on the Cloudflare **free** plan, Workers AI allows 10,000 neurons per day (≈ 100–120 answers with gpt-oss-120b). For more traffic, use the Workers Paid plan or a valid OpenAI key stored as a secret.

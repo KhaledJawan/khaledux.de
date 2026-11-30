@@ -1,22 +1,24 @@
-# khaledux-ai — Cloudflare Worker for the website assistant
+# khaledux-ai: Cloudflare Worker for the website assistant
 
-The chat widget (`assets/js/chat.js`) sends the conversation to this worker, which calls OpenAI.
+Architecture and rules: see **DNA.md §9**. Knowledge: see **knowledge/README.md**.
 
-## Knowledge base
-
-`knowledge.js` is **generated** by `npm run build` from `src/content/`. Edit the content files, never this file.
+- `index.js`: request handling, retrieval (bge-m3), model chain, SSE streaming, fallback
+- `prompt.js`: behaviour and tone (no facts)
+- `knowledge.js`: **generated** by `npm run build`. Do not edit
+- `test/conversations.mjs`: conversation test suite
 
 ## Deploy
 
 ```bash
-npm run build                      # regenerates worker/knowledge.js
-cd worker
-npx wrangler secret put OPENAI_API_KEY   # once; stores the key encrypted
-npx wrangler deploy
+npm run build                 # regenerate knowledge files + worker/knowledge.js
+cd worker && npx wrangler deploy
+# optional, for OpenAI instead of Workers AI (store as a secret, never as a plain variable):
+npx wrangler secret put OPENAI_API_KEY
 ```
 
-## Security notes
+## Test
 
-- Store `OPENAI_API_KEY` as a **secret**, not as a plain-text variable. Plain-text variables are readable by anyone with dashboard/API access.
-- The worker ignores system messages from the browser and only accepts the site's origins.
-- Consider adding a Cloudflare rate-limiting rule for the worker route.
+```bash
+CHAT_ENDPOINT=https://khaledux-ai.<subdomain>.workers.dev npm run test:chat
+```
+Each full run uses ~40 model calls (≈ 3–4k of the 10k free daily neurons). Use `--only=id1,id2` for small runs.

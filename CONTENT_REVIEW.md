@@ -45,6 +45,16 @@ Legend: ✅ verified · ⚠️ needs confirmation · ❌ contradicts the evidenc
 | KabulTehran | **Concept** | A domain for it seems to exist; no live site was checked. | ⚠️ Is it live or in development? |
 | Awaza | **Concept** | No evidence found. | ⚠️ Any details (status, stack, link)? |
 
+## AI assistant knowledge (knowledge/*.md)
+
+| Item | Question |
+|---|---|
+| Persian spelling of your name | ⚠️ The assistant writes **خالد محبی** in Persian answers. Is that correct? |
+| Architecture studies | ⚠️ The assistant says you "studied architecture before switching to computer science" (from your brief), without place or dates. Should it add details? |
+| Personality, philosophy, weakness | ✅ From your brief; framed as observations. Please read `knowledge/personality.md` and `knowledge/philosophy.md` once. |
+| Mizzz + MCP | ⚠️ Your example answer says Mizzz "involves MCP-based access". The code has no MCP server yet, so the assistant calls it **planned**. Tell me when it is built. |
+| ICPC national win, Avitech | ⚠️ Still without year or details (see above). The assistant mentions them without details. |
+
 ## Removed from the old site (kept in `profile.mjs` or git history)
 
 - **Testimonials** (Saifuddin Sepehr, Sanzar Kakar, Said Jawad Saidi) are stored in `profile.mjs` with `verified: false` and **not shown**. Please confirm the wording and permission to publish. The fourth testimonial ("Natalie Luckner, THW") was **removed**: its text was template copy ("Her attention to detail… she designed…") and did not match the person.
