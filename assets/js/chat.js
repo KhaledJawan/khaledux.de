@@ -1,7 +1,8 @@
 // khaledux.de — AI assistant widget ("portfolio ambassador").
 // Streams answers from the Cloudflare Worker in /worker (protocol v2, SSE).
-// Session memory lives in sessionStorage only (cleared when the tab closes);
-// nothing about the visitor is stored permanently.
+// The conversation is kept in the visitor's own browser (localStorage) for 7 days, so it survives
+// closing the chat, new tabs and later visits. It is never stored on a server; "New conversation"
+// clears it immediately.
 (function () {
   "use strict";
   var ENDPOINT = "https://khaledux-ai.khaled-moheby.workers.dev";
@@ -9,6 +10,7 @@
   var MAX_HISTORY = 16;
   var MAX_INPUT = 1000;
   var STORE_KEY = "kh-chat-v2";
+  var TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
   var mount = document.getElementById("chat-root");
   if (!mount) return;
@@ -22,9 +24,22 @@
   var busy = false;
   function fresh() { return { messages: [], memory: { persona: "unknown", projects: [], interests: [] }, cards: [] }; }
   function load() {
-    try { var s = JSON.parse(sessionStorage.getItem(STORE_KEY) || "null"); return s && Array.isArray(s.messages) ? s : null; } catch (e) { return null; }
+    try {
+      var raw = localStorage.getItem(STORE_KEY) || sessionStorage.getItem(STORE_KEY);
+      var s = JSON.parse(raw || "null");
+      if (!s || !Array.isArray(s.messages)) return null;
+      if (s.savedAt && Date.now() - s.savedAt > TTL_MS) { localStorage.removeItem(STORE_KEY); return null; }
+      return s;
+    } catch (e) { return null; }
   }
-  function save() { try { sessionStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} }
+  function save() {
+    try {
+      state.savedAt = Date.now();
+      if (state.messages.length) localStorage.setItem(STORE_KEY, JSON.stringify(state));
+      else localStorage.removeItem(STORE_KEY);
+      sessionStorage.removeItem(STORE_KEY);
+    } catch (e) {}
+  }
 
   // Lightweight, local inference of who is asking (never sent anywhere except as a hint).
   var PERSONAS = [

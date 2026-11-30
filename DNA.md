@@ -132,8 +132,8 @@ worker/knowledge.js ──► Cloudflare Worker khaledux-ai (worker/index.js + w
    6. no model available (quota/outage) → worker/offline.js builds a complete answer from structured DATA in the visitor's language (intents: projects, single project, AI, skills, experience, education, languages, contact, CV, rates, person, greeting)
       ▼
 assets/js/chat.js: streaming UI, safe Markdown subset, project cards, follow-up chips, reset,
-                   session memory in sessionStorage only (messages, inferred visitor type,
-                   discussed projects, topics); nothing is stored permanently.
+                   conversation memory in the visitor's own browser (localStorage, 7-day expiry:
+                   messages, inferred visitor type, discussed projects, topics); never stored on a server.
 ```
 
 **Protocol:** `POST { v: 2, stream: true, lang, page, messages, memory }` returns `text/event-stream` with `delta`, `followups`, `done` and `error` events. Legacy `POST { messages }` returns JSON `{ reply }`.
