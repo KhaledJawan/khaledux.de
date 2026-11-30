@@ -26,3 +26,8 @@ CHAT_ENDPOINT=https://khaledux-ai.<subdomain>.workers.dev npm run test:chat
 Each full run uses ~40 model calls (≈ 3–4k of the 10k free daily neurons). Use `--only=id1,id2` for small runs.
 
 When deploying through the Cloudflare API instead of wrangler, include `"keep_bindings": ["secret_text"]` in the upload metadata so the OpenAI secret is not removed.
+
+## Optional private greetings
+
+`SECRET_GREETINGS` (Cloudflare secret, not in this repository) can hold personal greetings as JSON:
+`[{"names": ["…"], "replies": {"en": "…", "de": "…", "fa": "…"}}]`. A greeting is shown only when a visitor asks whether the assistant knows them **and** says one of the names. Deploys via the API keep it (`keep_bindings: ["secret_text"]`).

@@ -331,6 +331,31 @@ function streamAnswer(env, messages, sources, fallback, replyLangFor) {
   return readable;
 }
 
+// ---------------------------------------------------------------- personal greetings
+// Optional private greetings, configured ONLY via the encrypted Cloudflare secret
+// SECRET_GREETINGS (never in this public repository). Format:
+// [{ "names": ["…"], "replies": { "en": "…", "de": "…", "fa": "…" } }]
+// A greeting fires when a visitor says one of the names AND asks whether the assistant knows them
+// (in the same message or one of their previous three messages).
+const KNOW_ME = /\b(do you know (me|who i am)|you know me|know who i am|kennst du mich|weißt du,? wer ich bin|wei(ß|ss)t du wer ich bin)\b|(من|منو|مرا|من را)\s*(رو\s*)?(می[\s\u200c]*)?شناسی|میشناسیم|می[\s\u200c]*شناسیم/i;
+function personalGreeting(env, userTurns) {
+  if (!env.SECRET_GREETINGS) return null;
+  let list;
+  try { list = JSON.parse(env.SECRET_GREETINGS); } catch { return null; }
+  const last = (userTurns.at(-1) || "").normalize("NFC");
+  const recent = userTurns.slice(-4).join("\n");
+  if (!KNOW_ME.test(recent)) return null;
+  const norm = (x) => x.normalize("NFC").replace(/\u200c/g, "").toLowerCase();
+  for (const g of Array.isArray(list) ? list : []) {
+    if (!Array.isArray(g.names) || !g.replies) continue;
+    if (g.names.some((n) => norm(last).includes(norm(n)))) {
+      const lang = /[\u0600-\u06FF]/.test(last) ? "fa" : /\b(ich|bin|du|mich|hallo)\b/i.test(last) ? "de" : /\b(i|i'm|am|me|my|hi|hello)\b/i.test(last) ? "en" : "fa";
+      return { text: g.replies[lang] || g.replies.en, lang };
+    }
+  }
+  return null;
+}
+
 // ---------------------------------------------------------------- handler
 export default {
   async fetch(req, env) {
@@ -365,6 +390,15 @@ export default {
       lastProject: typeof mem.focus === "string" ? mem.focus.slice(0, 40) : null,
     };
     const replyLang = resolveLang(userTurns.at(-1), ctx.preferred, pageLang);
+
+    const greeting = personalGreeting(env, userTurns);
+    if (greeting) {
+      if (!body?.stream) return json({ reply: greeting.text, followups: [], sources: [], direct: true, lang: greeting.lang }, 200, origin);
+      const ev = (o) => `data: ${JSON.stringify(o)}\n\n`;
+      return new Response(ev({ t: "delta", text: greeting.text }) + ev({ t: "done", sources: [], model: "direct", lang: greeting.lang }), {
+        headers: { ...corsHeaders(origin), "Content-Type": "text/event-stream; charset=utf-8", "Cache-Control": "no-cache" },
+      });
+    }
 
     // Simple factual questions (project list, contact, CV): exact answer without spending AI quota.
     if (isDirectQuestion(userTurns.at(-1))) {
