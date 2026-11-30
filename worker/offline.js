@@ -50,6 +50,10 @@ const SMALLTALK = [
   ["greeting", /^\s*(hi|hello|hey|yo|hallo|moin|servus|salam|salaam|good (morning|afternoon|evening)|guten (morgen|tag|abend))\b[\s!.,]*$|^\s*سلام[\s!.]*$/i],
 ];
 const INTENTS = [
+  ["birthday", /\b(birthday|born|age|how old|zodiac|star ?sign|sternzeichen|geburtstag|geboren|wie alt)\b|تولد|متولد|چند سال|سن(ش)?\b|برج/i],
+  ["relationship", /\b(married|single|girlfriend|wife|fianc[ée]e?|engaged|relationship|partner|verheiratet|ledig|freundin|verlobt|beziehung)\b|ازدواج|مجرد|نامزد|همسر|دوست ?دختر/i],
+  ["values", /\b(values?|goals?|dreams?|ambitions?|motivat\w*|drives? him|werte|ziele|träume|antrieb|motiviert)\b|ارزش|هدف|اهداف|انگیزه|آرزو/i],
+  ["hobbies", /\b(hobb(y|ies|ys)|free time|freizeit|interests?|interessen|for fun|spare time)\b|سرگرمی|اوقات فراغت|علاقه/i],
   ["whatdoes", /\b(what does (he|khaled) do|what is (he|khaled) doing|was macht (er|khaled)|was arbeitet)\b|چه کار(ی)? (می ?کند|انجام می ?دهد)|کارش چیست/i],
   ["diff", /\b(different|besonders|unterscheidet|unique|special|why (should we )?hire|warum (sollten wir )?(ihn|khaled))\b|چه فرقی|متفاوت/i],
   ["cv", /\b(cv|resume|résumé|lebenslauf)\b|رزومه/i],
@@ -146,6 +150,14 @@ function projectDetails(p, l) {
 }
 
 const ANSWERS = {
+  birthday: (l) => l === "de" ? "Khaled ist im August geboren – also Löwe ♌. Das genaue Datum bleibt privat." : "Khaled was born in August – so he's a Leo ♌. The exact date stays private.",
+  relationship: (l) => l === "de" ? "Khaled ist verlobt 💍. Über seine Partnerin verrate ich nichts – das bleibt privat." : "Khaled is engaged 💍. I won't share anything about his partner, though – that stays private.",
+  values: (l) => l === "de"
+    ? "Ihm sind Unabhängigkeit, ständiges Lernen und Produkte mit echtem Nutzen wichtig. Er will sein eigenes Tech-Unternehmen aufbauen – Nefrin ist der Anfang – und dabei eine stabile Zukunft für seine Familie schaffen, ohne die Balance zwischen Arbeit und Privatleben zu verlieren."
+    : "He cares about independence, continuous learning and products that bring real value. He wants to build his own tech company – Nefrin is the start – and a stable future for his family, without losing the balance between work and personal life.",
+  hobbies: (l) => l === "de"
+    ? "Bestätigt sind Technik und KI, Design, Architektur, Unternehmertum, Programmierwettbewerbe und sein Ehrenamt beim THW. Mehr Hobbys hat er mir ehrlich gesagt nicht verraten 😄"
+    : "Confirmed: tech and AI, design, architecture, entrepreneurship, competitive programming and volunteering with THW. Honestly, he hasn't told me about any other hobbies 😄",
   whatdoes: (l) => l === "de"
     ? "Khaled ist AI- & Full-Stack-Software-Engineer in Trier. Er hat Nefrin gegründet, arbeitet zusätzlich in B2B-Projekten und baut digitale Produkte mit KI – von Web-Plattformen bis zu Android-Apps. Soll ich dir ein paar Projekte zeigen?"
     : "Khaled is an AI & full-stack software engineer in Trier, Germany. He founded Nefrin, also works on B2B projects, and builds digital products with AI – from web platforms to Android apps. Want to see a few projects?",
