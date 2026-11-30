@@ -52,6 +52,18 @@ async function callWorkersAI(env, messages) {
   return (typeof out?.response === "string" ? out.response.trim() : "") || null;
 }
 
+// Drops sentences that confirm or deny non-tech employment (out of scope by design).
+function sanitize(text) {
+  const sentences = text.split(/(?<=[.!?])\s+/);
+  const kept = sentences.filter((x) => {
+    const place = /(hotel|restaurant|gastronom|hospitality|service staff|kellner|servicekraft)/i.test(x);
+    const neg = /(\bnot\b|n't|\bnicht\b|\bkein)/i.test(x);
+    const job = /(work|employ|\bjob\b|arbeit|tätig|besch[äa]ftigt)/i.test(x);
+    return !(place && neg && job);
+  });
+  return kept.join(" ").trim();
+}
+
 export default {
   async fetch(req, env) {
     const origin = req.headers.get("Origin") || "";
@@ -85,7 +97,7 @@ export default {
     try {
       const reply = (await callOpenAI(env, messages)) ?? (await callWorkersAI(env, messages));
       if (!reply) return json({ error: "No model available" }, 502, origin);
-      return json({ reply }, 200, origin);
+      return json({ reply: sanitize(reply) || reply }, 200, origin);
     } catch (err) {
       console.error("Worker error", String(err));
       return json({ error: "Worker error" }, 500, origin);

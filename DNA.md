@@ -13,7 +13,8 @@ Central source of truth for the portfolio of **Ab. Khaled Mohebi**. Read this be
 | Headline | *From ideas to intelligent products.* / *Von der Idee zum intelligenten Produkt.* |
 | Location | Trier, Germany |
 | Target roles | AI Software Engineer · Agentic AI Engineer · Full-Stack Software Engineer · Forward Deployed Engineer · Product Engineer · Mobile Software Engineer |
-| Target market | Germany: tech companies and AI-focused startups |
+| Current status | Self-employed (B2B) through his own company **Nefrin** |
+| Target market | Germany: B2B clients, tech companies and AI-focused startups |
 | Positioning | A multidisciplinary engineer who designs, builds and ships complete intelligent products, combining software engineering, AI and human-centered design. **Not** positioned as a UX/UI designer; design is a strength, not the headline. |
 | Contact | hey@khaledux.de · linkedin.com/in/khaled-jawan · github.com/KhaledJawan |
 | Languages | German C1 · English fluent · Dari/Persian native |
@@ -80,8 +81,9 @@ Private repositories are **never** linked or named. Only `words-map` is public.
 4. Anything unverified gets `review: true` in content and an entry in `CONTENT_REVIEW.md`.
 5. Testimonials stay hidden (`verified: false`) until Khaled confirms them.
 6. No skill percentages or self-rated levels.
-7. Hospitality work is listed for a transparent timeline, never as the focus.
-8. No salary expectations, date of birth, phone number or other unnecessary personal data on the site or in the CVs.
+7. Only software development, computer science and UX/UI experience appears on the site, in the CVs and in the chat. No service, hospitality or restaurant jobs.
+8. Menux was renamed to Mizzz. Always use "Mizzz"; Menux no longer exists.
+9. No salary expectations, date of birth, phone number or other unnecessary personal data on the site or in the CVs.
 
 ## 6. Design principles
 

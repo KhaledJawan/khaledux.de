@@ -48,13 +48,13 @@ export const person = {
   about: {
     de: [
       "Ich bin Software Engineer mit einem B.Sc. in Informatik und einem Hintergrund im Produktdesign. Ich baue Produkte gern vollständig: vom Problemverständnis über Datenmodell und Backend bis zur Web- oder Android-App und der KI-Schicht darüber.",
-      "Seit 2022 entwickle ich eigenständig Software- und KI-Produkte: eine KI-gestützte Revenue-Intelligence-Plattform für Hotels, eine Restaurant-Plattform mit Offline-fähigem lokalem Server, eine Mobilitäts-App für Afghanistan, eine offene Adress- und Kartenplattform für Kabul und eine Buchungsplattform für lokale Unternehmen.",
-      "Meine Jahre als UX/UI-Designer prägen, wie ich entwickle: Ich beginne beim Menschen, der das Produkt benutzt, und achte darauf, dass KI-Funktionen nachvollziehbar, sicher und kontrollierbar bleiben. Ich lebe in Trier, spreche Deutsch auf C1-Niveau und suche eine Rolle als AI- oder Full-Stack-Engineer in Deutschland.",
+      "Seit 2022 entwickle ich eigenständig Software- und KI-Produkte, heute mit meinem Unternehmen Nefrin: eine KI-gestützte Revenue-Intelligence-Plattform für Hotels, eine Restaurant-Plattform mit Offline-fähigem lokalem Server, eine Mobilitäts-App für Afghanistan, eine offene Adress- und Kartenplattform für Kabul und eine Buchungsplattform für lokale Unternehmen.",
+      "Meine Jahre als UX/UI-Designer prägen, wie ich entwickle: Ich beginne beim Menschen, der das Produkt benutzt, und achte darauf, dass KI-Funktionen nachvollziehbar, sicher und kontrollierbar bleiben. Ich lebe in Trier, spreche Deutsch auf C1-Niveau und arbeite selbstständig (B2B) mit meinem Unternehmen Nefrin – für Projekte und Zusammenarbeit als AI- oder Full-Stack-Engineer bin ich offen.",
     ],
     en: [
       "I'm a software engineer with a B.Sc. in Computer Science and a background in product design. I like building products end to end: from understanding the problem through the data model and backend to the web or Android app and the AI layer on top.",
-      "Since 2022 I have been building software and AI products independently: an AI-assisted revenue intelligence platform for hotels, a restaurant platform with an offline-capable local server, a mobility app for Afghanistan, an open address and mapping platform for Kabul, and a booking platform for local businesses.",
-      "My years as a UX/UI designer shape how I engineer: I start with the people who use the product, and I make sure AI features stay transparent, safe and under human control. I live in Trier, speak German at C1 level, and I'm looking for an AI or full-stack engineering role in Germany.",
+      "Since 2022 I have been building software and AI products independently, now through my company Nefrin: an AI-assisted revenue intelligence platform for hotels, a restaurant platform with an offline-capable local server, a mobility app for Afghanistan, an open address and mapping platform for Kabul, and a booking platform for local businesses.",
+      "My years as a UX/UI designer shape how I engineer: I start with the people who use the product, and I make sure AI features stay transparent, safe and under human control. I live in Trier, speak German at C1 level, and work self-employed (B2B) through my own company, Nefrin – open to projects and collaboration as an AI or full-stack engineer.",
     ],
   },
 };
@@ -107,13 +107,13 @@ export const skills = [
 export const experience = [
   {
     id: "independent",
-    title: { de: "Selbstständiger Software- & KI-Entwickler", en: "Independent Software & AI Developer" },
-    org: { de: "Eigene Produkte", en: "Independent product development" },
+    title: { de: "Gründer & selbstständiger Software- & KI-Entwickler (B2B)", en: "Founder & Independent Software & AI Engineer (B2B)" },
+    org: { de: "Nefrin (eigenes Unternehmen)", en: "Nefrin (own company)" },
     place: { de: "Trier, Deutschland", en: "Trier, Germany" },
     start: "2022-10", end: null, review: true,
     summary: {
-      de: "Konzeption, Entwicklung und Betrieb eigener SaaS-, KI- und Mobile-Produkte – von der Produktidee über Architektur und Datenmodell bis zu Deployment und Weiterentwicklung.",
-      en: "Concept, development and operation of my own SaaS, AI and mobile products – from product idea through architecture and data model to deployment and iteration.",
+      de: "Selbstständig im B2B-Bereich mit meinem Unternehmen Nefrin: Konzeption, Entwicklung und Betrieb von SaaS-, KI- und Mobile-Produkten – von der Produktidee über Architektur und Datenmodell bis zu Deployment und Weiterentwicklung.",
+      en: "Self-employed (B2B) through my company Nefrin: concept, development and operation of SaaS, AI and mobile products – from product idea through architecture and data model to deployment and iteration.",
     },
     bullets: {
       de: [
@@ -130,18 +130,6 @@ export const experience = [
       ],
     },
     cv: true,
-  },
-  {
-    id: "nells",
-    title: { de: "Mitarbeiter Hotellerie", en: "Hospitality Staff" },
-    org: { de: "Nells Park Hotel", en: "Nells Park Hotel" },
-    place: { de: "Trier", en: "Trier" },
-    start: "2026-04", end: null, review: true,
-    summary: {
-      de: "Tätigkeit im Hotelbetrieb parallel zur Softwareentwicklung; direkter Einblick in Hotelprozesse, der in die Arbeit an KIS einfließt.",
-      en: "Hotel operations role alongside software development; first-hand insight into hotel processes that informs my work on KIS.",
-    },
-    cv: true, compact: true,
   },
   {
     id: "thw-volunteer",
