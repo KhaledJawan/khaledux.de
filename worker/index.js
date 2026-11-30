@@ -15,7 +15,7 @@
 // Legacy: POST { messages } (without stream) → JSON { reply }.
 import { KNOWLEDGE } from "./knowledge.js";
 import { systemPrompt, FOLLOWUP_MARKER } from "./prompt.js";
-import { answerOffline, isDirectQuestion } from "./offline.js";
+import { answerOffline, isDirectQuestion, resolveLang } from "./offline.js";
 
 const ALLOWED_ORIGINS = new Set(["https://www.khaledux.de", "https://khaledux.de"]);
 const MODELS = [
@@ -182,6 +182,7 @@ function memoryBlock(memory, history) {
   return [
     `- Visitor type (inferred, may be wrong): ${persona}. Adapt depth and angle accordingly.`,
     `- Projects already discussed: ${projects.length ? projects.join(", ") : "none yet"}. Don't re-introduce them from scratch.`,
+    typeof m.focus === "string" ? `- Project currently in focus: ${m.focus.slice(0, 40)} – "it", "that", "the stack" etc. refer to this project.` : "- No single project in focus.",
     interests.length ? `- Visitor interests mentioned: ${interests.join(", ")}.` : "- Visitor interests: not stated yet.",
     `- This is question number ${turns} in this conversation.${turns > 1 ? " Do not introduce yourself again." : ""}`,
     contacted ? "- Contact details were already given in this conversation: do not repeat them unless asked." : "- Contact details have not been given yet.",
@@ -260,7 +261,7 @@ function splitFollowups(text) {
   return { answer, followups };
 }
 
-function streamAnswer(env, messages, sources, fallback) {
+function streamAnswer(env, messages, sources, fallback, replyLangFor) {
   const enc = new TextEncoder();
   const { readable, writable } = new TransformStream();
   const writer = writable.getWriter();
@@ -310,13 +311,13 @@ function streamAnswer(env, messages, sources, fallback) {
       await flush(true);
       const { followups } = splitFollowups(full);
       if (followups.length) await send({ t: "followups", items: followups });
-      await send({ t: "done", sources, model });
+      await send({ t: "done", sources, model, lang: replyLangFor });
     } catch (e) {
       console.error("generation failed", String(e));
       if (emitted === 0 && fallback) {
         await send({ t: "delta", text: fallback.text });
         await send({ t: "followups", items: fallback.followups });
-        await send({ t: "done", sources, model: "none", degraded: true, ...(env.DEBUG === "1" ? { detail: String(e).slice(0, 300) } : {}) });
+        await send({ t: "done", sources, model: "none", degraded: true, lang: fallback.lang, ...(env.DEBUG === "1" ? { detail: String(e).slice(0, 300) } : {}) });
       } else {
         await send({ t: "error" });
       }
@@ -344,7 +345,7 @@ export default {
       return json({ error: "Invalid JSON" }, 400, origin);
     }
 
-    const lang = body?.lang === "en" ? "English" : body?.lang === "fa" ? "Persian" : "German";
+    const lang = body?.lang === "en" ? "English" : "German"; // page language (overridden below by the visitor's language)
     const page = typeof body?.page === "string" ? body.page.replace(/[^\w/#.-]/g, "").slice(0, 120) : "/";
     const history = (Array.isArray(body?.messages) ? body.messages : [])
       .filter((m) => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string" && m.content.trim())
@@ -354,13 +355,20 @@ export default {
 
     const userTurns = history.filter((m) => m.role === "user").map((m) => m.content);
     const pageLang = body?.lang === "de" ? "de" : "en";
+    const mem = body?.memory && typeof body.memory === "object" ? body.memory : {};
+    const ctx = {
+      pageLang,
+      preferred: ["de", "en", "fa"].includes(mem.lang) ? mem.lang : null,
+      lastProject: typeof mem.focus === "string" ? mem.focus.slice(0, 40) : null,
+    };
+    const replyLang = resolveLang(userTurns.at(-1), ctx.preferred, pageLang);
 
     // Simple factual questions (project list, contact, CV): exact answer without spending AI quota.
     if (isDirectQuestion(userTurns.at(-1))) {
-      const direct = answerOffline(userTurns.at(-1), pageLang);
-      if (!body?.stream) return json({ reply: direct.text, followups: direct.followups, sources: [], direct: true }, 200, origin);
+      const direct = answerOffline(userTurns.at(-1), ctx);
+      if (!body?.stream) return json({ reply: direct.text, followups: direct.followups, sources: [], direct: true, lang: direct.lang }, 200, origin);
       const ev = (o) => `data: ${JSON.stringify(o)}\n\n`;
-      return new Response(ev({ t: "delta", text: direct.text }) + ev({ t: "followups", items: direct.followups }) + ev({ t: "done", sources: [], model: "direct" }), {
+      return new Response(ev({ t: "delta", text: direct.text }) + ev({ t: "followups", items: direct.followups }) + ev({ t: "done", sources: [], model: "direct", lang: direct.lang }), {
         headers: { ...corsHeaders(origin), "Content-Type": "text/event-stream; charset=utf-8", "Cache-Control": "no-cache" },
       });
     }
@@ -370,20 +378,20 @@ export default {
     const context = chunks.map((c) => `### ${c.title}\n${c.text}`).join("\n\n");
 
     const messages = [
-      { role: "system", content: systemPrompt({ core: KNOWLEDGE.core, context, memory: memoryBlock(body?.memory, history), lang, page }) },
+      { role: "system", content: systemPrompt({ core: KNOWLEDGE.core, context, memory: memoryBlock(body?.memory, history), lang: { en: "English", de: "German", fa: "Persian (Dari/Farsi)" }[replyLang], page }) },
       ...history,
     ];
     const sources = chunks.map((c) => c.id);
-    const fallback = answerOffline(userTurns.at(-1), pageLang, chunks);
+    const fallback = answerOffline(userTurns.at(-1), ctx);
 
     if (body?.stream) {
-      return new Response(streamAnswer(env, messages, sources, fallback), {
+      return new Response(streamAnswer(env, messages, sources, fallback, replyLang), {
         headers: { ...corsHeaders(origin), "Content-Type": "text/event-stream; charset=utf-8", "Cache-Control": "no-cache, no-transform" },
       });
     }
 
     // Legacy / non-streaming clients: collect the stream into one reply.
-    const reader = streamAnswer(env, messages, sources, fallback).getReader();
+    const reader = streamAnswer(env, messages, sources, fallback, replyLang).getReader();
     const dec = new TextDecoder();
     let raw = "";
     for (;;) {
@@ -394,14 +402,16 @@ export default {
     let reply = "";
     let followups = [];
     let error = false;
+    let replyLangOut = replyLang;
     for (const line of raw.split("\n")) {
       if (!line.startsWith("data: ")) continue;
       const ev = JSON.parse(line.slice(6));
       if (ev.t === "delta") reply += ev.text;
       else if (ev.t === "followups") followups = ev.items;
       else if (ev.t === "error") error = true;
+      else if (ev.t === "done" && ev.lang) replyLangOut = ev.lang;
     }
     if (error && !reply) return json({ error: "Generation failed" }, 502, origin);
-    return json({ reply: reply.trim(), followups, sources }, 200, origin);
+    return json({ reply: reply.trim(), followups, sources, lang: replyLangOut }, 200, origin);
   },
 };

@@ -1,36 +1,71 @@
-// Deterministic answer engine for the khaledux.de assistant.
-// Used (a) for simple factual questions (project list, contact, CV) to save AI quota and give exact
-// answers, and (b) for every question when no language model is available (quota/outage).
-// All answers are built from DATA (generated from src/content) in the visitor's language.
+// Deterministic answer engine for the khaledux.de assistant ("Khaled AI").
+// Used (a) for small talk, language switches and simple factual questions (project list, contact,
+// CV) – exact, human and without spending AI quota – and (b) for every question when no language
+// model is available. Answers are short, built from DATA (generated from src/content), in the
+// visitor's language.
 import { DATA } from "./knowledge.js";
 
 // ---------------------------------------------------------------- language
-export function detectLang(text, fallback = "en") {
-  if (/[؀-ۿ]/.test(text)) return "fa";
-  const t = ` ${text.toLowerCase()} `;
-  const de = (t.match(/\b(der|die|das|und|ist|nicht|was|wie|wer|welche[nrs]?|hat|er|sein|seine[mnr]?|mit|für|über|ich|du|sie|kann|gibt|es|ein|eine|zu|auf|projekte|erfahrung|lebenslauf|kontakt)\b/g) || []).length;
-  const en = (t.match(/\b(the|and|is|not|what|how|who|which|has|he|his|with|for|about|i|you|can|does|do|a|an|to|on|projects|experience|resume|contact|name|of|tell|me)\b/g) || []).length;
+const GREET = { en: /^(hi|hello|hey|yo|good (morning|afternoon|evening)|thanks|thank you|ok|okay|bye)\b/i, de: /^(hallo|moin|servus|guten (morgen|tag|abend)|danke|tschüss|ciao)\b/i };
+
+/** Returns "fa" | "de" | "en" | null (null = can't tell from this message alone). */
+export function detectLangStrict(text) {
+  const t0 = text.trim();
+  if (/[؀-ۿ]/.test(t0)) return "fa";
+  if (/^(salam|salaam)\b/i.test(t0)) return "fa";
+  if (GREET.de.test(t0)) return "de";
+  if (GREET.en.test(t0)) return "en";
+  if (/[äöüß]/i.test(t0)) return "de";
+  const t = ` ${t0.toLowerCase()} `;
+  const de = (t.match(/\b(der|die|das|und|ist|nicht|was|wie|wer|welche[nrs]?|hat|er|sein|seine[mnr]?|mit|für|über|ich|du|sie|kann|gibt|es|ein|eine|zu|auf|bitte|projekte|erfahrung|lebenslauf|kontakt)\b/g) || []).length;
+  const en = (t.match(/\b(the|and|is|not|what|how|who|which|has|he|his|with|for|about|i|you|can|does|do|a|an|to|on|please|projects|experience|resume|contact|name|of|tell|me|are)\b/g) || []).length;
   if (de > en) return "de";
   if (en > de) return "en";
-  return fallback === "de" ? "de" : "en";
+  return null;
 }
-const L = (lang) => (lang === "de" ? "de" : "en"); // content is DE/EN; Persian visitors get English content
+export function resolveLang(question, preferred, pageLang) {
+  const sw = languageSwitch(question);
+  if (sw) return sw;
+  return detectLangStrict(question) || (["de", "en", "fa"].includes(preferred) ? preferred : null) || (pageLang === "de" ? "de" : "en");
+}
+const C = (lang) => (lang === "de" ? "de" : "en"); // content language (Persian visitors get English content)
+
+/** "English", "in English please", "auf Deutsch", "فارسی" … → requested language or null. */
+export function languageSwitch(text) {
+  const t = text.trim().toLowerCase().replace(/[.!?،]+$/g, "");
+  if (t.length > 40) return null;
+  if (/^((please|pls|can you|could you)?\s*(answer|reply|speak|write|talk)?\s*(in )?english( please| pls)?|en)$/.test(t)) return "en";
+  if (/^((bitte|kannst du)?\s*(antworte|sprich|schreib)?\s*(auf |in )?(deutsch|german)( bitte)?|de)$/.test(t)) return "de";
+  if (/^((please )?(in )?(farsi|persian|dari)( please)?|فارسی( لطفا)?|به فارسی( لطفا)?|دری)$/.test(t)) return "fa";
+  return null;
+}
 
 // ---------------------------------------------------------------- intents
+const SMALLTALK = [
+  ["howareyou", /\b(how are you|how's it going|how are things|wie geht'?s|wie geht es dir)\b|چطوری|حالت چطوره|خوبی/i],
+  ["whoareyou", /\b(who are you|what are you|are you (a )?(bot|ai|human|real)|wer bist du|was bist du|bist du ein)\b|تو کی هستی|شما کی هستید/i],
+  ["thanks", /^\s*(thanks|thank you|thx|danke|vielen dank|merci|مرسی|ممنون|تشکر)\b/i],
+  ["bye", /^\s*(bye|goodbye|see you|tschüss|ciao|auf wiedersehen|خداحافظ)\b/i],
+  ["ack", /^\s*(ok|okay|cool|nice|great|super|alles klar|gut|perfekt|perfect|wow|👍|باشه|خوب)\s*[.!]*\s*$/i],
+  ["greeting", /^\s*(hi|hello|hey|yo|hallo|moin|servus|salam|salaam|good (morning|afternoon|evening)|guten (morgen|tag|abend))\b[\s!.,]*$|^\s*سلام[\s!.]*$/i],
+];
 const INTENTS = [
+  ["whatdoes", /\b(what does (he|khaled) do|what is (he|khaled) doing|was macht (er|khaled)|was arbeitet)\b|چه کار(ی)? (می ?کند|انجام می ?دهد)|کارش چیست/i],
+  ["diff", /\b(different|besonders|unterscheidet|unique|special|why (should we )?hire|warum (sollten wir )?(ihn|khaled))\b|چه فرقی|متفاوت/i],
   ["cv", /\b(cv|resume|résumé|lebenslauf)\b|رزومه/i],
-  ["contact", /\b(contact|kontakt\w*|e-?mail|reach|erreich\w*|linkedin|get in touch|interview|meeting|termin|call)\b|تماس|ایمیل/i],
-  ["projects", /\b(projects?|projekte?n?|portfolio|apps?|products?|produkte?|built|gebaut|entwickelt|made|works?)\b|پروژه|اپلیکیشن/i],
+  ["contact", /\b(contact|kontakt\w*|e-?mail|reach|erreich\w*|linkedin|get in touch|interview|meeting|termin)\b|تماس|ایمیل/i],
+  ["projects", /\b(projects?|projekte?n?|portfolio|apps?|products?|produkte?|built|gebaut|entwickelt|works?)\b|پروژه|اپلیکیشن/i],
   ["ai", /\b(ai|ki|llm|agent\w*|agentic|mcp|rag|gpt|chatgpt|claude|gemini|machine learning|künstliche intelligenz|artificial intelligence)\b|هوش مصنوعی/i],
-  ["skills", /\b(skills?|stack|tech\w*|kenntnis\w*|fähigkeit\w*|tools?|frameworks?|programming|programmier\w*|sprachen? programm\w*|kotlin|python|react)\b|مهارت|تکنولوژی|برنامه/i],
-  ["experience", /\b(experience|erfahrung|work(ed)? (at|for|as)|career|karriere|beruf\w*|jobs?|employ\w*|nefrin|company|firma|unternehmen)\b|تجربه|سابقه|کار/i],
+  ["skills", /\b(skills?|stack|tech\w*|kenntnis\w*|fähigkeit\w*|tools?|frameworks?|programming|programmier\w*|kotlin|python|react|features?|funktionen)\b|مهارت|تکنولوژی|برنامه نویسی/i],
+  ["experience", /\b(experience|erfahrung|work(ed)? (at|for|as)|career|karriere|beruf\w*|jobs?|employ\w*|nefrin|company|firma|unternehmen)\b|تجربه|سابقه/i],
   ["education", /\b(education|stud(y|ied|ium)|studier\w*|degree|universit\w*|bachelor|ausbildung|weiterbildung|certificat\w*|zertifikat\w*|icpc)\b|تحصیل|دانشگاه/i],
-  ["languages", /\b(speak|spricht|sprechen|languages?|sprachen?|german|deutsch|english|englisch|persian|farsi|dari)\b|زبان/i],
+  ["languages", /\b(does he speak|spricht er|which languages|welche sprachen|german level|deutschkenntnisse)\b|چه زبان/i],
   ["rates", /\b(rate|price|pricing|cost|kosten|preis\w*|salary|gehalt|available|availability|verfügbar\w*|start date|freelance|hire|hiring|einstellen)\b|قیمت|حقوق/i],
-  ["person", /\b(who|wer|about him|über ihn|person|mensch|character|charakter|personality|persönlichkeit|kind of person)\b|کیست|کی است|چه کسی/i],
-  ["greeting", /^\s*(hi|hello|hey|hallo|moin|servus|salam|salaam|good (morning|evening))\b|^\s*سلام/i],
+  ["person", /\b(who is|wer ist|about him|über ihn|kind of person|was für ein mensch|character|charakter|personality|persönlichkeit)\b|کیست|چه کسی/i],
 ];
 export function detectIntent(text) {
+  if (languageSwitch(text)) return "langswitch";
+  for (const [name, re] of SMALLTALK) if (re.test(text)) return name;
   for (const [name, re] of INTENTS) if (re.test(text)) return name;
   return null;
 }
@@ -39,165 +74,132 @@ export function mentionedProjects(text) {
   return DATA.projects.filter((p) => p.aliases.some((a) => new RegExp(`[^\\p{L}\\p{N}]${a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}[^\\p{L}\\p{N}]`, "u").test(t)));
 }
 
-// Questions we answer deterministically even when the model is available (exact + saves quota).
+/** Answered without the language model even when it's available (exact, human, saves quota). */
 export function isDirectQuestion(text) {
   const intent = detectIntent(text);
+  if (["langswitch", "howareyou", "whoareyou", "thanks", "bye", "ack", "greeting", "cv"].includes(intent)) return true;
   const t = text.toLowerCase();
-  if (intent === "cv") return true;
   if (intent === "contact" && !/(why|warum|how does|wie)/.test(t)) return true;
   if (intent === "projects" && /(name|list|liste|all|alle|which|welche|what are|was sind|how many|wie viele|overview|übersicht|نام|لیست|کدام)/.test(t) && !mentionedProjects(text).length) return true;
   return false;
 }
 
-// ---------------------------------------------------------------- answers
-const statusOrder = ["live", "mvp", "development", "prototype", "concept"];
-const bullet = (arr) => arr.map((x) => `- ${x}`).join("\n");
+// ---------------------------------------------------------------- texts
+const SMALL = {
+  greeting: { en: "Hi! I'm Khaled AI, Khaled's assistant. How can I help you?", de: "Hallo! Ich bin Khaled AI, Khaleds Assistent. Wie kann ich dir helfen?", fa: "سلام! من Khaled AI هستم، دستیار خالد. چطور می‌توانم کمکتان کنم؟" },
+  howareyou: { en: "I'm doing well, thanks for asking! How can I help you?", de: "Mir geht's gut, danke der Nachfrage! Wie kann ich dir helfen?", fa: "خوبم، ممنون که پرسیدید! چطور می‌توانم کمکتان کنم؟" },
+  whoareyou: { en: "I'm Khaled AI – an AI assistant on Khaled's website. I can tell you about his projects, skills and background. What would you like to know?", de: "Ich bin Khaled AI – ein KI-Assistent auf Khaleds Website. Ich erzähle dir gern von seinen Projekten, Skills und seinem Werdegang. Was möchtest du wissen?", fa: "من Khaled AI هستم – دستیار هوش مصنوعی در وب‌سایت خالد. درباره پروژه‌ها، مهارت‌ها و مسیر کاری او می‌توانم توضیح بدهم. چه چیزی می‌خواهید بدانید؟" },
+  thanks: { en: "You're welcome! Anything else I can help with?", de: "Gern geschehen! Kann ich sonst noch helfen?", fa: "خواهش می‌کنم! کار دیگری هست که کمک کنم؟" },
+  bye: { en: "Bye, have a great day! 👋", de: "Tschüss, schönen Tag noch! 👋", fa: "خداحافظ، روز خوبی داشته باشید! 👋" },
+  ack: { en: "Glad that helps! Anything else you'd like to know?", de: "Freut mich! Möchtest du noch etwas wissen?", fa: "خوشحالم که مفید بود! سؤال دیگری دارید؟" },
+  langswitch: { en: "Sure, English it is. How can I help?", de: "Klar, gern auf Deutsch. Wie kann ich helfen?", fa: "حتماً، فارسی ادامه می‌دهیم. چطور می‌توانم کمک کنم؟" },
+  unknown: {
+    en: "I'm not sure about that one. I'm best at questions about Khaled – his projects, skills, experience or how to reach him.",
+    de: "Da bin ich mir nicht sicher. Am besten kann ich Fragen zu Khaled beantworten – seine Projekte, Skills, Erfahrung oder wie du ihn erreichst.",
+    fa: "در این مورد مطمئن نیستم. بهترین کمکم پاسخ به سؤال‌ها درباره خالد است – پروژه‌ها، مهارت‌ها، تجربه یا راه تماس با او.",
+  },
+};
 
-function projectsAnswer(l, q = "") {
+const FOLLOWUPS = {
+  en: { start: ["What projects has Khaled built?", "What does he do?", "How can I contact him?"], projects: ["Tell me about KIS", "Which mobile apps has he built?", "What AI work has he done?"], project: ["What's the tech stack?", "Which other projects are there?"], more: ["Which projects has he built?", "What AI work has he done?"] },
+  de: { start: ["Welche Projekte hat Khaled gebaut?", "Was macht er beruflich?", "Wie erreiche ich ihn?"], projects: ["Erzähl mir von KIS", "Welche Mobile-Apps hat er gebaut?", "Was hat er mit KI gemacht?"], project: ["Welche Technologien stecken dahinter?", "Welche anderen Projekte gibt es?"], more: ["Welche Projekte hat er gebaut?", "Was hat er mit KI gemacht?"] },
+  fa: { start: ["خالد چه پروژه‌هایی ساخته است؟", "خالد چه کاری انجام می‌دهد؟", "چطور با او تماس بگیرم؟"], projects: ["What is KIS?", "Which mobile apps has he built?"], project: ["What's the tech stack?", "Which other projects are there?"], more: ["Which projects has he built?", "How can I contact him?"] },
+};
+
+// ---------------------------------------------------------------- short factual answers
+const statusOrder = ["live", "mvp", "development", "prototype", "concept"];
+const by = (s) => DATA.projects.find((p) => p.slug === s);
+
+function projectsAnswer(l, q) {
   const t = q.toLowerCase();
   const filters = [
-    [/mobile|android|ios|app\b|apps\b|smartphone|اپ|موبایل/, (p) => p.stack.some((x) => /kotlin|flutter|android|compose/i.test(x)), { de: "Mobile-Apps", en: "mobile apps" }],
+    [/mobile|android|ios|\bapps?\b|smartphone|اپ|موبایل/, (p) => p.stack.some((x) => /kotlin|flutter|android|compose/i.test(x)), { de: "Mobile-Apps", en: "mobile apps" }],
     [/\bai\b|\bki\b|llm|agent|هوش/, (p) => /\bAI\b/.test(p.category.en), { de: "KI-Projekte", en: "AI projects" }],
     [/\blive\b|launched|online|veröffentlicht|published/, (p) => p.statusKey === "live" || (p.statusKey === "mvp" && p.url), { de: "Live-Projekte", en: "live projects" }],
-    [/web|saas|website/, (p) => p.stack.some((x) => /next\.js|astro|cloudflare workers/i.test(x)), { de: "Web- und SaaS-Projekte", en: "web & SaaS projects" }],
+    [/\bweb\b|saas|website/, (p) => p.stack.some((x) => /next\.js|astro|cloudflare workers/i.test(x)), { de: "Web-/SaaS-Projekte", en: "web & SaaS projects" }],
   ];
   const f = filters.find(([re]) => re.test(t));
   if (f) {
     const sel = DATA.projects.filter(f[1]).sort((a, b) => statusOrder.indexOf(a.statusKey) - statusOrder.indexOf(b.statusKey));
-    const line = (p) => `- **${p.name}** – ${p.tagline[l]} (${p.status[l]}; ${p.stack.slice(0, 3).join(", ")})`;
+    const names = sel.map((p) => `**${p.name}**`).join(", ");
     return l === "de"
-      ? `${sel.length} ${f[2].de} aus Khaleds Portfolio:\n\n${sel.map(line).join("\n")}\n\nDetails in den Case Studies: ${DATA.pages.projects.de}`
-      : `${sel.length} ${f[2].en} from Khaled's portfolio:\n\n${sel.map(line).join("\n")}\n\nDetails in the case studies: ${DATA.pages.projects.en}`;
+      ? `Khaled hat ${sel.length} ${f[2].de} gebaut: ${names}. Zu welchem möchtest du mehr wissen?`
+      : `Khaled has built ${sel.length} ${f[2].en}: ${names}. Want details on one of them?`;
   }
-  const ps = [...DATA.projects].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || statusOrder.indexOf(a.statusKey) - statusOrder.indexOf(b.statusKey));
-  const featured = ps.filter((p) => p.featured).sort((a, b) => a.featured - b.featured);
-  const rest = ps.filter((p) => !p.featured);
-  const line = (p) => `- **${p.name}** – ${p.tagline[l]} (${p.status[l]})`;
+  const others = DATA.projects.filter((p) => !p.featured && p.statusKey !== "concept").map((p) => p.name);
   return l === "de"
-    ? `Khaled hat ${ps.length} Projekte im Portfolio. Die drei wichtigsten:\n\n${featured.map(line).join("\n")}\n\nAußerdem:\n\n${rest.map(line).join("\n")}\n\nAlle Case Studies mit Architektur und Status: ${DATA.pages.projects.de}`
-    : `Khaled has ${ps.length} projects in his portfolio. The three main ones:\n\n${featured.map(line).join("\n")}\n\nAlso:\n\n${rest.map(line).join("\n")}\n\nAll case studies with architecture and status: ${DATA.pages.projects.en}`;
+    ? `Khaled hat ${DATA.projects.length} Projekte gebaut. Die wichtigsten:\n\n- **KIS** – KI-gestützte Preisentscheidungen für Hotels\n- **Mizzz** – Restaurant-Plattform mit Apps und MCP-Server für KI-Assistenten\n- **Teksi1** – Mobilitätsplattform für Afghanistan\n\nAußerdem u. a. ${others.slice(0, 7).join(", ")}. Alle Projekte: ${DATA.pages.projects.de}`
+    : `Khaled has built ${DATA.projects.length} projects. The main ones:\n\n- **KIS** – AI-assisted pricing decisions for hotels\n- **Mizzz** – restaurant platform with apps and an MCP server for AI assistants\n- **Teksi1** – mobility platform for Afghanistan\n\nOthers include ${others.slice(0, 7).join(", ")}. All projects: ${DATA.pages.projects.en}`;
 }
 
 function projectAnswer(p, l) {
-  const built = (p.built[l] || []).slice(0, 5);
-  const planned = (p.planned[l] || []).slice(0, 3);
-  const parts = [`**${p.name}** – ${p.tagline[l]}. ${p.summary[l]}`];
-  parts.push(l === "de" ? `**Status:** ${p.status[l]}${p.statusNote ? ` – ${p.statusNote[l]}` : ""}` : `**Status:** ${p.status[l]}${p.statusNote ? ` – ${p.statusNote[l]}` : ""}`);
-  if (p.stack.length) parts.push(`**${l === "de" ? "Technologien" : "Stack"}:** ${p.stack.slice(0, 10).join(", ")}`);
-  if (built.length) parts.push(`**${l === "de" ? "Umgesetzt" : "Built"}:**\n${bullet(built)}`);
-  if (planned.length) parts.push(`**${l === "de" ? "Geplant" : "Planned"}:** ${planned.join("; ")}`);
-  parts.push(`${l === "de" ? "Case Study" : "Case study"}: ${p.page[l]}${p.url ? ` · ${l === "de" ? "Website" : "Website"}: ${p.url}` : ""}`);
-  return parts.join("\n\n");
-}
-
-function skillsAnswer(l) {
-  const lines = DATA.skills.map((g) => `- **${g.title[l]}:** ${g.items.join(", ")}`).join("\n");
+  const first = p.summary[l].split(/(?<=[.!?])\s/)[0];
   return l === "de"
-    ? `Khaled arbeitet über den ganzen Produkt-Stack – vom Datenmodell bis zur KI-Schicht:\n\n${lines}\n\nAm stärksten sichtbar in seinen Projekten: Python/FastAPI und Next.js/TypeScript im Web, Kotlin/Jetpack Compose und Flutter mobil, Supabase/PostgreSQL als Backend und LLM-Integration mit Tool Calling und MCP.`
-    : `Khaled works across the whole product stack – from the data model to the AI layer:\n\n${lines}\n\nMost visible in his projects: Python/FastAPI and Next.js/TypeScript on the web, Kotlin/Jetpack Compose and Flutter on mobile, Supabase/PostgreSQL as backend, and LLM integration with tool calling and MCP.`;
+    ? `**${p.name}** – ${first} Status: ${p.status[l]}. Mehr dazu: ${p.page[l]}`
+    : `**${p.name}** – ${first} Status: ${p.status[l]}. More: ${p.page[l]}`;
 }
-
-function aiAnswer(l) {
-  const by = (s) => DATA.projects.find((p) => p.slug === s);
-  const kis = by("kis"), mizzz = by("mizzz"), miz = by("miz-ai"), nlc = by("nolinecode"), oma = by("open-map-afghanistan");
+function projectDetails(p, l) {
+  const built = (p.built[l] || []).slice(0, 4).join("; ");
   return l === "de"
-    ? `Khaled baut KI in echte Software ein, nicht nur als Chat:\n\n- **KIS** – ein KI-Copilot, der das Produkt über ein Tool-Registry mit strikten Schemas bedient; ein Grounding-Validator verhindert erfundene Zahlen, und Preisänderungen brauchen menschliche Freigabe. ${kis.page.de}\n- **Mizzz MCP-Server** – live unter mcp.mizzz.net: ChatGPT oder Claude lesen Speisekarte, Bestand, Umsätze und Teamzeiten eines Restaurants mit den Rechten des Inhabers (eigener OAuth-2.1-Server). ${mizzz.page.de}\n- **Miz AI** – ein Gemini-Tool-Calling-Assistent, der Speisekarten-Fotos analysiert (${miz.status.de}). ${miz.page.de}\n- **NoLineCode** – VS-Code-Erweiterung, die einen Coding-Agenten steuert (${nlc.status.de}). ${nlc.page.de}\n- **OMA** – KI-Vorschläge mit strukturierten JSON-Ausgaben, Budget und Cache. ${oma.page.de}\n\nDazu kommt 2026 eine Weiterbildung in Generative & Agentic AI (ERA).`
-    : `Khaled builds AI into real software, not just chat:\n\n- **KIS** – an AI copilot that operates the product through a tool registry with strict schemas; a grounding validator blocks invented numbers, and price changes need human approval. ${kis.page.en}\n- **Mizzz MCP server** – live at mcp.mizzz.net: ChatGPT or Claude can read a restaurant's menus, stock, sales and staff hours with the owner's permissions (its own OAuth 2.1 server). ${mizzz.page.en}\n- **Miz AI** – a Gemini tool-calling assistant that analyses menu photos (${miz.status.en}). ${miz.page.en}\n- **NoLineCode** – a VS Code extension that drives a coding agent (${nlc.status.en}). ${nlc.page.en}\n- **OMA** – AI suggestions with structured JSON output, a budget and caching. ${oma.page.en}\n\nPlus a 2026 continuing education in generative & agentic AI (ERA).`;
+    ? `**${p.name}** nutzt ${p.stack.slice(0, 8).join(", ")}.${built ? ` Umgesetzt sind u. a.: ${built}.` : ""} Details: ${p.page[l]}`
+    : `**${p.name}** uses ${p.stack.slice(0, 8).join(", ")}.${built ? ` Built so far: ${built}.` : ""} Details: ${p.page[l]}`;
 }
 
-function experienceAnswer(l) {
-  const lines = DATA.experience.map((e) => `- **${e.title[l]}**, ${e.org[l]} (${e.range[l]})`).join("\n");
-  return l === "de"
-    ? `${lines}\n\nAktuell arbeitet Khaled selbstständig (B2B) mit seinem Unternehmen Nefrin (${DATA.person.links.website ? "https://nefrin.dev" : ""}) und hat seit 2022 über 15 eigene Produkte gebaut. Davor war er mehrere Jahre UI/UX-Designer, zuletzt als Team Lead.`
-    : `${lines}\n\nToday Khaled is self-employed (B2B) with his company Nefrin (https://nefrin.dev) and has built more than 15 products of his own since 2022. Before that he spent several years as a UI/UX designer, most recently as team lead.`;
-}
-
-function educationAnswer(l) {
-  const lines = DATA.education.map((e) => `- **${e.title[l]}** – ${e.org[l]} (${e.range[l]})`).join("\n");
-  const certs = DATA.certifications.map((c) => c[l]).join(", ");
-  return l === "de"
-    ? `${lines}\n\nZertifikat: ${certs}. Vor der Informatik hat Khaled Architektur studiert. Er hat den nationalen ICPC-Programmierwettbewerb in Afghanistan gewonnen und 2021 ein Team bei den ICPC World Finals in Moskau gecoacht.`
-    : `${lines}\n\nCertification: ${certs}. Before computer science, Khaled studied architecture. He won the national ICPC programming contest in Afghanistan and coached a team at the ICPC World Finals in Moscow in 2021.`;
-}
-
-function languagesAnswer(l) {
-  const ls = DATA.languages.map((x) => `${x.name[l]} (${x.level[l]})`).join(", ");
-  return l === "de" ? `Khaled spricht ${ls}. Er lebt in Trier und arbeitet problemlos in deutschsprachigen Teams.` : `Khaled speaks ${ls}. He lives in Trier, Germany, and works comfortably in German-speaking teams.`;
-}
-
-function contactAnswer(l) {
-  const p = DATA.person;
-  return l === "de"
-    ? `So erreichst du Khaled:\n\n- E-Mail: ${p.email}\n- LinkedIn: ${p.links.linkedin}\n- GitHub: ${p.links.github}\n- Kontaktformular: ${DATA.pages.contact.de}\n\nEr lebt in Trier und arbeitet selbstständig (B2B) mit seinem Unternehmen Nefrin.`
-    : `Here's how to reach Khaled:\n\n- Email: ${p.email}\n- LinkedIn: ${p.links.linkedin}\n- GitHub: ${p.links.github}\n- Contact form: ${DATA.pages.contact.en}\n\nHe's based in Trier, Germany, and works self-employed (B2B) through his company Nefrin.`;
-}
-
-function cvAnswer(l) {
-  const de = DATA.cv.map((c) => `- ${c.label.de}: ${c.file}`).join("\n");
-  const en = DATA.cv.map((c) => `- ${c.label.en}: ${c.file}`).join("\n");
-  return l === "de"
-    ? `Es gibt zwei Lebenslauf-Versionen (je max. 2 Seiten, ATS-freundlich), jeweils auf Deutsch und Englisch:\n\n${de}`
-    : `There are two CV versions (max. 2 pages each, ATS-friendly), each in English and German:\n\n${en}`;
-}
-
-function ratesAnswer(l) {
-  return l === "de"
-    ? `Stundensätze, Verfügbarkeit und Starttermin sind nicht veröffentlicht – das klärt Khaled direkt (${DATA.person.email}). Was ich sagen kann: Er arbeitet selbstständig (B2B) mit seinem Unternehmen Nefrin und ist offen für Projekte und Zusammenarbeit als AI- oder Full-Stack-Engineer sowie für passende Rollen in Deutschland.`
-    : `Rates, availability and start dates aren't published – Khaled agrees those directly (${DATA.person.email}). What I can tell you: he works self-employed (B2B) through his company Nefrin and is open to projects and collaboration as an AI or full-stack engineer, as well as suitable roles in Germany.`;
-}
-
-function personAnswer(l) {
-  return l === "de"
-    ? `Khaled ist AI & Full-Stack Software Engineer in Trier: Er baut intelligente digitale Produkte und verbindet dabei KI, Full-Stack-Entwicklung, Mobile und menschzentriertes Design.\n\nEr hat erst Architektur, dann Informatik studiert (B.Sc., Avicenna University), war mehrere Jahre UI/UX-Designer und baut seit 2022 eigene Produkte – heute mit seinem Unternehmen Nefrin in Trier. Aus seinen Projekten sieht man vor allem Neugier und Macher-Mentalität: Er erkennt reale Probleme (Taxipreise in Kabul, Straßen ohne Namen, Hotels, die Preise von Hand prüfen) und baut dafür funktionierende Lösungen – mit viel Liebe zum Detail bei UX und Technik.`
-    : `Khaled is an AI & full-stack software engineer in Trier, Germany: he builds intelligent digital products by combining AI, full-stack engineering, mobile development and human-centred design.\n\nHe first studied architecture, then computer science (B.Sc., Avicenna University), worked several years as a UI/UX designer and has been building his own products since 2022 – today with his company Nefrin in Trier. His projects show curiosity and a builder mindset: he spots real problems (taxi fares in Kabul, streets without names, hotels checking prices by hand) and builds working solutions for them – with real care for UX and technical detail.`;
-}
-
-function greetingAnswer(l) {
-  return l === "de"
-    ? "Hallo! Ich bin Khaleds KI-Assistent. Frag mich zu seinen Projekten, seiner KI- und Full-Stack-Erfahrung, seinem Werdegang oder wie du ihn erreichst."
-    : "Hi! I'm Khaled's AI assistant. Ask me about his projects, his AI and full-stack experience, his background, or how to reach him.";
-}
-
-const FOLLOWUPS = {
-  de: { projects: ["Was ist KIS?", "Was macht der Mizzz MCP-Server?", "Welche Mobile-Apps hat er gebaut?"], project: ["Welche anderen Projekte gibt es?", "Welche KI-Erfahrung hat Khaled?", "Wie erreiche ich Khaled?"], default: ["Welche Projekte hat Khaled gebaut?", "Welche KI-Erfahrung hat er?", "Was für ein Mensch ist er?"] },
-  en: { projects: ["What is KIS?", "What does the Mizzz MCP server do?", "Which mobile apps has he built?"], project: ["What other projects are there?", "What AI experience does Khaled have?", "How can I contact Khaled?"], default: ["Which projects has Khaled built?", "What AI experience does he have?", "What kind of person is he?"] },
+const ANSWERS = {
+  whatdoes: (l) => l === "de"
+    ? "Khaled ist AI- & Full-Stack-Software-Engineer in Trier. Mit seinem Unternehmen Nefrin baut er digitale Produkte mit KI – von Web-Plattformen bis zu Android-Apps. Soll ich dir ein paar Projekte zeigen?"
+    : "Khaled is an AI & full-stack software engineer in Trier, Germany. With his company Nefrin he builds digital products with AI – from web platforms to Android apps. Want to see a few projects?",
+  diff: (l) => l === "de"
+    ? "Er verbindet drei Dinge, die sonst oft getrennt sind: Softwareentwicklung, Produktdesign und KI. Dadurch baut er Produkte komplett selbst – von der Idee über die Architektur bis zur fertigen App, wie bei KIS oder Mizzz."
+    : "He combines three things that are usually separate: software engineering, product design and AI. That lets him build complete products on his own – from idea to architecture to the finished app, like KIS or Mizzz.",
+  cv: (l) => l === "de"
+    ? `Klar! Es gibt zwei Versionen:\n\n${DATA.cv.filter((c) => c.lang === "de").map((c) => `- ${c.label.de}: ${c.file}`).join("\n")}\n\nAuch auf Englisch im Bereich Lebenslauf: ${DATA.pages.cv.de}`
+    : `Sure! There are two versions:\n\n${DATA.cv.filter((c) => c.lang === "en").map((c) => `- ${c.label.en}: ${c.file}`).join("\n")}\n\nGerman versions are in the CV section: ${DATA.pages.cv.en}`,
+  contact: (l) => l === "de"
+    ? `Am besten per E-Mail an ${DATA.person.email} oder über LinkedIn: ${DATA.person.links.linkedin}`
+    : `Easiest is email: ${DATA.person.email} – or LinkedIn: ${DATA.person.links.linkedin}`,
+  ai: (l) => l === "de"
+    ? `Khaled baut KI in echte Produkte ein: Bei **KIS** bedient ein KI-Copilot das System über Werkzeuge mit Sicherheitsregeln und menschlicher Freigabe, und bei **Mizzz** läuft ein MCP-Server, über den ChatGPT oder Claude sicher auf Restaurantdaten zugreifen. Soll ich eins davon genauer erklären?`
+    : `Khaled builds AI into real products: in **KIS** an AI copilot operates the system through tools with safety rules and human approval, and **Mizzz** has a live MCP server that lets ChatGPT or Claude access restaurant data safely. Want me to explain one of them?`,
+  skills: (l) => l === "de"
+    ? "Vor allem Python/FastAPI und Next.js/TypeScript im Web, Kotlin/Jetpack Compose und Flutter für Mobile, Supabase/PostgreSQL als Backend – und LLM-Integration mit Tool Calling, MCP und RAG. Dazu kommt UX/UI-Design."
+    : "Mainly Python/FastAPI and Next.js/TypeScript on the web, Kotlin/Jetpack Compose and Flutter for mobile, Supabase/PostgreSQL as backend – plus LLM integration with tool calling, MCP and RAG. He's also a UX/UI designer.",
+  experience: (l) => l === "de"
+    ? "Khaled ist selbstständiger Software- und KI-Engineer mit seinem Unternehmen Nefrin und baut seit 2022 eigene Produkte. Davor war er mehrere Jahre UI/UX-Designer, zuletzt als Team Lead bei Microcis."
+    : "Khaled is a self-employed software and AI engineer with his company Nefrin and has been building his own products since 2022. Before that he spent several years as a UI/UX designer, most recently as team lead at Microcis.",
+  education: (l) => l === "de"
+    ? "Er hat einen B.Sc. in Informatik (Avicenna University, 2016–2020) und hat davor Architektur studiert. 2025 folgte eine UX/UI-Weiterbildung an der mdh, 2026 eine Weiterbildung in Generative & Agentic AI."
+    : "He has a B.Sc. in Computer Science (Avicenna University, 2016–2020) and studied architecture before that. In 2025 he did a UX/UI course at mdh, and in 2026 a course in generative & agentic AI.",
+  languages: (l) => l === "de" ? "Deutsch (C1), Englisch fließend und Dari/Persisch als Muttersprache." : "German (C1), fluent English and native Dari/Persian.",
+  rates: (l) => l === "de"
+    ? `Preise und Verfügbarkeit sind nicht veröffentlicht – das klärt Khaled am besten direkt (${DATA.person.email}). Er arbeitet selbstständig (B2B) und ist offen für Projekte und passende Rollen.`
+    : `Rates and availability aren't published – best to ask Khaled directly (${DATA.person.email}). He works self-employed (B2B) and is open to projects and suitable roles.`,
+  person: (l) => l === "de"
+    ? "Khaled ist AI- & Full-Stack-Engineer in Trier. Er ist neugierig, baut lieber, als lange zu reden, und achtet auf Details – von der Architektur bis zur Bedienung."
+    : "Khaled is an AI & full-stack engineer based in Trier, Germany. He's curious, prefers building over talking, and cares about details – from architecture to user experience.",
 };
 
-const FA_LEAD = "این پاسخ فعلاً به انگلیسی است:\n\n";
-
 /**
- * @returns {{ text: string, followups: string[], intent: string }}
+ * @param {string} question latest user message
+ * @param {{pageLang?: string, preferred?: string, lastProject?: string}} ctx
+ * @returns {{ text: string, followups: string[], intent: string, lang: string }}
  */
-export function answerOffline(question, pageLang = "en", chunks = []) {
-  const lang = detectLang(question, pageLang);
-  const l = L(lang);
-  const lead = lang === "fa" ? FA_LEAD : "";
-  const projects = mentionedProjects(question);
+export function answerOffline(question, ctx = {}) {
+  const lang = resolveLang(question, ctx.preferred, ctx.pageLang);
+  const l = C(lang);
   const intent = detectIntent(question);
-  let text, fk = "default";
+  const projects = mentionedProjects(question);
+  const pre = lang === "fa" && !SMALL[intent] ? "این پاسخ فعلاً به انگلیسی است:\n\n" : "";
+  let text, fk = "more";
 
-  if (projects.length === 1 && intent !== "projects") { text = projectAnswer(projects[0], l); fk = "project"; }
-  else if (projects.length > 1) { text = projects.slice(0, 3).map((p) => projectAnswer(p, l)).join("\n\n---\n\n"); fk = "project"; }
+  if (SMALL[intent]) { text = SMALL[intent][lang]; fk = "start"; }
+  else if (projects.length && intent === "skills") { text = projectDetails(projects[0], l); fk = "project"; }
+  else if (projects.length === 1 && intent !== "projects") { text = projectAnswer(projects[0], l); fk = "project"; }
+  else if (projects.length > 1) { text = projects.slice(0, 3).map((p) => projectAnswer(p, l)).join("\n\n"); fk = "project"; }
+  else if (intent === "skills" && ctx.lastProject && by(ctx.lastProject) && /(it|its|that|this|there|dahinter|dafür|davon|dabei|stack)/i.test(question)) { text = projectDetails(by(ctx.lastProject), l); fk = "project"; }
   else if (intent === "projects") { text = projectsAnswer(l, question); fk = "projects"; }
-  else if (intent === "cv") text = cvAnswer(l);
-  else if (intent === "contact") text = contactAnswer(l);
-  else if (intent === "ai") text = aiAnswer(l);
-  else if (intent === "skills") text = skillsAnswer(l);
-  else if (intent === "experience") text = experienceAnswer(l);
-  else if (intent === "education") text = educationAnswer(l);
-  else if (intent === "languages") text = languagesAnswer(l);
-  else if (intent === "rates") text = ratesAnswer(l);
-  else if (intent === "person") text = personAnswer(l);
-  else if (intent === "greeting") text = greetingAnswer(l);
-  else {
-    // Unknown topic: best retrieved project if any, otherwise a short honest menu.
-    const p = null;
-    text = p
-      ? projectAnswer(p, l)
-      : l === "de"
-        ? "Dazu habe ich gerade keine genaue Antwort. Ich kann dir aber genau sagen, welche Projekte Khaled gebaut hat, welche Technologien er nutzt, welche KI-Erfahrung er hat, wie sein Werdegang aussieht oder wie du ihn erreichst."
-        : "I don't have a precise answer to that right now. But I can tell you exactly which projects Khaled has built, which technologies he uses, what AI experience he has, what his background looks like, or how to reach him.";
-    fk = p ? "project" : "default";
-  }
-  return { text: lead + text, followups: FOLLOWUPS[l][fk], intent: intent || (projects.length ? "project" : "unknown") };
+  else if (ANSWERS[intent]) text = ANSWERS[intent](l);
+  else text = SMALL.unknown[lang];
+
+  return { text: pre + text, followups: FOLLOWUPS[lang][fk], intent: intent || (projects.length ? "project" : "unknown"), lang };
 }

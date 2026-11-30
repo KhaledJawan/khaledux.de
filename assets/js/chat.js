@@ -283,7 +283,10 @@
         node.innerHTML = markdown(answer);
         if (stick) scroll();
       } else if (ev.t === "followups") followups = ev.items || [];
-      else if (ev.t === "done") degraded = !!ev.degraded;
+      else if (ev.t === "done") {
+        degraded = !!ev.degraded;
+        if (ev.lang === "de" || ev.lang === "en" || ev.lang === "fa") state.memory.lang = ev.lang;
+      }
       else if (ev.t === "error") failed = true;
     }).catch(function (e) {
       failed = true;
@@ -302,6 +305,11 @@
         // project cards for projects mentioned for the first time
         var mentioned = projectsIn(answer).filter(function (p) { return state.memory.projects.indexOf(p.slug) < 0; }).slice(0, 2);
         projectsIn(text + " " + answer).forEach(function (p) { if (state.memory.projects.indexOf(p.slug) < 0) state.memory.projects.push(p.slug); });
+        // the project currently in focus: named in the question, or the only one in the answer
+        var inQ = projectsIn(text), inA = projectsIn(answer);
+        if (inQ.length === 1) state.memory.focus = inQ[0].slug;
+        else if (inA.length === 1) state.memory.focus = inA[0].slug;
+        else if (inA.length > 1) state.memory.focus = null;
         if (mentioned.length) {
           cards(mentioned);
           state.cards.push({ after: state.messages.length - 1, slugs: mentioned.map(function (p) { return p.slug; }) });
