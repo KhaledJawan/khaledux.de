@@ -13,7 +13,7 @@ import { buildKnowledge, PROJECT_ALIASES } from "./knowledge.mjs";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = P.SITE_URL;
 const LANGS = ["de", "en"];
-const ASSET_V = "20261130f";
+const ASSET_V = "20261130g";
 const written = [];
 
 // ---------- helpers ----------
@@ -272,7 +272,12 @@ ${header(lang, "home", alt)}
 
   <section id="about" class="section" aria-labelledby="about-title">
     <div class="wrap about-grid">
-      <div class="section-head section-head--side"><h2 id="about-title">${esc(S.about)}</h2></div>
+      <div class="section-head section-head--side">
+        <h2 id="about-title">${esc(S.about)}</h2>
+        <figure class="about-photo reveal">
+          <picture><source srcset="/assets/img/khaled-mohebi-koeln.webp" type="image/webp"><img src="/assets/img/khaled-mohebi-koeln.jpg" width="800" height="1000" loading="lazy" decoding="async" alt="${lang === "de" ? "Khaled Mohebi am Rheinufer in Köln, im Hintergrund der Kölner Dom" : "Khaled Mohebi on the Rhine in Cologne, with Cologne Cathedral in the background"}"></picture>
+        </figure>
+      </div>
       <div class="about-copy">
         ${t(P.person.about, lang).map((p) => `<p>${esc(p)}</p>`).join("")}
         <h3 class="h-small">${esc(S.languages)}</h3>

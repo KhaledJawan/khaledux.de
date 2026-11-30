@@ -211,10 +211,13 @@ ul, ol { margin: 0; padding: 0; }
 /* ---------- about ---------- */
 .about-grid { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: clamp(24px, 5vw, 64px); }
 .about-copy p { color: var(--text-2); font-size: 1.05rem; max-width: 66ch; }
+.section-head--side { align-content: start; }
+.about-photo { margin: 20px 0 0; max-width: 380px; }
+.about-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; border: 1px solid var(--line); background: var(--bg-alt); }
 .lang-list { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .lang-list li { display: grid; gap: 2px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); }
 .lang-list span { color: var(--muted); font-size: 0.9rem; }
-@media (max-width: 760px) { .about-grid { grid-template-columns: 1fr; } .lang-list { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .about-grid { grid-template-columns: 1fr; } .lang-list { grid-template-columns: 1fr; } .about-photo { max-width: 100%; margin-top: 16px; } }
 
 /* ---------- timeline ---------- */
 .timeline-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 5vw, 64px); }
