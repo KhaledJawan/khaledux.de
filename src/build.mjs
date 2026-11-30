@@ -13,7 +13,7 @@ import { buildKnowledge, PROJECT_ALIASES } from "./knowledge.mjs";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = P.SITE_URL;
 const LANGS = ["de", "en"];
-const ASSET_V = "20261130g";
+const ASSET_V = "20261130h";
 const written = [];
 
 // ---------- helpers ----------
