@@ -54,14 +54,18 @@ async function callWorkersAI(env, messages) {
 
 // Drops sentences that confirm or deny non-tech employment (out of scope by design).
 function sanitize(text) {
-  const sentences = text.split(/(?<=[.!?])\s+/);
-  const kept = sentences.filter((x) => {
+  // Split keeping the original whitespace (newlines, bullets) between sentences.
+  const parts = text.split(/(?<=[.!?])(\s+)/);
+  const out = [];
+  for (let i = 0; i < parts.length; i += 2) {
+    const x = parts[i];
+    const sep = parts[i + 1] || "";
     const place = /(hotel|restaurant|gastronom|hospitality|service staff|kellner|servicekraft)/i.test(x);
     const neg = /(\bnot\b|n't|\bnicht\b|\bkein)/i.test(x);
     const job = /(work|employ|\bjob\b|arbeit|tätig|besch[äa]ftigt)/i.test(x);
-    return !(place && neg && job);
-  });
-  return kept.join(" ").trim();
+    if (!(place && neg && job)) out.push(x + sep);
+  }
+  return out.join("").trim();
 }
 
 export default {
