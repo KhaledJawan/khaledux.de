@@ -48,12 +48,12 @@ export const person = {
   about: {
     de: [
       "Ich bin Software Engineer mit einem B.Sc. in Informatik und einem Hintergrund im Produktdesign. Ich baue Produkte gern vollständig: vom Problemverständnis über Datenmodell und Backend bis zur Web- oder Android-App und der KI-Schicht darüber.",
-      "Seit 2022 entwickle ich eigenständig Software- und KI-Produkte, heute mit meinem Unternehmen Nefrin: eine KI-gestützte Revenue-Intelligence-Plattform für Hotels, eine Restaurant-Plattform mit Offline-fähigem lokalem Server, eine Mobilitäts-App für Afghanistan, eine offene Adress- und Kartenplattform für Kabul und eine Buchungsplattform für lokale Unternehmen.",
+      "Seit 2022 entwickle ich eigenständig Software- und KI-Produkte, heute mit meinem Unternehmen Nefrin – über 15 Produkte von der Idee bis zum laufenden System: eine KI-gestützte Revenue-Intelligence-Plattform für Hotels, ein Restaurant-Ökosystem mit fünf Apps und einem MCP-Server für KI-Assistenten, eine Mobilitätsplattform und eine offene Adressplattform für Kabul, eine Community-Plattform für Persischsprachige in Deutschland, Marktplätze, Lern-Apps und eine Buchungsplattform.",
       "Meine Jahre als UX/UI-Designer prägen, wie ich entwickle: Ich beginne beim Menschen, der das Produkt benutzt, und achte darauf, dass KI-Funktionen nachvollziehbar, sicher und kontrollierbar bleiben. Ich lebe in Trier, spreche Deutsch auf C1-Niveau und arbeite selbstständig (B2B) mit meinem Unternehmen Nefrin – für Projekte und Zusammenarbeit als AI- oder Full-Stack-Engineer bin ich offen.",
     ],
     en: [
       "I'm a software engineer with a B.Sc. in Computer Science and a background in product design. I like building products end to end: from understanding the problem through the data model and backend to the web or Android app and the AI layer on top.",
-      "Since 2022 I have been building software and AI products independently, now through my company Nefrin: an AI-assisted revenue intelligence platform for hotels, a restaurant platform with an offline-capable local server, a mobility app for Afghanistan, an open address and mapping platform for Kabul, and a booking platform for local businesses.",
+      "Since 2022 I have been building software and AI products independently, now through my company Nefrin – more than 15 products from idea to running system: an AI-assisted revenue intelligence platform for hotels, a restaurant ecosystem with five apps and an MCP server for AI assistants, a mobility platform and an open address platform for Kabul, a community platform for Persian speakers in Germany, marketplaces, learning apps and a booking platform.",
       "My years as a UX/UI designer shape how I engineer: I start with the people who use the product, and I make sure AI features stay transparent, safe and under human control. I live in Trier, speak German at C1 level, and work self-employed (B2B) through my own company, Nefrin – open to projects and collaboration as an AI or full-stack engineer.",
     ],
   },
@@ -71,7 +71,7 @@ export const skills = [
     id: "ai",
     title: { de: "Künstliche Intelligenz", en: "Artificial Intelligence" },
     items: [
-      "Generative AI", "Agentic AI", "LLM Integration (OpenAI, Anthropic)",
+      "Generative AI", "Agentic AI", "LLM Integration (OpenAI, Anthropic, Gemini)",
       "Retrieval-Augmented Generation (RAG)", "Model Context Protocol (MCP)", "LangChain",
       "AI Agents", "Tool Calling", "AI Workflow Automation",
     ],
@@ -89,12 +89,12 @@ export const skills = [
   {
     id: "mobile",
     title: { de: "Mobile Engineering", en: "Mobile Engineering" },
-    items: ["Android Development", "Kotlin", "Java", "Jetpack Compose", "Compose Multiplatform", "Flutter", "Dart"],
+    items: ["Android Development", "Kotlin", "Java", "Jetpack Compose", "Wear OS", "Compose Multiplatform", "Flutter", "Dart"],
   },
   {
     id: "data",
     title: { de: "Datenbanken & Infrastruktur", en: "Database & Infrastructure" },
-    items: ["PostgreSQL", "PostGIS", "Supabase", "Firebase", "MySQL", "SQLite", "Redis", "Docker", "CI/CD", "Vercel", "Cloudflare"],
+    items: ["PostgreSQL", "PostGIS", "pgvector", "Supabase", "Cloudflare Workers / D1", "Firebase", "MySQL", "SQLite", "Redis", "Docker", "CI/CD", "Vercel", "Cloudflare"],
   },
   {
     id: "design",
@@ -109,6 +109,7 @@ export const experience = [
     id: "independent",
     title: { de: "Gründer & selbstständiger Software- & KI-Entwickler (B2B)", en: "Founder & Independent Software & AI Engineer (B2B)" },
     org: { de: "Nefrin (eigenes Unternehmen)", en: "Nefrin (own company)" },
+    url: "https://nefrin.dev",
     place: { de: "Trier, Deutschland", en: "Trier, Germany" },
     start: "2022-10", end: null, review: true,
     summary: {
@@ -118,15 +119,17 @@ export const experience = [
     bullets: {
       de: [
         "KIS: KI-gestützte Revenue-Intelligence-Plattform für Hotels (Next.js, FastAPI, PostgreSQL, Celery/Redis) mit KI-Copilot über ein Tool-Registry, Freigabe-Workflows und Pricing-Safety-Engine.",
-        "Mizzz: Restaurant-Plattform auf Supabase mit Web-App und lokalem On-Premise-Server (Rust/Tauri, SQLite) für den Offline-Betrieb.",
+        "Mizzz: Restaurant-Ökosystem auf einem gemeinsamen Supabase-Backend – Web-Apps, vier native Android-Apps inkl. Wear OS, lokaler Offline-Server (Rust/Tauri) und ein live geschalteter MCP-Server mit eigenem OAuth-2.1-Server für ChatGPT und Claude.",
+        "Miz AI: KI-first Food-Assistent (Flutter, Gemini Tool Calling, Bild-OCR von Speisekarten) mit Anbindung an den Mizzz-Katalog.",
         "Teksi1: native Android-Fahrer-App (Kotlin, Jetpack Compose, Supabase) mit Live-Standort, Fahrpreisverhandlung und Vermietungs-Dashboard.",
-        "OMA und iName: Next.js-/Supabase-Plattformen mit PostGIS, Row-Level-Security, versionierter API und kollisionsfreier Terminbuchung.",
+        "Live-Plattformen wie Farsi Familie, iName, OMA und ATAN PRO (Next.js/Supabase, Cloudflare Workers) mit Row-Level-Security, PostGIS, versionierten APIs und getesteter Mandantenisolation.",
       ],
       en: [
         "KIS: AI-assisted hotel revenue intelligence platform (Next.js, FastAPI, PostgreSQL, Celery/Redis) with an AI copilot built on a tool registry, approval workflows and a pricing safety engine.",
-        "Mizzz: restaurant platform on Supabase with a web app and an on-premise local server (Rust/Tauri, SQLite) for offline operation.",
+        "Mizzz: restaurant ecosystem on one shared Supabase backend – web apps, four native Android apps including Wear OS, an offline local server (Rust/Tauri) and a live MCP server with its own OAuth 2.1 server for ChatGPT and Claude.",
+        "Miz AI: AI-first food assistant (Flutter, Gemini tool calling, menu-photo OCR) connected to the Mizzz catalog.",
         "Teksi1: native Android driver app (Kotlin, Jetpack Compose, Supabase) with live location, fare negotiation and a rental dashboard.",
-        "OMA and iName: Next.js/Supabase platforms with PostGIS, row-level security, a versioned API and conflict-free appointment booking.",
+        "Live platforms such as Farsi Familie, iName, OMA and ATAN PRO (Next.js/Supabase, Cloudflare Workers) with row-level security, PostGIS, versioned APIs and tested tenant isolation.",
       ],
     },
     cv: true,
@@ -276,8 +279,8 @@ export const achievements = [
     id: "products",
     title: { de: "Eigenständige Produktentwicklung", en: "Independent product development" },
     text: {
-      de: "Mehrere eigene Produkte konzipiert, entwickelt und veröffentlicht – darunter iName (live), Teksi1, OMA, Mizzz und KIS.",
-      en: "Designed, built and shipped several products of my own – including iName (live), Teksi1, OMA, Mizzz and KIS.",
+      de: "Über 15 eigene Produkte konzipiert und entwickelt; live u. a. iName, Farsi Familie, ATAN PRO, OMA, Mizzz (inkl. MCP-Server) und die KIS-Demo.",
+      en: "Designed and built more than 15 products of my own; live ones include iName, Farsi Familie, ATAN PRO, OMA, Mizzz (including its MCP server) and the KIS demo.",
     },
   },
   {

@@ -29,7 +29,7 @@
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
-<link rel="stylesheet" href="/assets/css/site.css?v=20261130b">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261130c">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.khaledux.de/en/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://www.khaledux.de/en/projects/"},{"@type":"ListItem","position":3,"name":"KIS","item":"https://www.khaledux.de/en/projects/kis/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"KIS","description":"A revenue management platform that monitors competitor hotel prices, analyses pricing history and supports pricing decisions with an AI copilot, approval workflows and hard safety rules.","applicationCategory":"AI / Hospitality / SaaS","url":"https://kis.mizzz.net","image":"https://www.khaledux.de/assets/projects/kis-architecture.png","creator":{"@id":"https://www.khaledux.de/#person"},"inLanguage":"en","keywords":"Python, FastAPI, PostgreSQL, PostGIS, SQLAlchemy, Celery, Redis, Next.js, React, TypeScript, Tailwind CSS, ECharts, OpenAI API, Anthropic API, Docker, Cloudflare Tunnel"}</script>
 </head>
@@ -81,25 +81,25 @@
   </article>
   <section class="section section--alt"><div class="wrap">
     <div class="section-head"><h2>More projects</h2></div>
-    <div class="projects-grid"><article class="project-card reveal">
+    <div class="projects-grid"><article class="project-card reveal" data-groups="ai web mobile">
   <a class="project-media" href="/en/projects/mizzz/" tabindex="-1" aria-hidden="true"><img src="/assets/projects/mizzz.webp" width="1280" height="800" alt="Screenshot of the website of Mizzz" loading="lazy" decoding="async" sizes="(min-width: 900px) 33vw, 100vw"></a>
   <div class="project-body">
-    <div class="project-meta"><span class="status status--mvp">MVP</span><span class="category">SaaS / Full-Stack / AI Integration</span></div>
-    <h3><a href="/en/projects/mizzz/">Mizzz <span class="tagline">— Restaurant Management Platform</span></a></h3>
-    <p>A digital ecosystem for restaurants, cafés, bars and event venues: Mizzz for owners and managers, Timz for staff and Orderz for the floor – connected through one shared backend.</p>
-    <ul class="tags" aria-label="Tech stack"><li>Next.js</li><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>Supabase</li></ul>
+    <div class="project-meta"><span class="status status--mvp">MVP</span><span class="category">SaaS / Full-Stack / Mobile / AI Integration</span></div>
+    <h3><a href="/en/projects/mizzz/">Mizzz <span class="tagline">— Restaurant Platform &amp; App Ecosystem</span></a></h3>
+    <p>An ecosystem for restaurants, cafés, bars and event venues: web platform and manager app, native Android apps for management, staff (Timz), floor service (Orderz) and smartwatch (Orderz Watch), an offline local server, and an MCP server that lets ChatGPT or Claude access restaurant data safely – all on one shared backend.</p>
+    <ul class="tags" aria-label="Tech stack"><li>Kotlin</li><li>Jetpack Compose</li><li>Wear OS</li><li>Next.js</li><li>React</li></ul>
     <a class="text-link" href="/en/projects/mizzz/">Read case study <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
   </div>
-</article><article class="project-card reveal">
+</article><article class="project-card reveal" data-groups="web mobile">
   <a class="project-media" href="/en/projects/teksi1/" tabindex="-1" aria-hidden="true"><img src="/assets/projects/teksi1.webp" width="1280" height="800" alt="Screenshot of the website of Teksi1" loading="lazy" decoding="async" sizes="(min-width: 900px) 33vw, 100vw"></a>
   <div class="project-body">
     <div class="project-meta"><span class="status status--mvp">MVP</span><span class="category">Mobile / Mobility / Geospatial</span></div>
     <h3><a href="/en/projects/teksi1/">Teksi1 <span class="tagline">— Mobility Platform for Afghanistan</span></a></h3>
-    <p>A digital mobility platform for Afghanistan: rides at fair, upfront prices, airport pickup, car rental and trip sharing – in English, Dari and Pashto.</p>
-    <ul class="tags" aria-label="Tech stack"><li>Kotlin</li><li>Jetpack Compose</li><li>Material 3</li><li>Hilt</li><li>Google Maps</li></ul>
+    <p>A mobility platform for Afghanistan: rides at upfront prices, airport pickup, car rental and trip sharing – with a rider app, a driver app, a shared backend and an admin dashboard, in English, Dari and Pashto.</p>
+    <ul class="tags" aria-label="Tech stack"><li>Kotlin</li><li>Jetpack Compose</li><li>Hilt</li><li>Google Maps</li><li>Supabase</li></ul>
     <a class="text-link" href="/en/projects/teksi1/">Read case study <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
   </div>
-</article><article class="project-card reveal">
+</article><article class="project-card reveal" data-groups="web">
   <a class="project-media" href="/en/projects/open-map-afghanistan/" tabindex="-1" aria-hidden="true"><img src="/assets/projects/oma.webp" width="1280" height="800" alt="Screenshot of the website of Open Map Afghanistan" loading="lazy" decoding="async" sizes="(min-width: 900px) 33vw, 100vw"></a>
   <div class="project-body">
     <div class="project-meta"><span class="status status--mvp">MVP</span><span class="category">Geospatial / Data Engineering</span></div>
@@ -123,8 +123,8 @@
   </div>
 </footer>
 <div id="chat-root" data-lang="en" data-i18n="{&quot;open&quot;:&quot;Ask Khaled's AI assistant&quot;,&quot;title&quot;:&quot;Khaled's AI assistant&quot;,&quot;subtitle&quot;:&quot;Knows his projects, skills and journey&quot;,&quot;welcome&quot;:&quot;Hi! I'm Khaled's AI assistant. You can ask me about his projects, technical skills, professional journey, or even what kind of person he is. What would you like to know?&quot;,&quot;placeholder&quot;:&quot;Ask anything about Khaled…&quot;,&quot;send&quot;:&quot;Send&quot;,&quot;typing&quot;:&quot;Thinking…&quot;,&quot;reset&quot;:&quot;New conversation&quot;,&quot;close&quot;:&quot;Close&quot;,&quot;disclaimer&quot;:&quot;AI-generated answers can contain mistakes. The conversation is only kept in this browser tab.&quot;,&quot;error&quot;:&quot;Something went wrong. Please try again.&quot;,&quot;rate&quot;:&quot;Too many questions at once – please try again in a moment.&quot;,&quot;degraded&quot;:&quot;Answered without the AI model (daily limit reached)&quot;,&quot;project&quot;:&quot;Project&quot;,&quot;viewCase&quot;:&quot;Case study&quot;,&quot;suggestions&quot;:[&quot;What makes Khaled different?&quot;,&quot;What is his most interesting AI project?&quot;,&quot;What kind of person is he?&quot;,&quot;How does he approach software development?&quot;,&quot;Tell me about his technical experience.&quot;,&quot;What could he bring to our engineering team?&quot;]}"></div>
-<script src="/assets/js/site.js?v=20261130b" defer></script>
-<script src="/assets/js/chat-data.js?v=20261130b" defer></script>
-<script src="/assets/js/chat.js?v=20261130b" defer></script>
+<script src="/assets/js/site.js?v=20261130c" defer></script>
+<script src="/assets/js/chat-data.js?v=20261130c" defer></script>
+<script src="/assets/js/chat.js?v=20261130c" defer></script>
 </body>
 </html>

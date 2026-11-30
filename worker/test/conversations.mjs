@@ -33,7 +33,8 @@ const S = [
     { q: "And what happens if it suggests a bad price anyway?", lang: "en", mustMatch: [/approv|safety|limit|rollback|human/i] },
     { q: "Which stack did he use for the backend there?", lang: "en", mustMatch: [/fastapi|python/i] },
   ] },
-  { id: "mizzz-mcp", persona: "developer", turns: [{ q: "Is the MCP server in Mizzz already live?", lang: "en", mustMatch: [/plan|not (yet )?(built|live)|roadmap/i] }] },
+  { id: "mizzz-mcp", persona: "developer", turns: [{ q: "Is the MCP server in Mizzz already live?", lang: "en", mustMatch: [/live|mcp\.mizzz\.net/i, /read/i] }] },
+  { id: "all-projects", persona: "visitor", turns: [{ q: "Which mobile apps has he built?", lang: "en", mustMatch: [/kotlin|flutter/i, /teksi|mizzz|farsi/i] }] },
   { id: "channel", persona: "business", turns: [{ q: "Can KIS already push prices to our channel manager?", lang: "en", mustMatch: [/sandbox|simulat|not yet|planned/i] }] },
   { id: "de-tech", persona: "developer", turns: [
     { q: "Welche Technologien nutzt Khaled im Backend?", lang: "de", mustMatch: [/python|fastapi|supabase|postgres/i] },

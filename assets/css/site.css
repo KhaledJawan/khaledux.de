@@ -188,6 +188,15 @@ ul, ol { margin: 0; padding: 0; }
 }
 @media (max-width: 640px) { .projects-grid, .featured-grid { grid-template-columns: 1fr; } }
 
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--text-2); font: 550 0.9rem/1 var(--font); cursor: pointer; }
+.chip span { font: 500 0.75rem/1 var(--mono); color: var(--muted); }
+.chip[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+.chip[aria-pressed="true"] span { color: var(--bg); opacity: .7; }
+.project-card[hidden] { display: none; }
+.experiments { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--line); }
+.experiments ul { list-style: none; display: grid; gap: 10px; color: var(--text-2); max-width: 80ch; }
+
 /* ---------- skills ---------- */
 .skills-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .skill-group { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }

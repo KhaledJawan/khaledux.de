@@ -6,14 +6,14 @@ import { mkdirSync, writeFileSync, readFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as P from "./content/profile.mjs";
-import { projects, STATUS } from "./content/projects.mjs";
+import { projects, STATUS, experiments } from "./content/projects.mjs";
 import { ui, routes, seo } from "./i18n.mjs";
 import { buildKnowledge } from "./knowledge.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = P.SITE_URL;
 const LANGS = ["de", "en"];
-const ASSET_V = "20261130b";
+const ASSET_V = "20261130c";
 const written = [];
 
 // ---------- helpers ----------
@@ -50,6 +50,21 @@ const icon = {
   chat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H9l-5 4V5.5Z"/><path fill="currentColor" d="M8.5 10.2h.01M12 10.2h.01M15.5 10.2h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
 };
 
+const GROUPS = {
+  ai: { de: "KI", en: "AI" },
+  web: { de: "Web & SaaS", en: "Web & SaaS" },
+  mobile: { de: "Mobile", en: "Mobile" },
+  early: { de: "Prototyp & Konzept", en: "Prototype & Concept" },
+};
+const groupsOf = (p) => {
+  const c = p.category.en.toLowerCase();
+  const g = [];
+  if (/\bai\b/.test(c)) g.push("ai");
+  if (/saas|web|full-stack|e-commerce|community|education|api|geospatial/.test(c) || p.stack?.some((x) => /next\.js|astro|cloudflare workers/i.test(x))) g.push("web");
+  if (/mobile/.test(c) || p.stack?.some((x) => /kotlin|flutter|android/i.test(x))) g.push("mobile");
+  if (["prototype", "concept"].includes(p.status)) g.push("early");
+  return g;
+};
 const statusBadge = (p, lang) => `<span class="status status--${p.status}">${esc(t(STATUS[p.status], lang))}</span>`;
 const list = (items, cls = "") => (items && items.length ? `<ul class="${cls}">${items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>` : "");
 const shot = (p, lang, sizes = "(min-width: 900px) 50vw, 100vw", eager = false) =>
@@ -180,7 +195,7 @@ const crumbs = (lang, items) => ({
 function projectCard(p, lang, big = false) {
   const L = ui[lang];
   const href = routes[lang].project(p.slug);
-  return `<article class="project-card${big ? " project-card--big" : ""} reveal">
+  return `<article class="project-card${big ? " project-card--big" : ""} reveal" data-groups="${groupsOf(p).join(" ")}">
   <a class="project-media" href="${href}" tabindex="-1" aria-hidden="true">${shot(p, lang, big ? "(min-width: 900px) 55vw, 100vw" : "(min-width: 900px) 33vw, 100vw")}</a>
   <div class="project-body">
     <div class="project-meta">${statusBadge(p, lang)}<span class="category">${esc(t(p.category, lang))}</span></div>
@@ -195,7 +210,7 @@ function projectCard(p, lang, big = false) {
 function timelineItem(item, lang) {
   return `<li class="tl-item${item.compact ? " tl-item--compact" : ""}">
   <p class="tl-date">${esc(range(item, lang))}</p>
-  <div><h4>${esc(t(item.title, lang))}</h4><p class="tl-org">${esc(t(item.org, lang))}${item.place ? ` · ${esc(t(item.place, lang))}` : ""}</p>
+  <div><h4>${esc(t(item.title, lang))}</h4><p class="tl-org">${item.url ? `<a href="${item.url}" target="_blank" rel="noopener">${esc(t(item.org, lang))}</a>` : esc(t(item.org, lang))}${item.place ? ` · ${esc(t(item.place, lang))}` : ""}</p>
   ${item.summary ? `<p>${esc(t(item.summary, lang))}</p>` : ""}</div>
 </li>`;
 }
@@ -331,7 +346,17 @@ ${header(lang, "projects", alt)}
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="${routes[lang].home}">${esc(L.nav.home)}</a><span aria-hidden="true">/</span><span>${esc(L.nav.projects)}</span></nav>
     <h1>${esc(L.sections.allProjects)}</h1><p class="lead">${esc(L.sections.allProjectsLead)}</p>
   </div></section>
-  <section class="section section--tight"><div class="wrap"><div class="projects-grid">${sorted.map((p) => projectCard(p, lang)).join("")}</div></div></section>
+  <section class="section section--tight"><div class="wrap">
+    <div class="filters" role="group" aria-label="${lang === "de" ? "Projekte filtern" : "Filter projects"}">
+      <button type="button" class="chip" aria-pressed="true" data-filter="all">${lang === "de" ? "Alle" : "All"} <span>${sorted.length}</span></button>
+      ${Object.entries(GROUPS).map(([k, v]) => `<button type="button" class="chip" aria-pressed="false" data-filter="${k}">${esc(t(v, lang))} <span>${sorted.filter((p) => groupsOf(p).includes(k)).length}</span></button>`).join("")}
+    </div>
+    <div class="projects-grid" id="project-list">${sorted.map((p) => projectCard(p, lang)).join("")}</div>
+    <div class="experiments">
+      <h2 class="h-small">${lang === "de" ? "Kleinere Tools & Experimente" : "Smaller tools & experiments"}</h2>
+      <ul>${experiments.map((x) => `<li><strong>${esc(x.name)}</strong> – ${esc(t(x.text, lang))}</li>`).join("")}</ul>
+    </div>
+  </div></section>
 </main>
 ${footer(lang)}`;
   const ld = [
@@ -491,7 +516,7 @@ ${urls
 write("sitemap.xml", sm);
 write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /src/\nDisallow: /worker/\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
-const CARD_ALIASES = { teksi1: ["teksi"], "open-map-afghanistan": ["oma"], wordsmap: ["words map"] };
+const CARD_ALIASES = { teksi1: ["teksi"], "open-map-afghanistan": ["oma"], wordsmap: ["words map"], "creator-page": ["creator page", "meta.nefrin.dev"], "atan-pro": ["atan"], "daily-diet": ["dailydiet"] };
 // AI assistant: knowledge files + retrieval index for the Worker, card data for the browser.
 const knowledge = buildKnowledge();
 write("worker/knowledge.js", `// Generated by src/build.mjs from knowledge/ and src/content. Do not edit by hand.\nexport const KNOWLEDGE = ${JSON.stringify(knowledge)};\n`);
@@ -501,7 +526,7 @@ const chatData = Object.fromEntries(
     {
       projects: projects.map((p) => ({
         slug: p.slug, name: p.name, tagline: t(p.tagline, lang), status: t(STATUS[p.status], lang), statusKey: p.status,
-        url: routes[lang].project(p.slug), aliases: [p.name.toLowerCase(), ...(CARD_ALIASES[p.slug] || [])],
+        url: routes[lang].project(p.slug), aliases: [...(p.slug === "creator-page" ? [] : [p.name.toLowerCase()]), ...(CARD_ALIASES[p.slug] || [])],
       })),
     },
   ]),

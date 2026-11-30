@@ -2,7 +2,7 @@
 # Technical skills
 Grouped by area, no self-rated levels. Evidence for each area is in the projects.
 ## Artificial Intelligence
-Generative AI, Agentic AI, LLM Integration (OpenAI, Anthropic), Retrieval-Augmented Generation (RAG), Model Context Protocol (MCP), LangChain, AI Agents, Tool Calling, AI Workflow Automation
+Generative AI, Agentic AI, LLM Integration (OpenAI, Anthropic, Gemini), Retrieval-Augmented Generation (RAG), Model Context Protocol (MCP), LangChain, AI Agents, Tool Calling, AI Workflow Automation
 
 ## Frontend Engineering
 React, Next.js, TypeScript, JavaScript, HTML, CSS, Tailwind CSS, Responsive Web Applications
@@ -11,10 +11,10 @@ React, Next.js, TypeScript, JavaScript, HTML, CSS, Tailwind CSS, Responsive Web 
 Python, FastAPI, Node.js, REST APIs, API Integration, Authentication & Authorization
 
 ## Mobile Engineering
-Android Development, Kotlin, Java, Jetpack Compose, Compose Multiplatform, Flutter, Dart
+Android Development, Kotlin, Java, Jetpack Compose, Wear OS, Compose Multiplatform, Flutter, Dart
 
 ## Database & Infrastructure
-PostgreSQL, PostGIS, Supabase, Firebase, MySQL, SQLite, Redis, Docker, CI/CD, Vercel, Cloudflare
+PostgreSQL, PostGIS, pgvector, Supabase, Cloudflare Workers / D1, Firebase, MySQL, SQLite, Redis, Docker, CI/CD, Vercel, Cloudflare
 
 ## Product Design
 UX/UI Design, Figma, Adobe Creative Suite, Design Systems, Prototyping, UX Research, Human-Centered Design

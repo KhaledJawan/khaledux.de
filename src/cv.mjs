@@ -41,7 +41,7 @@ const TRACKS = {
       en: "AI software engineer with a B.Sc. in Computer Science and a product design background. I build LLM-powered products from architecture to deployment: agentic copilots with tool calling, strict schemas and grounding validation, human-in-the-loop approvals and deterministic safety rules – implemented with Python/FastAPI, PostgreSQL and React/Next.js. Currently deepening generative AI, agentic AI, RAG and MCP through continuing education. Self-employed (B2B) through my own company, Nefrin. German C1, based in Trier, Germany.",
     },
     skillOrder: ["ai", "backend", "frontend", "data", "mobile", "design"],
-    projects: ["kis", "mizzz", "open-map-afghanistan", "iname"],
+    projects: ["kis", "mizzz", "miz-ai", "open-map-afghanistan"],
   },
   fullstack: {
     title: { de: "Full-Stack Software Engineer", en: "Full-Stack Software Engineer" },
@@ -50,7 +50,7 @@ const TRACKS = {
       en: "Full-stack software engineer with a B.Sc. in Computer Science and several independently built products. I own the data model, backend, web and mobile frontend and deployment: Next.js/React and TypeScript, Python/FastAPI, Supabase/PostgreSQL with row-level security, native Android apps in Kotlin and Jetpack Compose, plus AI integration. My UX/UI background keeps products focused on real users. Self-employed (B2B) through my own company, Nefrin. German C1, based in Trier, Germany.",
     },
     skillOrder: ["frontend", "backend", "data", "mobile", "ai", "design"],
-    projects: ["mizzz", "iname", "teksi1", "kis"],
+    projects: ["mizzz", "teksi1", "farsi-familie", "iname", "kis"],
   },
 };
 
@@ -70,23 +70,39 @@ const CVP = {
   },
   mizzz: {
     de: [
-      "Restaurant-Plattform (Speisekarten, QR-Bestellung, Reservierungen, Verkäufe, Bestand, Reports) auf Supabase/PostgreSQL mit RLS und Realtime; Next.js-Web-App.",
-      "Lokaler On-Premise-Server in Rust (axum, SQLite, Tauri 2), der Supabase-Protokolle nachbildet und offline weiterarbeitet; Synchronisation ohne doppelte Verkäufe.",
-      "In Planung: MCP-Server für KI-gestützten Zugriff auf Restaurantdaten.",
+      "Live-MCP-Server (TypeScript, MCP SDK) mit eigenem OAuth-2.1-Server (PKCE, Scopes, Token-Rotation): ChatGPT und Claude lesen Speisekarte, Bestand, Umsätze und Teamzeiten mit den Rechten des Inhabers über Supabase-RLS.",
+      "Ökosystem auf einem Supabase-Backend: Next.js-Web-Apps, native Android-Apps (Kotlin/Compose) für Management, Team, Service und Wear OS.",
+      "Lokaler Offline-Server in Rust (axum, SQLite, Tauri 2), der Supabase-Protokolle nachbildet; Synchronisation ohne doppelte Verkäufe.",
     ],
     en: [
-      "Restaurant platform (menus, QR ordering, bookings, sales, stock, reports) on Supabase/PostgreSQL with RLS and realtime; Next.js web app.",
-      "On-premise local server in Rust (axum, SQLite, Tauri 2) mirroring Supabase protocols to keep working offline; sync without double-counted sales.",
-      "Planned: MCP server for AI-powered access to restaurant data.",
+      "Live MCP server (TypeScript, MCP SDK) with its own OAuth 2.1 server (PKCE, scopes, token rotation): ChatGPT and Claude read menus, stock, sales and staff hours with the owner's permissions via Supabase RLS.",
+      "Ecosystem on one Supabase backend: Next.js web apps and native Android apps (Kotlin/Compose) for management, staff, floor service and Wear OS.",
+      "Offline local server in Rust (axum, SQLite, Tauri 2) mirroring Supabase protocols; sync without double-counted sales.",
+    ],
+  },
+  "miz-ai": {
+    de: [
+      "KI-first Food-Assistent (Flutter): Gemini-Tool-Calling-Loop, bei dem die KI die Oberfläche wählt; Speisekarten-OCR mit dreistufigem Abgleich gegen den Mizzz-Katalog (Supabase Edge Functions).",
+    ],
+    en: [
+      "AI-first food assistant (Flutter): a Gemini tool-calling loop where the AI chooses the interface; menu-photo OCR with three-tier matching against the Mizzz catalog (Supabase edge functions).",
+    ],
+  },
+  "farsi-familie": {
+    de: [
+      "Live-Community-Plattform (Next.js, Supabase, Vercel) für Persischsprachige in Deutschland: Städte, Vereine, Events, Jobs, Finanzberichte; Rollen und Rechte vollständig in RLS, jede Regel per SQL-Test abgesichert, Playwright + axe in CI.",
+    ],
+    en: [
+      "Live community platform (Next.js, Supabase, Vercel) for Persian speakers in Germany: cities, associations, events, jobs, financial reports; roles fully in RLS, every rule covered by SQL tests, Playwright + axe in CI.",
     ],
   },
   teksi1: {
     de: [
-      "Native Android-Fahrer-App (Kotlin, Jetpack Compose, Hilt, Google Maps) auf Supabase: Live-Standort, Fahrtanfragen mit Gegenangeboten, PIN-Fahrtablauf, Mietwagen-Dashboard.",
+      "Zwei native Android-Apps (Fahrgast, Fahrer; Kotlin, Compose, Hilt, Google Maps) auf gemeinsamem Supabase-Backend; serverseitiger Fahrpreis, Live-Tracking, PIN-Start, Mietwagen; Admin-Dashboard (Astro/Cloudflare) mit Zwei-Faktor-Anmeldung.",
       "Rechts-nach-links-Layout für Dari/Paschtu, gedrosselte Hintergrund-Ortung, unit-getesteter Aktivierungs-Zustandsautomat.",
     ],
     en: [
-      "Native Android driver app (Kotlin, Jetpack Compose, Hilt, Google Maps) on Supabase: live location, ride requests with counter-offers, PIN ride flow, rental dashboard.",
+      "Two native Android apps (rider, driver; Kotlin, Compose, Hilt, Google Maps) on a shared Supabase backend; server-side fares, live tracking, PIN start, car rental; admin dashboard (Astro/Cloudflare) with two-factor sign-in.",
       "Right-to-left layout for Dari/Pashto, throttled background location, unit-tested activation state machine.",
     ],
   },

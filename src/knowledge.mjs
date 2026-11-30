@@ -11,7 +11,7 @@ import { join, dirname, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import * as P from "./content/profile.mjs";
-import { projects, STATUS } from "./content/projects.mjs";
+import { projects, STATUS, experiments } from "./content/projects.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const KDIR = join(ROOT, "knowledge");
@@ -22,11 +22,23 @@ const range = (e) => `${e.startLabel ? en(e.startLabel) : ym(e.start)} – ${e.e
 
 export const PROJECT_ALIASES = {
   kis: ["kis", "hotel revenue", "revenue intelligence"],
-  mizzz: ["mizzz", "timz", "orderz", "restaurant platform", "menux"],
+  mizzz: ["mizzz", "timz", "orderz", "restaurant platform", "mcp server"],
   teksi1: ["teksi1", "teksi", "taxi", "ride-hailing", "mobility"],
   "open-map-afghanistan": ["open map afghanistan", "oma", "kabul address", "street naming"],
   wordsmap: ["wordsmap", "words map", "wordmap", "vocabulary app", "language-learning"],
   iname: ["iname", "booking platform", "barbershop"],
+  "miz-ai": ["miz ai", "miz"],
+  "mizzz-mini": ["mizzz mini"],
+  "farsi-familie": ["farsi familie", "farsifamilie"],
+  "farsi-fuehrerschein": ["farsi führerschein", "führerschein", "driving theory", "driving licence"],
+  "atan-pro": ["atan pro", "atan", "afghan fashion"],
+  "creator-page": ["creator page", "instagram creator", "meta.nefrin.dev"],
+  amozgar: ["amozgar"],
+  nolinecode: ["nolinecode", "vs code extension"],
+  pay3a: ["pay3a"],
+  paisa: ["paisa"],
+  "daily-diet": ["daily diet", "dailydiet"],
+  "moon-mood": ["moon mood", "moonmood"],
   jobx: ["jobx", "job discovery"],
   kabultehran: ["kabultehran", "kabul tehran", "food ordering"],
   awaza: ["awaza", "wedding", "event management"],
@@ -65,6 +77,10 @@ ${en(e.summary)}`).join("\n\n")}
   w("skills.md", `# Technical skills
 Grouped by area, no self-rated levels. Evidence for each area is in the projects.
 ${P.skills.map((g) => `## ${en(g.title)}\n${g.items.join(", ")}`).join("\n\n")}`);
+
+  w("experiments.md", `# Smaller tools and experiments
+## Smaller tools and experiments
+${experiments.map((x) => `- ${x.name}: ${en(x.text)}`).join("\n")}`);
 
   w("achievements.md", `# Achievements and leadership
 ${P.achievements.map((a) => `## ${en(a.title)}\n${en(a.text)}`).join("\n\n")}`);
@@ -130,7 +146,7 @@ export function buildIndex() {
   const core = [
     `Khaled = ${P.person.name} (${P.person.fullName}), ${en(P.person.title)}, Trier, Germany. Self-employed (B2B) with his own company Nefrin; open to B2B projects and suitable AI / full-stack roles in Germany. Languages: German C1, English fluent, Dari/Persian native. Website khaledux.de; public contact hey@khaledux.de.`,
     `Path in one line: studied architecture → B.Sc. Computer Science, Avicenna University Kabul (2016–2020, thesis on AR in education) → ICPC national winner and ICPC World Finals 2021 coach, founder of Avitech → UI/UX designer 2015–2021 → Germany: German C1, mdh UX/UI continuing education 2025, THW volunteer → independent software & AI engineer since 2022 (Nefrin), ERA Generative & Agentic AI 2026.`,
-    "Precision notes: KIS gets competitor prices from a hotel-price data API via an adapter (never describe it as scraping); KIS's channel-manager connection is only a sandbox simulator; the Mizzz MCP server and AI assistants are planned, not built.",
+    "Precision notes: KIS gets competitor prices from a hotel-price data API via an adapter (never describe it as scraping); KIS's channel-manager connection is only a sandbox simulator; the Mizzz MCP server is live (read tools only; confirmed menu writes built but disabled; no assistant connected in production yet); most of his Android apps are built but not yet published in app stores.",
     "Projects (status): " + projects.map((p) => `${p.name} – ${en(p.tagline)} [${STATUS[p.status].en}]`).join("; ") + ".",
   ].join("\n");
 

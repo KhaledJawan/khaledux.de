@@ -45,6 +45,21 @@ Legend: ✅ verified · ⚠️ needs confirmation · ❌ contradicts the evidenc
 | KabulTehran | **Concept** | A domain for it seems to exist; no live site was checked. | ⚠️ Is it live or in development? |
 | Awaza | **Concept** | No evidence found. | ⚠️ Any details (status, stack, link)? |
 
+## Projects added from GitHub (30 Nov 2026)
+
+Reviewed all repositories in your GitHub account. **Added**: Miz AI, Mizzz Mini, Farsi Familie, Farsi Führerschein, ATAN PRO, the "Meta" creator page, Amozgar, NoLineCode, Pay3a, Paisa, Daily Diet and Moon Mood. **Updated**: Mizzz (full app ecosystem plus the live MCP server), Teksi1 (rider app, backend, admin dashboard), KabulTehran and Awaza (from Concept to In Development). **Small experiments listed**: Pocket Clipboard, German Sentence, Jarman.
+
+| Question | Why |
+|---|---|
+| ⚠️ **ATAN PRO, Awaza, KabulTehran:** your own ventures or client work? | The docs mention an external "project owner" or "founder's brief". If they are client projects, do you have permission to show them? |
+| ⚠️ **"Meta" creator page:** keep the name? | The product calls itself "Meta", which could be confused with Meta Platforms (trademark risk, also for Meta's app review). It is shown as "Meta (Creator Page)". |
+| ⚠️ **Farsi Führerschein question content** | The repo marks the questions as draft, not licensed official material, and a tool imports them from a third-party site. The site describes it as a study app, not as official exam questions. Please check the licensing. |
+| ⚠️ **Paisa** | Its demo uses real Afghan bank names. The portfolio doesn't name any bank or imply a partnership. |
+| ⚠️ **Mizzz MCP server** | Shown as live (read tools; confirmed menu writes built but disabled; no assistant connected in production yet), based on the deployment at mcp.mizzz.net and its documentation dated 2026-11-06. Correct? |
+| ⚠️ **Store status of the Android apps** | No Play Store listings were found for Teksi1, the Mizzz apps, Mizzz Mini, KabulTehran, Pay3a and others, so they are described as "built, not yet in a store". Send links for any that are published. |
+| Not shown on purpose | sv_team (looks like client or employer work), vk-loop, ask (personal), almaan (empty template), zebrauni (mostly a purchased template), ShiftFlow (PRD only), driving-licence (merged into Farsi Führerschein), Menux (now Mizzz). |
+| ⚠️ **Live sites for new projects** | The Farsi Führerschein web app couldn't be screenshotted from the sandbox (placeholder used). amozgar.org shows only a login, so no screenshot is used. |
+
 ## AI assistant knowledge (knowledge/*.md)
 
 | Item | Question |
@@ -52,7 +67,7 @@ Legend: ✅ verified · ⚠️ needs confirmation · ❌ contradicts the evidenc
 | Persian spelling of your name | ⚠️ The assistant writes **خالد محبی** in Persian answers. Is that correct? |
 | Architecture studies | ⚠️ The assistant says you "studied architecture before switching to computer science" (from your brief), without place or dates. Should it add details? |
 | Personality, philosophy, weakness | ✅ From your brief; framed as observations. Please read `knowledge/personality.md` and `knowledge/philosophy.md` once. |
-| Mizzz + MCP | ⚠️ Your example answer says Mizzz "involves MCP-based access". The code has no MCP server yet, so the assistant calls it **planned**. Tell me when it is built. |
+| Mizzz + MCP | ✅ The MCP server exists and is live at mcp.mizzz.net (it was missing from the first review because it is deployed from a separate Vercel project). It is now described accurately. |
 | ICPC national win, Avitech | ⚠️ Still without year or details (see above). The assistant mentions them without details. |
 
 ## Removed from the old site (kept in `profile.mjs` or git history)

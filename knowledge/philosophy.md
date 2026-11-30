@@ -17,6 +17,8 @@ Before development, Khaled usually writes a "project DNA": a central document th
 Khaled is interested in AI that does useful work, not just chat: language models that call tools, read and write business data through controlled interfaces, and automate workflows – with guardrails and humans in control. Concrete examples:
 - KIS: an AI copilot that operates the product through a registry of tools with strict schemas, an orchestrator, and a grounding validator; deterministic safety limits and an approval center keep humans in charge of pricing.
 - OMA: LLM suggestions via structured JSON output with a budget and caching.
-- Mizzz (planned): an MCP server to give AI assistants controlled access to restaurant data.
+- Mizzz MCP server (live since November 2026 at mcp.mizzz.net): restaurant owners connect their own Mizzz account to ChatGPT, Claude or other MCP clients. It has its own OAuth 2.1 authorization server (PKCE, per-area scopes such as menu:read or sales:read, token rotation, revocation), acts as the signed-in person through Supabase row-level security, and reuses the apps' business rules. Read tools (menu, stock, sales, team, hours) are live; confirmed menu changes are built but not enabled yet, and no assistant is connected in production yet. About 87 tests.
+- Miz AI (in development): a Gemini tool-calling loop where the AI decides which interface to show, plus menu-photo OCR matched against the Mizzz food catalog.
+- NoLineCode (in development): a VS Code extension that generates PRD/design/agent documents with structured OpenAI outputs and drives a local Codex coding agent with approvals.
 - This website's assistant: retrieval over a structured knowledge base generated from the same source as the website and CV.
-He uses OpenAI and Anthropic models, LangChain, tool calling, RAG and MCP concepts, and is deepening agentic AI through his 2026 ERA continuing education.
+He uses OpenAI, Anthropic and Gemini models, tool calling, structured outputs, MCP, RAG and LangChain concepts, and is deepening agentic AI through his 2026 ERA continuing education.

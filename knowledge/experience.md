@@ -3,9 +3,10 @@
 ## Founder & Independent Software & AI Engineer (B2B) – Nefrin (own company) (10/2022 – present)
 Location: Trier, Germany. Self-employed (B2B) through my company Nefrin: concept, development and operation of SaaS, AI and mobile products – from product idea through architecture and data model to deployment and iteration.
 - KIS: AI-assisted hotel revenue intelligence platform (Next.js, FastAPI, PostgreSQL, Celery/Redis) with an AI copilot built on a tool registry, approval workflows and a pricing safety engine.
-- Mizzz: restaurant platform on Supabase with a web app and an on-premise local server (Rust/Tauri, SQLite) for offline operation.
+- Mizzz: restaurant ecosystem on one shared Supabase backend – web apps, four native Android apps including Wear OS, an offline local server (Rust/Tauri) and a live MCP server with its own OAuth 2.1 server for ChatGPT and Claude.
+- Miz AI: AI-first food assistant (Flutter, Gemini tool calling, menu-photo OCR) connected to the Mizzz catalog.
 - Teksi1: native Android driver app (Kotlin, Jetpack Compose, Supabase) with live location, fare negotiation and a rental dashboard.
-- OMA and iName: Next.js/Supabase platforms with PostGIS, row-level security, a versioned API and conflict-free appointment booking.
+- Live platforms such as Farsi Familie, iName, OMA and ATAN PRO (Next.js/Supabase, Cloudflare Workers) with row-level security, PostGIS, versioned APIs and tested tenant isolation.
 
 ## Volunteer – Technisches Hilfswerk (THW, German Federal Agency for Technical Relief) (2026 – present)
 Location: Trier. Voluntary engagement in civil protection.

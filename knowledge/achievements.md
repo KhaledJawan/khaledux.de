@@ -13,7 +13,7 @@ Founded Avitech, a technology and software development initiative.
 Academic research (bachelor thesis) on using augmented reality in teaching and learning.
 
 ## Independent product development
-Designed, built and shipped several products of my own – including iName (live), Teksi1, OMA, Mizzz and KIS.
+Designed and built more than 15 products of my own; live ones include iName, Farsi Familie, ATAN PRO, OMA, Mizzz (including its MCP server) and the KIS demo.
 
 ## Volunteering with THW
 Federal volunteer service (2024–2025) and continued volunteering with Germany's Federal Agency for Technical Relief (THW).

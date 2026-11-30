@@ -13,6 +13,6 @@
 ## About (website text)
 I'm a software engineer with a B.Sc. in Computer Science and a background in product design. I like building products end to end: from understanding the problem through the data model and backend to the web or Android app and the AI layer on top.
 
-Since 2022 I have been building software and AI products independently, now through my company Nefrin: an AI-assisted revenue intelligence platform for hotels, a restaurant platform with an offline-capable local server, a mobility app for Afghanistan, an open address and mapping platform for Kabul, and a booking platform for local businesses.
+Since 2022 I have been building software and AI products independently, now through my company Nefrin – more than 15 products from idea to running system: an AI-assisted revenue intelligence platform for hotels, a restaurant ecosystem with five apps and an MCP server for AI assistants, a mobility platform and an open address platform for Kabul, a community platform for Persian speakers in Germany, marketplaces, learning apps and a booking platform.
 
 My years as a UX/UI designer shape how I engineer: I start with the people who use the product, and I make sure AI features stay transparent, safe and under human control. I live in Trier, speak German at C1 level, and work self-employed (B2B) through my own company, Nefrin – open to projects and collaboration as an AI or full-stack engineer.

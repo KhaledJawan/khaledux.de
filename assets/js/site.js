@@ -50,6 +50,20 @@
     items.forEach(function (el) { el.classList.add("is-visible"); });
   }
 
+  // Project filters
+  var chips = document.querySelectorAll(".filters .chip");
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      var f = chip.getAttribute("data-filter");
+      chips.forEach(function (c) { c.setAttribute("aria-pressed", String(c === chip)); });
+      document.querySelectorAll("#project-list .project-card").forEach(function (card) {
+        var groups = (card.getAttribute("data-groups") || "").split(" ");
+        card.hidden = f !== "all" && groups.indexOf(f) < 0;
+        if (!card.hidden) card.classList.add("is-visible");
+      });
+    });
+  });
+
   // Contact form (Formspree, AJAX with graceful fallback to normal POST)
   var form = document.querySelector(".contact-form");
   if (form && window.fetch) {
