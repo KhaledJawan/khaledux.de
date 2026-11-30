@@ -13,7 +13,7 @@ import { buildKnowledge, PROJECT_ALIASES } from "./knowledge.mjs";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = P.SITE_URL;
 const LANGS = ["de", "en"];
-const ASSET_V = "20261130i";
+const ASSET_V = "20261130j";
 const written = [];
 
 // ---------- helpers ----------
@@ -82,7 +82,7 @@ function head({ lang, title, desc, path, alt, type = "website", jsonld = [], ima
 <html lang="${lang}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="author" content="${esc(P.person.shortName)}">

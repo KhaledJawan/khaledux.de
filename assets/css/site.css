@@ -373,7 +373,11 @@ ul, ol { margin: 0; padding: 0; }
   .chat-launch span { display: none; }
   .chat-launch { padding: 0; width: 52px; justify-content: center; }
   .chat-panel { inset: 0; right: 0; bottom: 0; width: 100vw; height: 100dvh; border-radius: 0; border: 0; }
-  html.chat-open, html.chat-open body { overflow: hidden; }
+  .chat-head { flex: none; }
+  .chat-form { flex: none; padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+  .chat-log { min-height: 0; }
+  .chat-panel.is-compact .chat-note { display: none; }
+  html.chat-open, html.chat-open body { overflow: hidden; overscroll-behavior: none; }
   .chat-form textarea { font-size: 16px; }
 }
 

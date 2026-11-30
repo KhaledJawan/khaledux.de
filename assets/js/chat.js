@@ -190,6 +190,29 @@
     scroll();
   }
 
+  // ---------------------------------------------------------------- mobile keyboard
+  // On phones the panel is full screen. When the on-screen keyboard opens, size the panel to the
+  // visible area (visualViewport) so the header, messages and input all stay in view.
+  var vv = window.visualViewport;
+  function fitToViewport() {
+    if (!vv || !panel.classList.contains("is-open") || window.innerWidth > 520) {
+      panel.style.height = ""; panel.style.top = ""; panel.style.bottom = "";
+      panel.classList.remove("is-compact");
+      return;
+    }
+    panel.style.top = vv.offsetTop + "px";
+    panel.style.bottom = "auto";
+    panel.style.height = vv.height + "px";
+    panel.classList.toggle("is-compact", vv.height < 600); // keyboard open: hide the disclaimer
+    scroll();
+  }
+  if (vv) {
+    vv.addEventListener("resize", fitToViewport);
+    vv.addEventListener("scroll", fitToViewport);
+  }
+  input.addEventListener("focus", function () { setTimeout(fitToViewport, 50); setTimeout(fitToViewport, 350); });
+  input.addEventListener("blur", function () { setTimeout(fitToViewport, 50); });
+
   // ---------------------------------------------------------------- open/close/reset
   var rendered = false;
   function open() {
@@ -197,12 +220,14 @@
     panel.classList.add("is-open");
     launch.setAttribute("aria-expanded", "true");
     document.documentElement.classList.add("chat-open");
+    fitToViewport();
     setTimeout(function () { input.focus(); scroll(); }, 30);
   }
   function close() {
     panel.classList.remove("is-open");
     launch.setAttribute("aria-expanded", "false");
     document.documentElement.classList.remove("chat-open");
+    fitToViewport();
     launch.focus();
   }
   function reset() {
