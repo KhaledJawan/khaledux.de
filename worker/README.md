@@ -12,7 +12,8 @@ Architecture and rules: see **DNA.md §9**. Knowledge: see **knowledge/README.md
 ```bash
 npm run build                 # regenerate knowledge files + worker/knowledge.js
 cd worker && npx wrangler deploy
-# OpenAI (preferred model when set; Workers AI is the fallback). Store it as a SECRET, never a plain variable:
+# OpenAI (preferred model when set; Workers AI is the fallback). Store it as a SECRET named OPENAI_API_KEY
+# (the production secret is currently named "Khaled_AI" – both names work), never as a plain variable:
 npx wrangler secret put OPENAI_API_KEY
 # or: Cloudflare dashboard → Workers & Pages → khaledux-ai → Settings → Variables and Secrets → Add → Type "Secret"
 ```

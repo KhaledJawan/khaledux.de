@@ -190,13 +190,16 @@ function memoryBlock(memory, history) {
 }
 
 // ---------------------------------------------------------------- generation
+// The OpenAI key may be stored under either name (the dashboard secret is called "Khaled_AI").
+const openaiKey = (env) => env.OPENAI_API_KEY || env.Khaled_AI || null;
+
 async function openStream(env, messages) {
   const errors = [];
-  if (env.OPENAI_API_KEY) {
+  if (openaiKey(env)) {
     try {
       const r = await fetch("https://api.openai.com/v1/chat/completions", {
         method: "POST",
-        headers: { Authorization: `Bearer ${env.OPENAI_API_KEY}`, "Content-Type": "application/json" },
+        headers: { Authorization: `Bearer ${openaiKey(env)}`, "Content-Type": "application/json" },
         body: JSON.stringify({ model: OPENAI_MODEL, messages, temperature: 0.5, max_tokens: 900, stream: true }),
       });
       if (r.ok) return { stream: r.body, model: OPENAI_MODEL };

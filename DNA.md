@@ -125,7 +125,7 @@ worker/knowledge.js ──► Cloudflare Worker khaledux-ai (worker/index.js + w
    2. retrieval: bge-m3 multilingual embeddings (chunk vectors computed once per isolate, cached
       by knowledge version) + keyword/project boosts → top 7 chunks (≤ 7.5k chars) + core facts
    3. system prompt = behaviour (prompt.js) + session memory + core facts + retrieved chunks
-   4. model chain: OpenAI gpt-4.1-mini (only if a valid OPENAI_API_KEY secret exists)
+   4. model chain: OpenAI gpt-4.1-mini (secret OPENAI_API_KEY or "Khaled_AI"; active in production since 30.11.2026)
       → Workers AI gpt-oss-120b (reasoning effort low) → llama-3.3-70b
    5. SSE stream: sentence-level privacy filter, follow-up suggestions extracted (<<FOLLOWUPS>>)
    0. simple factual questions (project lists, contact, CV) → answered directly by worker/offline.js (exact, no AI quota)

@@ -123,8 +123,8 @@ function projectsAnswer(l, q) {
     const sel = DATA.projects.filter(f[1]).sort((a, b) => statusOrder.indexOf(a.statusKey) - statusOrder.indexOf(b.statusKey));
     const names = sel.map((p) => `**${p.name}**`).join(", ");
     return l === "de"
-      ? `Khaled hat ${sel.length} ${f[2].de} gebaut: ${names}. Zu welchem möchtest du mehr wissen?`
-      : `Khaled has built ${sel.length} ${f[2].en}: ${names}. Want details on one of them?`;
+      ? `Khaled hat ${sel.length} ${f[2].de} gebaut: ${names}.${/mobile/i.test(f[2].en) ? " Meist nativ mit Kotlin/Jetpack Compose oder mit Flutter." : ""} Zu welchem möchtest du mehr wissen?`
+      : `Khaled has built ${sel.length} ${f[2].en}: ${names}.${/mobile/i.test(f[2].en) ? " Most are native Android in Kotlin/Jetpack Compose, the rest Flutter." : ""} Want details on one of them?`;
   }
   const others = DATA.projects.filter((p) => !p.featured && p.statusKey !== "concept").map((p) => p.name);
   return l === "de"
