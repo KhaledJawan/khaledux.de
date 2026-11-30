@@ -1,7 +1,7 @@
 # khaledux.de
 
 Portfolio and CV of **Ab. Khaled Mohebi**, AI & Full-Stack Software Engineer, Trier, Germany.
-Live at https://www.khaledux.de (GitHub Pages).
+Live at https://www.khaledux.de (served by the Cloudflare Worker `khaledux-site`).
 
 - **DNA.md**: identity, architecture, design and content rules (start here)
 - **CONTENT_REVIEW.md**: facts awaiting confirmation
@@ -28,7 +28,7 @@ npm test          # lint + build + checks
 npm run serve     # local preview on http://localhost:8080
 ```
 
-Edit content in `src/content/*.mjs`, then run `npm run build` (and `npm run assets` if CVs are affected), then commit the generated files.
+Edit content in `src/content/*.mjs`, run `npm run build` (and `npm run assets` if CVs are affected), commit, then `npm run deploy` to publish. Pushing to GitHub alone no longer publishes the site.
 
 ## AI assistant
 

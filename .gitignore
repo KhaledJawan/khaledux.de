@@ -5,3 +5,4 @@ src/cv-html/
 .wrangler/
 worker/test/last-run.md
 worker/test/*.png
+dist/

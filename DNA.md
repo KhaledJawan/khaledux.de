@@ -35,7 +35,7 @@ src/i18n.mjs              UI strings, routes, SEO titles (DE + EN)
 
 ## 3. Architecture
 
-- **Static site** on GitHub Pages (`CNAME` → www.khaledux.de). No runtime framework, no client-side rendering of content. That's good for SEO, performance and longevity.
+- **Static site served by a Cloudflare Worker** (`khaledux-site`, custom domains www.khaledux.de and khaledux.de → 301 to www). `npm run deploy` = build → `dist/` (public files only) → `src/deploy-site.mjs` uploads every file as a module of the Worker. No runtime framework, no client-side rendering of content. The GitHub repository is private; GitHub Pages is no longer used (since 30.11.2026).
 - **Generator:** plain Node.js (ESM, zero dependencies) in `src/build.mjs`.
 - **CV/asset generation:** Playwright + Chromium (dev only, not a site dependency).
 - **Styles:** one stylesheet `assets/css/site.css` with design tokens (CSS custom properties) for light/dark.
@@ -51,7 +51,7 @@ src/i18n.mjs              UI strings, routes, SEO titles (DE + EN)
 | `/projekte/` | `/en/projects/` |
 | `/projekte/<slug>/` | `/en/projects/<slug>/` |
 
-Legacy URLs (`home.html`, `story.html`, `portfolio.html`, `service.html`, `contact.html`) are kept as `noindex` redirect stubs (meta refresh + JS + canonical). GitHub Pages has no server-side redirects.
+Legacy URLs (`home.html`, `story.html`, `portfolio.html`, `service.html`, `contact.html`) get real 301 redirects from the site Worker (HTML stubs remain as fallback).
 
 Homepage sections (anchors): `#projects`, `#expertise`, `#about`, `#experience`, `#achievements`, `#cv`, `#contact`.
 
