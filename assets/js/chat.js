@@ -203,13 +203,16 @@
     panel.style.top = vv.offsetTop + "px";
     panel.style.bottom = "auto";
     panel.style.height = vv.height + "px";
-    panel.classList.toggle("is-compact", vv.height < 600); // keyboard open: hide the disclaimer
+    var keyboardOpen = vv.height < 600 || vv.height < (window.screen && window.screen.height ? window.screen.height * 0.75 : 600);
+    panel.classList.toggle("is-compact", keyboardOpen); // keyboard open: hide the disclaimer
     scroll();
   }
   if (vv) {
     vv.addEventListener("resize", fitToViewport);
     vv.addEventListener("scroll", fitToViewport);
   }
+  window.addEventListener("resize", fitToViewport);
+  window.addEventListener("orientationchange", function () { setTimeout(fitToViewport, 300); });
   input.addEventListener("focus", function () { setTimeout(fitToViewport, 50); setTimeout(fitToViewport, 350); });
   input.addEventListener("blur", function () { setTimeout(fitToViewport, 50); });
 
