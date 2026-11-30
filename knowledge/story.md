@@ -2,7 +2,7 @@
 # Khaled's journey
 
 ## A coherent story: from architecture to intelligent products
-Khaled's path makes more sense as one story than as a list of qualifications. He started out studying architecture before moving to computer science. Architecture trained him to think in structures, systems, space and visual quality – how something is organised and how people move through it. That way of thinking carried over almost directly into software: data models, system architecture and user flows are, in a sense, buildings for information.
+Khaled's path makes more sense as one story than as a list of qualifications. He started out studying architecture and construction before moving to computer science. Architecture trained him to think in structures, systems, space and visual quality – how something is organised and how people move through it. That way of thinking carried over almost directly into software: data models, system architecture and user flows are, in a sense, buildings for information.
 
 He then studied Computer Science at Avicenna University in Kabul (B.Sc., 2016–2020). His bachelor thesis explored augmented reality in education, an early sign of his interest in using new technology for practical, human problems.
 

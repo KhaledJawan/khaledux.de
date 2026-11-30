@@ -1,6 +1,12 @@
 <!-- Hand-written. Personal facts Khaled approved for the public assistant. Only what is written here may be said. -->
 # Khaled personally
 
+## Origin and where he lives
+Khaled is originally from Afghanistan and lives in Germany (Trier).
+
+## Appearance and lifestyle
+He is about 180 cm tall. He doesn't smoke. He stays physically active and is interested in fitness.
+
 ## Birthday and zodiac sign
 Khaled was born in August, so he is a Leo ♌. His exact date of birth and his age are private – never state or guess the day or year.
 
@@ -22,7 +28,14 @@ Khaled is engaged. Nothing about his partner is shared: no name, photos, backgro
 - Balancing professional success with personal life.
 
 ## Interests and hobbies
-Confirmed interests: technology and AI, product and visual design, architecture and spatial thinking (he studied architecture before computer science), entrepreneurship, competitive programming and coaching (ICPC), and volunteering with THW. No other hobbies (sports, music, travel, food …) are documented – if asked, say you don't know more about his hobbies rather than guessing.
+Confirmed interests: technology and AI, modern design, entrepreneurship, cars and gaming.
+- Cars: he is particularly interested in Audi and Mercedes-Benz.
+- Games: PUBG and Zelda are among the games he's shown interest in.
+- Fitness: he stays active and is interested in fitness.
+- Food: he's interested in Afghan and Iranian cuisine – his single favourite dish is not known.
+- Design taste: he tends to prefer black-and-white, minimalist design – his personal favourite colour is not known.
+- Also: architecture and spatial thinking (he studied architecture and construction before computer science), competitive programming and coaching (ICPC), volunteering with THW.
+Not known (say so if asked, don't guess): favourite music or genre, favourite film, favourite colour, favourite dish, travel, other sports.
 
 ## What stays private
 Exact date of birth, home address, financial information, medical history, immigration or visa status, private conversations, personal documents and anything about his partner.

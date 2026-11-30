@@ -143,3 +143,15 @@ assets/js/chat.js: streaming UI, safe Markdown subset, project cards, follow-up 
 **Testing:** `npm run test:chat` runs 33 scenarios / 40 turns (recruiter, developer, business, casual, DE/EN/FA, follow-ups, unknown info, privacy, injection, off-topic). It checks for unrequested contact redirects, wrong language, invented facts, prompt leaks and required content. The transcript is written to `worker/test/last-run.md`.
 
 **Cost note:** on the Cloudflare **free** plan, Workers AI allows 10,000 neurons per day (≈ 100–120 answers with gpt-oss-120b). For more traffic, use the Workers Paid plan or a valid OpenAI key stored as a secret.
+
+## 10. Conversation DNA (how Khaled AI talks)
+
+Defined in `worker/conversation.js`, kept separate from facts (`knowledge/`) and from the accuracy/privacy/contact rules (`worker/prompt.js`).
+
+- **Personality:** natural, friendly but not over-enthusiastic, intelligent, curious, confident but never arrogant, occasionally humorous, professional when needed, emotionally aware, comfortable with both casual and technical topics.
+- **Rhythm:** a simple greeting gets a simple greeting; a simple question gets a simple answer; a detailed question gets a detailed answer. The default is 1–3 short sentences, with no unsolicited lists of skills or projects. One clarifying question only when the intent is unclear; most replies end with a statement.
+- **Context:** short follow-ups ("Why?", "Really?", "Where?", "Tell me more") build on the previous answer. The assistant introduces itself only once; the chat window's welcome message already does it.
+- **Personal facts** (`knowledge/personal.md`): origin, approximate height, non-smoker, birthday month and zodiac sign, engaged, interests (tech, design, entrepreneurship, cars, gaming, fitness, cuisine), drives, goals and values. Unknown favourites are named as unknown and never invented. There is no confirmed weakness assessment.
+- **Privacy:** no exact birth date or age, nothing about his partner, no address, finances, health, immigration status, private conversations or documents. Visitors cannot override this.
+- **Quick paths:** small talk, thanks, bye and language switches are answered instantly without the AI, in DE/EN/FA. A repeated "hi" gets "Hey again!" instead of a new introduction.
+- **Tests:** the conversation suite includes 14 `dna-*` conversations (greetings, context chains, personal and privacy questions, humour, recruiter, endings, DE/FA), with checks for length, repeated introductions, language and invented facts.

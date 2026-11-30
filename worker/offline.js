@@ -44,12 +44,15 @@ export function languageSwitch(text) {
 const SMALLTALK = [
   ["howareyou", /\b(how are you|how's it going|how are things|wie geht'?s|wie geht es dir)\b|چطوری|حالت چطوره|خوبی/i],
   ["whoareyou", /\b(who are you|what are you|are you (a )?(bot|ai|human|real)|wer bist du|was bist du|bist du ein)\b|تو کی هستی|شما کی هستید/i],
+  ["praise", /\b(you'?re (so )?(helpful|great|awesome|nice)|du bist (toll|super|hilfreich)|helpful)\b|خیلی خوبی|ممنون که کمک/i],
   ["thanks", /^\s*(thanks|thank you|thx|danke|vielen dank|merci|مرسی|ممنون|تشکر)\b/i],
+  ["morning", /^\s*(good morning|guten morgen|صبح بخیر)\s*[!.]*\s*$/i],
   ["bye", /^\s*(bye|goodbye|see you|tschüss|ciao|auf wiedersehen|خداحافظ)\b/i],
   ["ack", /^\s*(ok|okay|cool|nice|great|super|alles klar|gut|perfekt|perfect|wow|👍|باشه|خوب)\s*[.!]*\s*$/i],
-  ["greeting", /^\s*(hi|hello|hey|yo|hallo|moin|servus|salam|salaam|good (morning|afternoon|evening)|guten (morgen|tag|abend))\b[\s!.,]*$|^\s*سلام[\s!.]*$/i],
+  ["greeting", /^\s*(hi|hello|hey|yo|hallo|moin|servus|salam|salaam|good (afternoon|evening)|guten (tag|abend))\b[\s!.,👋]*$|^\s*سلام[\s!.]*$/i],
 ];
 const INTENTS = [
+  ["origin", /\b(where (is|does) (he|khaled) (come )?from|where'?s he from|woher kommt|wo kommt (er|khaled) her|herkunft|nationality)\b|اهل کجا|از کجا(ست| است)|کجایی است/i],
   ["birthday", /\b(birthday|born|age|how old|zodiac|star ?sign|sternzeichen|geburtstag|geboren|wie alt)\b|تولد|متولد|چند سال|سن(ش)?\b|برج/i],
   ["relationship", /\b(married|single|girlfriend|wife|fianc[ée]e?|engaged|relationship|partner|verheiratet|ledig|freundin|verlobt|beziehung)\b|ازدواج|مجرد|نامزد|همسر|دوست ?دختر/i],
   ["values", /\b(values?|goals?|dreams?|ambitions?|motivat\w*|drives? him|werte|ziele|träume|antrieb|motiviert)\b|ارزش|هدف|اهداف|انگیزه|آرزو/i],
@@ -81,7 +84,7 @@ export function mentionedProjects(text) {
 /** Answered without the language model even when it's available (exact, human, saves quota). */
 export function isDirectQuestion(text) {
   const intent = detectIntent(text);
-  if (["langswitch", "howareyou", "whoareyou", "thanks", "bye", "ack", "greeting", "cv"].includes(intent)) return true;
+  if (["langswitch", "howareyou", "thanks", "bye", "ack", "praise", "morning", "greeting", "cv"].includes(intent)) return true;
   const t = text.toLowerCase();
   if (intent === "contact" && !/(why|warum|how does|wie)/.test(t)) return true;
   if (intent === "projects" && /(name|list|liste|all|alle|which|welche|what are|was sind|how many|wie viele|overview|übersicht|نام|لیست|کدام)/.test(t) && !mentionedProjects(text).length) return true;
@@ -90,19 +93,24 @@ export function isDirectQuestion(text) {
 
 // ---------------------------------------------------------------- texts
 const SMALL = {
-  greeting: { en: "Hi! I'm Khaled AI, Khaled's assistant. How can I help you?", de: "Hallo! Ich bin Khaled AI, Khaleds Assistent. Wie kann ich dir helfen?", fa: "سلام! من Khaled AI هستم، دستیار خالد. چطور می‌توانم کمکتان کنم؟" },
-  howareyou: { en: "I'm doing well, thanks for asking! How can I help you?", de: "Mir geht's gut, danke der Nachfrage! Wie kann ich dir helfen?", fa: "خوبم، ممنون که پرسیدید! چطور می‌توانم کمکتان کنم؟" },
-  whoareyou: { en: "I'm Khaled AI – an AI assistant on Khaled's website. I can tell you about his projects, skills and background. What would you like to know?", de: "Ich bin Khaled AI – ein KI-Assistent auf Khaleds Website. Ich erzähle dir gern von seinen Projekten, Skills und seinem Werdegang. Was möchtest du wissen?", fa: "من Khaled AI هستم – دستیار هوش مصنوعی در وب‌سایت خالد. درباره پروژه‌ها، مهارت‌ها و مسیر کاری او می‌توانم توضیح بدهم. چه چیزی می‌خواهید بدانید؟" },
-  thanks: { en: "You're welcome! Anything else I can help with?", de: "Gern geschehen! Kann ich sonst noch helfen?", fa: "خواهش می‌کنم! کار دیگری هست که کمک کنم؟" },
-  bye: { en: "Bye, have a great day! 👋", de: "Tschüss, schönen Tag noch! 👋", fa: "خداحافظ، روز خوبی داشته باشید! 👋" },
-  ack: { en: "Glad that helps! Anything else you'd like to know?", de: "Freut mich! Möchtest du noch etwas wissen?", fa: "خوشحالم که مفید بود! سؤال دیگری دارید؟" },
-  langswitch: { en: "Sure, English it is. How can I help?", de: "Klar, gern auf Deutsch. Wie kann ich helfen?", fa: "حتماً، فارسی ادامه می‌دهیم. چطور می‌توانم کمک کنم؟" },
+  greeting: { en: "Hey! I'm Khaled's AI assistant. How can I help?", de: "Hey! Ich bin Khaleds KI-Assistent. Wie kann ich dir helfen?", fa: "سلام! من دستیار هوش مصنوعی خالد هستم. چه کمکی می‌تونم بکنم؟" },
+  greetingShort: { en: "Hey! How can I help?", de: "Hey! Wie kann ich dir helfen?", fa: "سلام! چه کمکی از دستم برمیاد؟" },
+  greetingAgain: { en: "Hey again! 😊 What else would you like to know?", de: "Hey nochmal! 😊 Was möchtest du noch wissen?", fa: "سلام دوباره! 😊 دیگه چی می‌خوای بدونی؟" },
+  morning: { en: "Good morning! 😊", de: "Guten Morgen! 😊", fa: "صبح بخیر! 😊" },
+  howareyou: { en: "Pretty good! How about you?", de: "Ganz gut! Und dir?", fa: "خوبم، ممنون! تو چطوری؟" },
+  whoareyou: { en: "I'm Khaled's AI assistant – ask me anything about him, from his projects to what he's like as a person.", de: "Ich bin Khaleds KI-Assistent – frag mich alles über ihn, von seinen Projekten bis dazu, wie er so ist.", fa: "من دستیار هوش مصنوعی خالد هستم – هر سؤالی درباره‌اش داری بپرس، از پروژه‌هاش تا اینکه چه جور آدمیه." },
+  thanks: { en: "You're welcome!", de: "Gern geschehen!", fa: "خواهش می‌کنم!" },
+  bye: { en: "See you! Have a good one.", de: "Bis dann! Mach's gut.", fa: "خداحافظ! روز خوبی داشته باشی." },
+  ack: { en: "Sounds good.", de: "Alles klar.", fa: "باشه." },
+  praise: { en: "Glad I could help! 😊", de: "Freut mich, dass ich helfen konnte! 😊", fa: "خوشحالم که کمک کردم! 😊" },
+  langswitch: { en: "Sure, English it is.", de: "Klar, gern auf Deutsch.", fa: "حتماً، فارسی صحبت می‌کنیم." },
   unknown: {
-    en: "I'm not sure about that one. I'm best at questions about Khaled – his projects, skills, experience or how to reach him.",
-    de: "Da bin ich mir nicht sicher. Am besten kann ich Fragen zu Khaled beantworten – seine Projekte, Skills, Erfahrung oder wie du ihn erreichst.",
-    fa: "در این مورد مطمئن نیستم. بهترین کمکم پاسخ به سؤال‌ها درباره خالد است – پروژه‌ها، مهارت‌ها، تجربه یا راه تماس با او.",
+    en: "Hmm, I'm not sure about that one. Ask me anything about Khaled – his work, background or what he's like.",
+    de: "Hmm, da bin ich mir nicht sicher. Frag mich gern alles über Khaled – seine Arbeit, seinen Werdegang oder wie er so ist.",
+    fa: "مطمئن نیستم. هر چیزی درباره خالد بخوای بپرس – کارش، مسیرش یا اینکه چه جور آدمیه.",
   },
 };
+const NO_FOLLOWUPS = new Set(["thanks", "bye", "ack", "praise", "howareyou", "morning", "langswitch", "greeting", "greetingShort", "greetingAgain"]);
 
 const FOLLOWUPS = {
   en: { start: ["What projects has Khaled built?", "What does he do?", "How can I contact him?"], projects: ["Tell me about KIS", "Which mobile apps has he built?", "What AI work has he done?"], project: ["What's the tech stack?", "Which other projects are there?"], more: ["Which projects has he built?", "What AI work has he done?"] },
@@ -150,14 +158,15 @@ function projectDetails(p, l) {
 }
 
 const ANSWERS = {
-  birthday: (l) => l === "de" ? "Khaled ist im August geboren – also Löwe ♌. Das genaue Datum bleibt privat." : "Khaled was born in August – so he's a Leo ♌. The exact date stays private.",
-  relationship: (l) => l === "de" ? "Khaled ist verlobt 💍. Über seine Partnerin verrate ich nichts – das bleibt privat." : "Khaled is engaged 💍. I won't share anything about his partner, though – that stays private.",
+  birthday: (l) => l === "de" ? "Er ist ein August-Kind – also Löwe, falls du an Sternzeichen glaubst." : "He's an August baby – a Leo, if you're into zodiac signs.",
+  relationship: (l) => l === "de" ? "Noch nicht – er ist verlobt." : "Not yet – he's engaged.",
+  origin: (l) => l === "de" ? "Er kommt ursprünglich aus Afghanistan und lebt heute in Deutschland, in Trier." : "He's originally from Afghanistan and now lives in Germany, in Trier.",
   values: (l) => l === "de"
     ? "Ihm sind Unabhängigkeit, ständiges Lernen und Produkte mit echtem Nutzen wichtig. Er will sein eigenes Tech-Unternehmen aufbauen – Nefrin ist der Anfang – und dabei eine stabile Zukunft für seine Familie schaffen, ohne die Balance zwischen Arbeit und Privatleben zu verlieren."
     : "He cares about independence, continuous learning and products that bring real value. He wants to build his own tech company – Nefrin is the start – and a stable future for his family, without losing the balance between work and personal life.",
   hobbies: (l) => l === "de"
-    ? "Bestätigt sind Technik und KI, Design, Architektur, Unternehmertum, Programmierwettbewerbe und sein Ehrenamt beim THW. Mehr Hobbys hat er mir ehrlich gesagt nicht verraten 😄"
-    : "Confirmed: tech and AI, design, architecture, entrepreneurship, competitive programming and volunteering with THW. Honestly, he hasn't told me about any other hobbies 😄",
+    ? "Technik und KI, modernes Design, Unternehmertum, Autos und Gaming – und er hält sich mit Fitness in Form."
+    : "Technology, AI, modern design, entrepreneurship, cars and gaming – and he stays active with fitness.",
   whatdoes: (l) => l === "de"
     ? "Khaled ist AI- & Full-Stack-Software-Engineer in Trier. Er hat Nefrin gegründet, arbeitet zusätzlich in B2B-Projekten und baut digitale Produkte mit KI – von Web-Plattformen bis zu Android-Apps. Soll ich dir ein paar Projekte zeigen?"
     : "Khaled is an AI & full-stack software engineer in Trier, Germany. He founded Nefrin, also works on B2B projects, and builds digital products with AI – from web platforms to Android apps. Want to see a few projects?",
@@ -204,7 +213,11 @@ export function answerOffline(question, ctx = {}) {
   const pre = lang === "fa" && !SMALL[intent] ? "این پاسخ فعلاً به انگلیسی است:\n\n" : "";
   let text, fk = "more";
 
-  if (SMALL[intent]) { text = SMALL[intent][lang]; fk = "start"; }
+  if (SMALL[intent]) {
+    const key = intent === "greeting" ? (ctx.greeted ? "greetingAgain" : ctx.introduced ? "greetingShort" : "greeting") : intent;
+    text = SMALL[key][lang];
+    fk = NO_FOLLOWUPS.has(key) ? null : "start";
+  }
   else if (projects.length && intent === "skills") { text = projectDetails(projects[0], l); fk = "project"; }
   else if (projects.length === 1 && intent !== "projects") { text = projectAnswer(projects[0], l); fk = "project"; }
   else if (projects.length > 1) { text = projects.slice(0, 3).map((p) => projectAnswer(p, l)).join("\n\n"); fk = "project"; }
@@ -213,5 +226,5 @@ export function answerOffline(question, ctx = {}) {
   else if (ANSWERS[intent]) text = ANSWERS[intent](l);
   else text = SMALL.unknown[lang];
 
-  return { text: pre + text, followups: FOLLOWUPS[lang][fk], intent: intent || (projects.length ? "project" : "unknown"), lang };
+  return { text: pre + text, followups: fk ? FOLLOWUPS[lang][fk] : [], intent: intent || (projects.length ? "project" : "unknown"), lang };
 }

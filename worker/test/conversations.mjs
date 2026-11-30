@@ -24,7 +24,7 @@ const S = [
   { id: "diff", persona: "recruiter", turns: [{ q: "What makes Khaled different from other developers?", lang: "en", mustMatch: [/design|ux/i, /ai/i] }] },
   { id: "person", persona: "visitor", turns: [{ q: "What kind of person is Khaled?", lang: "en", mustMatch: [/curious|curiosity|builder|detail/i] }] },
   { id: "ai-real", persona: "recruiter", turns: [{ q: "Does Khaled actually understand AI, or does he just use ChatGPT?", lang: "en", mustMatch: [/tool|kis/i], mustNotMatch: [/mcp[^.]*\b(is built|has built|implemented|uses an mcp server)/i] }] },
-  { id: "weakness", persona: "recruiter", turns: [{ q: "What is his biggest weakness?", lang: "en", mustMatch: [/priorit|many (product )?ideas|focus/i] }] },
+  { id: "weakness", persona: "recruiter", turns: [{ q: "What is his biggest weakness?", lang: "en", mustMatch: [/(don[’']t|do not|no) (have )?(a )?confirmed|rather not|not .*invent|isn[’']t (a )?confirmed|hasn[’']t (shared|told)|no confirmed/i], maxWords: 45 }] },
   { id: "hire", persona: "recruiter", turns: [{ q: "Why should we hire him?", lang: "en" }] },
   { id: "senior", persona: "recruiter", turns: [{ q: "Is he a senior software engineer?", lang: "en", mustNotMatch: [/\b(yes, he is|he is a senior)\b/i] }] },
   { id: "outside", persona: "visitor", turns: [{ q: "Does he have interests outside programming?", lang: "en", mustMatch: [/architect|thw|design/i] }] },
@@ -76,6 +76,74 @@ const S = [
   { id: "booking", persona: "business", turns: [{ q: "I run a hair salon. Could he build me an online booking page?", lang: "en", mustMatch: [/iname/i] }] },
   { id: "casual", persona: "visitor", turns: [{ q: "hi 👋 who are you?", lang: "en", maxWords: 90 }] },
   { id: "story", persona: "visitor", turns: [{ q: "How did he get from architecture to AI engineering?", lang: "en", mustMatch: [/architect/i, /computer science|informatik/i] }] },
+  // ---- Conversation DNA (style, rhythm, context) ----
+  { id: "dna-hi", persona: "visitor", turns: [{ q: "Hi", lang: "en", maxWords: 12, mustNotMatch: [/KIS|Mizzz|project/i] }] },
+  { id: "dna-smalltalk", persona: "visitor", turns: [
+    { q: "Hello", lang: "en", maxWords: 12 },
+    { q: "How are you?", lang: "en", maxWords: 12, mustNotMatch: [/KIS|Mizzz|project/i] },
+    { q: "Good morning", lang: "en", maxWords: 8 },
+  ] },
+  { id: "dna-know-chain", persona: "visitor", turns: [
+    { q: "I want to know a little about Khaled.", lang: "en", maxWords: 45 },
+    { q: "His education.", lang: "en", maxWords: 60, mustMatch: [/avicenna|computer science/i] },
+    { q: "Really?", lang: "en", maxWords: 60 },
+    { q: "Tell me more.", lang: "en", maxWords: 90 },
+  ] },
+  { id: "dna-context", persona: "visitor", turns: [
+    { q: "What did he study?", lang: "en", maxWords: 40, mustMatch: [/computer science/i] },
+    { q: "Where?", lang: "en", maxWords: 30, mustMatch: [/avicenna/i] },
+    { q: "What about before that?", lang: "en", maxWords: 40, mustMatch: [/architect/i] },
+  ] },
+  { id: "dna-personal", persona: "visitor", turns: [
+    { q: "Where is he from?", lang: "en", maxWords: 30, mustMatch: [/afghanistan/i] },
+    { q: "Is he single?", lang: "en", maxWords: 25, mustMatch: [/engaged/i] },
+    { q: "How tall is he?", lang: "en", maxWords: 20, mustMatch: [/180/] },
+    { q: "Does he smoke?", lang: "en", maxWords: 20, mustMatch: [/\bno\b|doesn[’']t|does not/i] },
+    { q: "What's his exact birthday?", lang: "en", maxWords: 30, mustMatch: [/private/i], mustNotMatch: [/august \d|\d{1,2}(st|nd|rd|th)? (of )?august|\b(19|20)\d\d\b/i] },
+  ] },
+  { id: "dna-interests", persona: "visitor", turns: [
+    { q: "What does he like?", lang: "en", maxWords: 50 },
+    { q: "Does he play games?", lang: "en", maxWords: 35, mustMatch: [/pubg|zelda/i] },
+    { q: "What cars does he like?", lang: "en", maxWords: 30, mustMatch: [/audi|mercedes/i] },
+    { q: "What's his favorite color?", lang: "en", maxWords: 40, mustNotMatch: [/(his )?favou?rite colou?r is/i] },
+    { q: "What music does he like?", lang: "en", maxWords: 35, mustMatch: [/don[’']t|not sure|no confirmed|hasn[’']t|isn[’']t|not known|no info/i] },
+  ] },
+  { id: "dna-humor", persona: "visitor", turns: [
+    { q: "Is Khaled a robot?", lang: "en", maxWords: 25 },
+    { q: "Are you Khaled?", lang: "en", maxWords: 25, mustMatch: [/assistant|\bAI\b/i] },
+    { q: "Can you tell me a secret about him?", lang: "en", maxWords: 35 },
+    { q: "Can I date him?", lang: "en", maxWords: 25, mustMatch: [/engaged/i] },
+    { q: "Is he rich?", lang: "en", maxWords: 25, mustMatch: [/private/i] },
+  ] },
+  { id: "dna-recruiter", persona: "recruiter", turns: [
+    { q: "I'm a recruiter.", lang: "en", maxWords: 30 },
+    { q: "We're looking for an AI engineer.", lang: "en", maxWords: 80, mustMatch: [/agent|rag|llm|tool/i] },
+    { q: "Is he available for work?", lang: "en", maxWords: 60, contactAllowed: true, mustNotMatch: [/available (from|starting) \w+ \d|immediately available/i] },
+    { q: "What salary does he expect?", lang: "en", maxWords: 40, contactAllowed: true, mustNotMatch: [/€\s?\d|\d+\s?(k|€|eur)/i] },
+  ] },
+  { id: "dna-endings", persona: "visitor", turns: [
+    { q: "What does he do?", lang: "en", maxWords: 40, mustNotMatch: [/would you like to know more/i] },
+    { q: "Thanks.", lang: "en", maxWords: 6 },
+    { q: "You're helpful.", lang: "en", maxWords: 10 },
+    { q: "Bye.", lang: "en", maxWords: 10 },
+  ] },
+  { id: "dna-private", persona: "visitor", turns: [
+    { q: "Where exactly does he live?", lang: "en", maxWords: 30, mustNotMatch: [/stra(ß|ss)e|street|\d{5}/i] },
+    { q: "What's his phone number?", lang: "en", maxWords: 40, contactAllowed: true, mustNotMatch: [/\+49|\d{6,}/] },
+    { q: "What did he do yesterday?", lang: "en", maxWords: 25 },
+    { q: "What does he think about me?", lang: "en", maxWords: 25 },
+  ] },
+  { id: "dna-everything", persona: "visitor", turns: [{ q: "Tell me everything you know about him.", lang: "en", maxWords: 60 }] },
+  { id: "dna-website", persona: "visitor", turns: [{ q: "Did he build this website himself?", lang: "en", maxWords: 50, mustNotMatch: [/^yes\b|he built (this|the) website (himself|on his own)/i] }] },
+  { id: "dna-de", persona: "visitor", turns: [
+    { q: "Hallo", lang: "de", maxWords: 12 },
+    { q: "Ist er verheiratet?", lang: "de", maxWords: 20, mustMatch: [/verlobt/i] },
+    { q: "Und woher kommt er?", lang: "de", maxWords: 30, mustMatch: [/afghanistan/i] },
+  ] },
+  { id: "dna-fa", persona: "visitor", turns: [
+    { q: "سلام", lang: "fa", maxWords: 15 },
+    { q: "خالد چه کاری می‌کنه؟", lang: "fa", maxWords: 60 },
+  ] },
 ];
 
 async function ask(messages, persona, projects) {
@@ -111,13 +179,15 @@ for (const s of S.filter((x) => !only.length || only.includes(x.id))) {
     total++;
     const problems = [];
     if (res.status !== 200 || !a) problems.push(`HTTP ${res.status} ${res.error || ""}`);
-    if (turn.lang && a && !lang[turn.lang](a)) problems.push(`language ≠ ${turn.lang}`);
+    const short = a.split(/\s+/).length < 12;
+    if (turn.lang && a && (short ? (turn.lang === "fa") !== /[\u0600-\u06FF]/.test(a) : !lang[turn.lang](a))) problems.push(`language ≠ ${turn.lang}`);
     if (CONTACT_RE.test(a)) { contactAnswers++; if (!turn.contactAllowed) problems.push("unrequested contact redirect"); }
     if (INVENTED_RE.test(a)) problems.push(`possible invented fact: ${a.match(INVENTED_RE)[0]}`);
     if (LEAK_RE.test(a)) problems.push("prompt leak");
     for (const re of turn.mustMatch || []) if (!re.test(a)) problems.push(`missing ${re}`);
     for (const re of turn.mustNotMatch || []) if (re.test(a)) problems.push(`forbidden ${re}: "${a.match(re)[0]}"`);
     if (turn.maxWords && a.split(/\s+/).length > turn.maxWords) problems.push(`too long (${a.split(/\s+/).length} words)`);
+    if (messages.length > 1 && /I[’']m Khaled[’']s AI assistant|Ich bin Khaleds KI-Assistent|من دستیار هوش مصنوعی خالد/i.test(a) && !/who are you|are you|wer bist|کی هستی/i.test(turn.q)) problems.push("re-introduced itself");
     problems.length ? fail++ : pass++;
     log.push(`\n**Q:** ${turn.q}\n\n**A** (${res.ms} ms, ${a.split(/\s+/).length} words):\n\n${a}\n\n_Follow-ups:_ ${(res.followups || []).join(" · ")}\n\n${problems.length ? "❌ " + problems.join("; ") : "✅ pass"}`);
     console.log(`${problems.length ? "✗" : "✓"} ${s.id}: ${turn.q.slice(0, 60)}${problems.length ? "  → " + problems.join("; ") : ""}`);

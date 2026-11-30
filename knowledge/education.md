@@ -14,4 +14,4 @@ Algorithms, data structures, databases, software engineering. Bachelor thesis: â
 
 ## Certifications and earlier studies
 - Google UX Design Certificate
-- Studied architecture before switching to computer science (details not published).
+- Studied architecture and construction before switching to computer science (details not published).

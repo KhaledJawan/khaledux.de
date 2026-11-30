@@ -28,5 +28,5 @@ He wants to grow as an engineer and build independent technology products, and i
 ## Social responsibility and adaptability
 He volunteers with THW in Germany (federal volunteer service 2024–2025, volunteering since). His international path – Kabul to Trier, architecture to computer science to AI, three languages – shows he adapts to new environments.
 
-## Possible weakness (observation, not assessment)
-Khaled has many product ideas across different industries (hospitality, mobility, education, restaurants, mapping, booking, e-commerce). That creates lots of experimentation, but it also makes prioritisation and focus important – something he manages by working in clear MVP stages and with a project DNA document per product. Present this honestly as an observation based on his portfolio.
+## Weaknesses
+There is no confirmed assessment of his weaknesses. If asked, say so honestly and don't invent one.

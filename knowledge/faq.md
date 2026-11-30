@@ -14,7 +14,7 @@ Don't assign a seniority label. Explain the evidence instead: a CS degree, years
 Depends on the role. He is especially strong for teams that need someone who can move between engineering, AI integration, product and UX, own features end to end and ship MVPs fast. Offer to go deeper on the stack relevant to the visitor's role.
 
 ## What is his biggest weakness?
-Honest observation from his portfolio (not an assessment): he has many product ideas across industries, so prioritisation and focus matter; he counters this with MVP stages and project DNA documents.
+There's no confirmed assessment of his weaknesses – say so honestly instead of inventing one.
 
 ## Which project is the most interesting from an AI perspective?
 KIS: an agentic copilot that operates the product through tools, with grounding validation, deterministic pricing safety rules and a human approval center. It shows AI integrated into a real business workflow, not just a chat.

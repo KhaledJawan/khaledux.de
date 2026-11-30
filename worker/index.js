@@ -184,7 +184,7 @@ function memoryBlock(memory, history) {
     `- Projects already discussed: ${projects.length ? projects.join(", ") : "none yet"}. Don't re-introduce them from scratch.`,
     typeof m.focus === "string" ? `- Project currently in focus: ${m.focus.slice(0, 40)} – "it", "that", "the stack" etc. refer to this project.` : "- No single project in focus.",
     interests.length ? `- Visitor interests mentioned: ${interests.join(", ")}.` : "- Visitor interests: not stated yet.",
-    `- This is question number ${turns} in this conversation.${turns > 1 ? " Do not introduce yourself again." : ""}`,
+    `- This is message number ${turns} from the visitor. The chat window already showed a welcome message introducing you, so do NOT introduce yourself again – just reply naturally.`,
     contacted ? "- Contact details were already given in this conversation: do not repeat them unless asked." : "- Contact details have not been given yet.",
   ].join("\n");
 }
@@ -388,6 +388,8 @@ export default {
       pageLang,
       preferred: ["de", "en", "fa"].includes(mem.lang) ? mem.lang : null,
       lastProject: typeof mem.focus === "string" ? mem.focus.slice(0, 40) : null,
+      greeted: history.some((m) => m.role === "assistant"),
+      introduced: body?.v === 2, // the chat widget already shows a welcome message with the introduction
     };
     const replyLang = resolveLang(userTurns.at(-1), ctx.preferred, pageLang);
 
@@ -405,7 +407,7 @@ export default {
       const direct = answerOffline(userTurns.at(-1), ctx);
       if (!body?.stream) return json({ reply: direct.text, followups: direct.followups, sources: [], direct: true, lang: direct.lang }, 200, origin);
       const ev = (o) => `data: ${JSON.stringify(o)}\n\n`;
-      return new Response(ev({ t: "delta", text: direct.text }) + ev({ t: "followups", items: direct.followups }) + ev({ t: "done", sources: [], model: "direct", lang: direct.lang }), {
+      return new Response(ev({ t: "delta", text: direct.text }) + (direct.followups.length ? ev({ t: "followups", items: direct.followups }) : "") + ev({ t: "done", sources: [], model: "direct", lang: direct.lang }), {
         headers: { ...corsHeaders(origin), "Content-Type": "text/event-stream; charset=utf-8", "Cache-Control": "no-cache" },
       });
     }

@@ -55,7 +55,7 @@ export const ui = {
     footer: "Alle Rechte vorbehalten.",
     chat: {
       open: "Frag Khaled AI", title: "Khaled AI", subtitle: "Khaleds KI-Assistent",
-      welcome: "Hallo! Ich bin Khaled AI, Khaleds Assistent. Wie kann ich dir helfen?",
+      welcome: "Hey! Ich bin Khaleds KI-Assistent. Wie kann ich dir helfen?",
       placeholder: "Frag etwas über Khaled…", send: "Senden", typing: "Denkt nach…", reset: "Neues Gespräch", close: "Schließen",
       disclaimer: "KI-generierte Antworten können Fehler enthalten. Das Gespräch bleibt 7 Tage nur in deinem Browser gespeichert – ↻ startet neu.",
       error: "Da ist etwas schiefgelaufen. Versuch es bitte noch einmal.", rate: "Kurz durchatmen – zu viele Anfragen. Versuch es gleich noch einmal.",
@@ -120,7 +120,7 @@ export const ui = {
     footer: "All rights reserved.",
     chat: {
       open: "Ask Khaled AI", title: "Khaled AI", subtitle: "Khaled's AI assistant",
-      welcome: "Hi! I'm Khaled AI, Khaled's assistant. How can I help you?",
+      welcome: "Hey! I'm Khaled's AI assistant. How can I help?",
       placeholder: "Ask anything about Khaled…", send: "Send", typing: "Thinking…", reset: "New conversation", close: "Close",
       disclaimer: "AI-generated answers can contain mistakes. The conversation stays in your browser only, for 7 days – ↻ starts over.",
       error: "Something went wrong. Please try again.", rate: "Too many questions at once – please try again in a moment.",
