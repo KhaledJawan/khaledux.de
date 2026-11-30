@@ -13,7 +13,7 @@ import { buildKnowledge, PROJECT_ALIASES } from "./knowledge.mjs";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = P.SITE_URL;
 const LANGS = ["de", "en"];
-const ASSET_V = "20261130e";
+const ASSET_V = "20261130f";
 const written = [];
 
 // ---------- helpers ----------
@@ -109,6 +109,7 @@ ${altHref ? `<link rel="alternate" hreflang="de" href="${SITE + dePath}">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v=${ASSET_V}">
 ${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join("\n")}
 </head>`;

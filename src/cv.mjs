@@ -12,6 +12,8 @@ import { projects } from "./content/projects.mjs";
 const require = createRequire(import.meta.url);
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT_HTML = join(ROOT, "src/cv-html");
+// Static TrueType instances (from the variable web font) so PDFs embed normal, ATS-friendly fonts.
+const FONT_DIR = "file://" + join(ROOT, "src/cv-fonts");
 mkdirSync(OUT_HTML, { recursive: true });
 mkdirSync(join(ROOT, "assets/cv"), { recursive: true });
 
@@ -145,7 +147,10 @@ function cvHtml(track, l) {
 <style>
 @page { size: A4; margin: 14mm 15mm 13mm; }
 * { box-sizing: border-box; }
-body { margin: 0; font-family: Inter, "Liberation Sans", Arial, sans-serif; font-size: 9.4pt; line-height: 1.42; color: #111; }
+@font-face { font-family: "PJS CV"; font-weight: 400; src: url("${FONT_DIR}/pjs-400.ttf") format("truetype"); }
+@font-face { font-family: "PJS CV"; font-weight: 600; src: url("${FONT_DIR}/pjs-600.ttf") format("truetype"); }
+@font-face { font-family: "PJS CV"; font-weight: 700; src: url("${FONT_DIR}/pjs-700.ttf") format("truetype"); }
+body { margin: 0; font-family: "PJS CV", Inter, "Liberation Sans", Arial, sans-serif; font-size: 9.4pt; line-height: 1.42; color: #111; }
 h1 { font-size: 20pt; margin: 0; letter-spacing: -0.02em; font-weight: 700; }
 .role { font-size: 11.5pt; font-weight: 600; color: #0f6b5f; margin: 2px 0 6px; }
 .contact { font-size: 8.8pt; color: #333; margin: 0; }
@@ -156,11 +161,11 @@ ul { margin: 2px 0 0; padding-left: 14px; }
 li { margin: 0 0 2px; }
 .item { margin: 0 0 7px; break-inside: avoid; }
 .item-head { display: flex; justify-content: space-between; gap: 12px; }
-.item-head strong { font-weight: 650; }
+.item-head strong { font-weight: 600; }
 .date { white-space: nowrap; color: #444; font-size: 8.8pt; }
 .sub { color: #444; font-size: 8.8pt; margin: 0 0 2px; }
 .skills p { margin: 0 0 3px; }
-.skills b { font-weight: 650; }
+.skills b { font-weight: 600; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
 .muted { color: #555; }
 </style></head><body>
@@ -224,8 +229,9 @@ for (const c of P.cvFiles) {
 // ---------- social preview + icons ----------
 const og = async (file, title, sub, img) => {
   const p = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+  const face = `<style>@font-face{font-family:'Plus Jakarta Sans';font-weight:200 800;src:url(data:font/woff2;base64,${readFileSync(join(ROOT, 'assets/fonts/plus-jakarta-sans-latin.woff2')).toString('base64')}) format('woff2')}</style>`;
   const photo = img ? `data:image/${img.endsWith("png") ? "png" : "webp"};base64,${readFileSync(join(ROOT, img.slice(1))).toString("base64")}` : null;
-  await p.setContent(`<html><body style="margin:0;width:1200px;height:630px;display:flex;font-family:Inter;background:#0c0d10;color:#ececee">
+  await p.setContent(`<html>${face}<body style="margin:0;width:1200px;height:630px;display:flex;font-family:'Plus Jakarta Sans';background:#0c0d10;color:#ececee">
   <div style="flex:1;padding:64px 56px 56px 64px;display:flex;flex-direction:column;justify-content:space-between">
     <div style="display:flex;align-items:center;gap:14px"><div style="width:48px;height:48px;border-radius:12px;background:#ececee;color:#0c0d10;display:grid;place-items:center;font:600 18px 'JetBrains Mono'">KM</div><div style="font-size:24px;font-weight:600">Khaled Mohebi</div></div>
     <div><div style="font:500 20px 'JetBrains Mono';letter-spacing:.08em;text-transform:uppercase;color:#4fd1b5;margin-bottom:18px">${esc(sub)}</div>

@@ -87,7 +87,7 @@ Private repositories are **never** linked or named. Only `words-map` is public.
 
 ## 6. Design principles
 
-- Minimal, professional, engineering-credible. Strong typography (system sans + monospace labels), generous whitespace, clear hierarchy.
+- Minimal, professional, engineering-credible. Typography: **Plus Jakarta Sans** (self-hosted variable font, SIL OFL, in `assets/fonts/`; static TrueType instances for the PDF CVs in `src/cv-fonts/`) with system monospace for small labels. Generous whitespace, clear hierarchy. No third-party font CDNs (privacy).
 - Neutral palette with one accent (teal `#0f6b5f` light / `#4fd1b5` dark). No decorative gradients, no stock illustrations, no glassmorphism heroes.
 - Light and dark mode follow the OS by default; a toggle persists the choice in `localStorage`.
 - Cards: 1px borders, 14px radius, subtle shadow on hover only.
