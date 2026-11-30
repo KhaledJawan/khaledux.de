@@ -1,0 +1,6 @@
+exclude:
+  - src
+  - worker
+  - "*.md"
+  - package.json
+  - .vscode

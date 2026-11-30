@@ -1,27 +1,23 @@
 {
   "name": "khaledux.de",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Portfolio and CV of Ab. Khaled Mohebi – AI & Full-Stack Software Engineer. Static site generated from a single content source.",
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "node src/build.mjs",
+    "assets": "node src/cv.mjs",
+    "check": "node src/check.mjs",
+    "check:external": "node src/check.mjs --external",
+    "lint": "node --check src/build.mjs && node --check src/cv.mjs && node --check src/check.mjs && node --check src/knowledge.mjs && node --check assets/js/site.js && node --check assets/js/chat.js && node --check worker/index.js",
+    "test": "npm run lint && npm run build && npm run check",
+    "serve": "python3 -m http.server 8080"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/KhaledJawan/khaledux.de.git"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "module",
-  "bugs": {
-    "url": "https://github.com/KhaledJawan/khaledux.de/issues"
-  },
-  "homepage": "https://github.com/KhaledJawan/khaledux.de#readme",
-  "dependencies": {
-    "cors": "^2.8.5",
-    "dotenv": "^17.2.3",
-    "express": "^5.1.0",
-    "openai": "^6.8.1"
-  }
+  "author": "Ab. Khaled Mohebi",
+  "license": "UNLICENSED",
+  "homepage": "https://www.khaledux.de"
 }

@@ -1,0 +1,12 @@
+name = "khaledux-ai"
+main = "index.js"
+compatibility_date = "2025-12-14"
+workers_dev = true
+
+[observability]
+enabled = true
+
+# Secret (never commit): npx wrangler secret put OPENAI_API_KEY
+
+[ai]
+binding = "AI"
