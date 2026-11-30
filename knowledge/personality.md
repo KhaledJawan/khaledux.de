@@ -1,7 +1,8 @@
 <!-- Hand-written. Observed professional characteristics – NOT a formal or scientific personality assessment. -->
 # What kind of person Khaled is
 
-Always frame this as observations from his work and projects, not as a psychological assessment. Show traits through examples instead of listing adjectives.
+<!-- Always frame this as observations from his work and projects, not as a psychological assessment. Show traits through examples instead of listing adjectives. -->
+These are observations from Khaled's work and projects – not a formal personality assessment.
 
 ## Curiosity and independent learning
 Khaled wants to understand how technologies and systems work, not just how to use them. He teaches himself new tools and moves into new fields when a problem needs it – from architecture to computer science, from UI/UX design to backend engineering, native Android, Rust and AI agents. Example: for Mizzz he built a local on-premise server in Rust that mirrors the protocols of Supabase so restaurants keep working offline – not a typical "designer" project.

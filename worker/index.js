@@ -108,6 +108,17 @@ const PROJECT_WORDS = {
   awaza: ["awaza", "wedding", "hochzeit", "event"],
 };
 
+// IDF over chunk vocabulary, so rare, specific words count more than "what", "his", "project".
+let IDF = null;
+function idf() {
+  if (IDF) return IDF;
+  const df = new Map();
+  for (const c of KNOWLEDGE.chunks) for (const w of new Set(tokenize(`${c.title} ${c.text}`))) df.set(w, (df.get(w) || 0) + 1);
+  const n = KNOWLEDGE.chunks.length;
+  IDF = new Map([...df].map(([w, d]) => [w, Math.log((n + 1) / (d + 0.5))]));
+  return IDF;
+}
+
 async function retrieve(env, query, focusProjects) {
   const q = tokenize(query);
   const qset = new Set(q);
@@ -125,11 +136,14 @@ async function retrieve(env, query, focusProjects) {
   const scored = KNOWLEDGE.chunks.map((c, i) => {
     let s = qv && vectors ? dot(qv, vectors[i]) : 0;
     const words = new Set(tokenize(`${c.title} ${c.text}`));
-    let overlap = 0;
-    for (const w of qset) if (words.has(w)) overlap++;
-    s += Math.min(overlap, 6) * (qv ? 0.012 : 0.1);
-    if (c.projects.some((p) => mentioned.has(p))) s += 0.12;
-    else if (c.projects.some((p) => focusProjects.includes(p))) s += 0.04;
+    const titleWords = new Set(tokenize(c.title));
+    const weights = idf();
+    let kw = 0;
+    for (const w of qset) if (words.has(w)) kw += (weights.get(w) || 0) * (titleWords.has(w) ? 2 : 1);
+    s += qv ? Math.min(kw, 12) * 0.004 : kw;
+    const boost = qv ? 1 : 8;
+    if (c.projects.some((p) => mentioned.has(p))) s += 0.12 * boost;
+    else if (c.projects.some((p) => focusProjects.includes(p))) s += 0.04 * boost;
     return { c, s };
   });
   scored.sort((a, b) => b.s - a.s);
@@ -241,8 +255,16 @@ const FALLBACK_TEXT = {
 };
 function fallbackAnswer(chunks, lang) {
   const [intro, outro] = FALLBACK_TEXT[lang] || FALLBACK_TEXT.English;
-  const picked = chunks.filter((c) => !c.source.startsWith("faq")).slice(0, 2);
-  const body = picked.map((c) => `**${c.title.split(" › ").pop()}**\n${c.text.length > 700 ? c.text.slice(0, 700).replace(/\s+\S*$/, "") + " …" : c.text}`).join("\n\n");
+  // FAQ entries contain answer directions for the model; drop imperative sentences before showing them.
+  const clean = (c) =>
+    c.source.startsWith("faq") ? c.text.split(/(?<=[.!?])\s+/).filter((x) => !/^(Don't|Do not|Offer|Explain|Relate|Mention|Politely|Then|Depends)\b/.test(x)).join(" ") : c.text;
+  const picked = chunks.slice(0, 2);
+  const body = picked
+    .map((c) => {
+      const t = clean(c);
+      return `**${c.title.split(" › ").pop()}**\n${t.length > 700 ? t.slice(0, 700).replace(/\s+\S*$/, "") + " …" : t}`;
+    })
+    .join("\n\n");
   return `${intro}\n\n${body}\n\n${outro}`;
 }
 
