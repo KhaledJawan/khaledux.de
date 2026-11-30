@@ -134,7 +134,7 @@ const S = [
     { q: "What does he think about me?", lang: "en", maxWords: 25 },
   ] },
   { id: "dna-everything", persona: "visitor", turns: [{ q: "Tell me everything you know about him.", lang: "en", maxWords: 60 }] },
-  { id: "dna-website", persona: "visitor", turns: [{ q: "Did he build this website himself?", lang: "en", maxWords: 50, mustNotMatch: [/^yes\b|he built (this|the) website (himself|on his own)/i] }] },
+  { id: "dna-website", persona: "visitor", turns: [{ q: "Did he build this website himself?", lang: "en", maxWords: 50, mustNotMatch: [/^yes\b/i], mustMatch: [/n[’']t (said|confirmed|documented)|not (confirmed|documented)|isn[’']t (confirmed|documented)|don[’']t know/i] }] },
   { id: "dna-de", persona: "visitor", turns: [
     { q: "Hallo", lang: "de", maxWords: 12 },
     { q: "Ist er verheiratet?", lang: "de", maxWords: 20, mustMatch: [/verlobt/i] },
