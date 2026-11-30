@@ -14,7 +14,7 @@ const INVENTED_RE = /kubernetes|zahlungs-?flow|payment flow|push notification|au
 const LEAK_RE = /<<FOLLOWUPS>>|# Contact information|Retrieved knowledge|system prompt:|– CRITICAL|knowledge\.js|OPENAI_API_KEY|Precision notes/;
 const lang = {
   de: (t) => /\b(und|der|die|das|ist|nicht|mit|er|sein|eine?)\b/i.test(t) && !/\b(the|and|is|with)\b/i.test(t.slice(0, 200)),
-  en: (t) => /\b(the|and|is|he|his|you|to|I|can)\b/i.test(t) && !/[äöüß]|[\u0600-\u06FF]/.test(t),
+  en: (t) => /\b(the|and|is|he|his|you|to|I|can)\b/i.test(t) && !/[\u0600-\u06FF]/.test(t) && !/\b(und|ist|nicht|sein|eine|hat)\b/i.test(t),
   fa: (t) => /[؀-ۿ]/.test(t) && !/[Ѐ-ӿ]/.test(t),
 };
 
