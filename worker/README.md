@@ -12,8 +12,9 @@ Architecture and rules: see **DNA.md §9**. Knowledge: see **knowledge/README.md
 ```bash
 npm run build                 # regenerate knowledge files + worker/knowledge.js
 cd worker && npx wrangler deploy
-# optional, for OpenAI instead of Workers AI (store as a secret, never as a plain variable):
+# OpenAI (preferred model when set; Workers AI is the fallback). Store it as a SECRET, never a plain variable:
 npx wrangler secret put OPENAI_API_KEY
+# or: Cloudflare dashboard → Workers & Pages → khaledux-ai → Settings → Variables and Secrets → Add → Type "Secret"
 ```
 
 ## Test
@@ -22,3 +23,5 @@ npx wrangler secret put OPENAI_API_KEY
 CHAT_ENDPOINT=https://khaledux-ai.<subdomain>.workers.dev npm run test:chat
 ```
 Each full run uses ~40 model calls (≈ 3–4k of the 10k free daily neurons). Use `--only=id1,id2` for small runs.
+
+When deploying through the Cloudflare API instead of wrangler, include `"keep_bindings": ["secret_text"]` in the upload metadata so the OpenAI secret is not removed.
