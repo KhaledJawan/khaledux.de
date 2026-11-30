@@ -26,6 +26,7 @@ npm run build     # regenerate pages, sitemap, chat knowledge
 npm run assets    # regenerate CV PDFs + OG images (requires Playwright/Chromium)
 npm test          # lint + build + checks
 npm run serve     # local preview on http://localhost:8080
+npm run deploy    # build + publish the website to Cloudflare (needs CLOUDFLARE_API_TOKEN)
 ```
 
 Edit content in `src/content/*.mjs`, run `npm run build` (and `npm run assets` if CVs are affected), commit, then `npm run deploy` to publish. Pushing to GitHub alone no longer publishes the site.
