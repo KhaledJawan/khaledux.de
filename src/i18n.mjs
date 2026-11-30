@@ -12,7 +12,7 @@ export const ui = {
     menu: "Menü", close: "Schließen",
     themeToggle: "Farbschema wechseln",
     cta: { projects: "Projekte ansehen", cv: "Lebenslauf herunterladen", contact: "Kontakt aufnehmen", allProjects: "Alle Projekte", caseStudy: "Case Study lesen", visit: "Website öffnen", github: "GitHub", back: "Alle Projekte" },
-    hero: { location: "Trier · selbstständig (B2B) mit Nefrin" },
+    hero: { location: "Gründer von Nefrin · offen für B2B-Projekte" },
     sections: {
       featured: "Ausgewählte Projekte",
       featuredLead: "Drei Produkte, die ich von der Idee bis zum laufenden System selbst konzipiert und entwickelt habe.",
@@ -77,7 +77,7 @@ export const ui = {
     menu: "Menu", close: "Close",
     themeToggle: "Toggle color scheme",
     cta: { projects: "Explore My Projects", cv: "Download CV", contact: "Get in touch", allProjects: "All projects", caseStudy: "Read case study", visit: "Visit website", github: "GitHub", back: "All projects" },
-    hero: { location: "Trier · self-employed (B2B) with Nefrin" },
+    hero: { location: "Founder of Nefrin · open to B2B projects" },
     sections: {
       featured: "Featured projects",
       featuredLead: "Three products I designed and built myself, from first idea to running system.",

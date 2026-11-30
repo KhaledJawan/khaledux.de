@@ -48,13 +48,13 @@ export const person = {
   about: {
     de: [
       "Ich bin Software Engineer mit einem B.Sc. in Informatik und einem Hintergrund im Produktdesign. Ich baue Produkte gern vollständig: vom Problemverständnis über Datenmodell und Backend bis zur Web- oder Android-App und der KI-Schicht darüber.",
-      "Seit 2022 entwickle ich eigenständig Software- und KI-Produkte, heute mit meinem Unternehmen Nefrin – über 15 Produkte von der Idee bis zum laufenden System: eine KI-gestützte Revenue-Intelligence-Plattform für Hotels, ein Restaurant-Ökosystem mit fünf Apps und einem MCP-Server für KI-Assistenten, eine Mobilitätsplattform und eine offene Adressplattform für Kabul, eine Community-Plattform für Persischsprachige in Deutschland, Marktplätze, Lern-Apps und eine Buchungsplattform.",
-      "Meine Jahre als UX/UI-Designer prägen, wie ich entwickle: Ich beginne beim Menschen, der das Produkt benutzt, und achte darauf, dass KI-Funktionen nachvollziehbar, sicher und kontrollierbar bleiben. Ich lebe in Trier, spreche Deutsch auf C1-Niveau und arbeite selbstständig (B2B) mit meinem Unternehmen Nefrin – für Projekte und Zusammenarbeit als AI- oder Full-Stack-Engineer bin ich offen.",
+      "Seit 2022 entwickle ich eigenständig Software- und KI-Produkte, heute auch als Gründer von Nefrin – über 15 Produkte von der Idee bis zum laufenden System: eine KI-gestützte Revenue-Intelligence-Plattform für Hotels, ein Restaurant-Ökosystem mit fünf Apps und einem MCP-Server für KI-Assistenten, eine Mobilitätsplattform und eine offene Adressplattform für Kabul, eine Community-Plattform für Persischsprachige in Deutschland, Marktplätze, Lern-Apps und eine Buchungsplattform.",
+      "Meine Jahre als UX/UI-Designer prägen, wie ich entwickle: Ich beginne beim Menschen, der das Produkt benutzt, und achte darauf, dass KI-Funktionen nachvollziehbar, sicher und kontrollierbar bleiben. Ich lebe in Trier, spreche Deutsch auf C1-Niveau habe Nefrin gegründet und arbeite zusätzlich selbstständig in B2B-Projekten – für Projekte und Zusammenarbeit als AI- oder Full-Stack-Engineer bin ich offen.",
     ],
     en: [
       "I'm a software engineer with a B.Sc. in Computer Science and a background in product design. I like building products end to end: from understanding the problem through the data model and backend to the web or Android app and the AI layer on top.",
-      "Since 2022 I have been building software and AI products independently, now through my company Nefrin – more than 15 products from idea to running system: an AI-assisted revenue intelligence platform for hotels, a restaurant ecosystem with five apps and an MCP server for AI assistants, a mobility platform and an open address platform for Kabul, a community platform for Persian speakers in Germany, marketplaces, learning apps and a booking platform.",
-      "My years as a UX/UI designer shape how I engineer: I start with the people who use the product, and I make sure AI features stay transparent, safe and under human control. I live in Trier, speak German at C1 level, and work self-employed (B2B) through my own company, Nefrin – open to projects and collaboration as an AI or full-stack engineer.",
+      "Since 2022 I have been building software and AI products independently, today also as the founder of Nefrin – more than 15 products from idea to running system: an AI-assisted revenue intelligence platform for hotels, a restaurant ecosystem with five apps and an MCP server for AI assistants, a mobility platform and an open address platform for Kabul, a community platform for Persian speakers in Germany, marketplaces, learning apps and a booking platform.",
+      "My years as a UX/UI designer shape how I engineer: I start with the people who use the product, and I make sure AI features stay transparent, safe and under human control. I live in Trier, speak German at C1 level, founded Nefrin and also work independently on B2B projects – open to projects and collaboration as an AI or full-stack engineer.",
     ],
   },
 };
@@ -107,14 +107,14 @@ export const skills = [
 export const experience = [
   {
     id: "independent",
-    title: { de: "Gründer & selbstständiger Software- & KI-Entwickler (B2B)", en: "Founder & Independent Software & AI Engineer (B2B)" },
-    org: { de: "Nefrin (eigenes Unternehmen)", en: "Nefrin (own company)" },
+    title: { de: "Gründer & Software- und KI-Engineer", en: "Founder & Software and AI Engineer" },
+    org: { de: "Nefrin & B2B-Projekte", en: "Nefrin & B2B projects" },
     url: "https://nefrin.dev",
     place: { de: "Trier, Deutschland", en: "Trier, Germany" },
     start: "2022-10", end: null, review: true,
     summary: {
-      de: "Selbstständig im B2B-Bereich mit meinem Unternehmen Nefrin: Konzeption, Entwicklung und Betrieb von SaaS-, KI- und Mobile-Produkten – von der Produktidee über Architektur und Datenmodell bis zu Deployment und Weiterentwicklung.",
-      en: "Self-employed (B2B) through my company Nefrin: concept, development and operation of SaaS, AI and mobile products – from product idea through architecture and data model to deployment and iteration.",
+      de: "Gründer von Nefrin, einem Studio für KI- und Softwareprodukte, und zusätzlich selbstständig in B2B-Projekten tätig: Konzeption, Entwicklung und Betrieb von SaaS-, KI- und Mobile-Produkten – von der Produktidee über Architektur und Datenmodell bis zu Deployment und Weiterentwicklung.",
+      en: "Founder of Nefrin, an AI and software product studio, and also working independently on B2B projects: concept, development and operation of SaaS, AI and mobile products – from product idea through architecture and data model to deployment and iteration.",
     },
     bullets: {
       de: [

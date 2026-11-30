@@ -13,7 +13,7 @@ Central source of truth for the portfolio of **Ab. Khaled Mohebi**. Read this be
 | Headline | *From ideas to intelligent products.* / *Von der Idee zum intelligenten Produkt.* |
 | Location | Trier, Germany |
 | Target roles | AI Software Engineer · Agentic AI Engineer · Full-Stack Software Engineer · Forward Deployed Engineer · Product Engineer · Mobile Software Engineer |
-| Current status | Self-employed (B2B) through his own company **Nefrin** |
+| Current status | Founder of **Nefrin** (AI & software product studio); also works independently on B2B projects |
 | Target market | Germany: B2B clients, tech companies and AI-focused startups |
 | Positioning | A multidisciplinary engineer who designs, builds and ships complete intelligent products, combining software engineering, AI and human-centered design. **Not** positioned as a UX/UI designer; design is a strength, not the headline. |
 | Contact | hey@khaledux.de · linkedin.com/in/khaled-jawan · github.com/KhaledJawan |

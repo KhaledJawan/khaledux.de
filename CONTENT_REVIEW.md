@@ -8,7 +8,7 @@ Legend: ✅ verified · ⚠️ needs confirmation · ❌ contradicts the evidenc
 
 | Item | Shown as | Evidence / question |
 |---|---|---|
-| Founder & Independent Software & AI Engineer (B2B), Nefrin | since **10/2022** | ⚠️ You confirmed you are self-employed (B2B) with your own company, Nefrin. The start date 10/2022 comes from the old site's freelance role. When was Nefrin founded? Should the site link to Nefrin's website (e.g. nefrin.dev / nefrin.de)? |
+| Founder & Software and AI Engineer, Nefrin & B2B projects | since **10/2022** | ⚠️ You confirmed you are the founder of Nefrin and also work independently on B2B projects. The start date 10/2022 comes from the old site's freelance role. When was Nefrin founded? Should the site link to Nefrin's website (e.g. nefrin.dev / nefrin.de)? |
 | THW volunteer | **2026 – present** (month unknown, shown as "2026") | ⚠️ Start month? |
 | THW Bundesfreiwilligendienst | 12/2024 – 11/2025, Trier | ⚠️ Location "Trier" assumed. Correct? |
 | ERA: Generative AI & Agentic AI | "2026" | ⚠️ Exact dates and full name of the provider ("ERA")? Is it completed or ongoing? The topics listed (LLM apps, prompt engineering, RAG, agents/tool calling, MCP, LangChain, workflow automation) come from your brief. Please confirm they match the curriculum. |

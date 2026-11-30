@@ -147,8 +147,8 @@ function projectDetails(p, l) {
 
 const ANSWERS = {
   whatdoes: (l) => l === "de"
-    ? "Khaled ist AI- & Full-Stack-Software-Engineer in Trier. Mit seinem Unternehmen Nefrin baut er digitale Produkte mit KI – von Web-Plattformen bis zu Android-Apps. Soll ich dir ein paar Projekte zeigen?"
-    : "Khaled is an AI & full-stack software engineer in Trier, Germany. With his company Nefrin he builds digital products with AI – from web platforms to Android apps. Want to see a few projects?",
+    ? "Khaled ist AI- & Full-Stack-Software-Engineer in Trier. Er hat Nefrin gegründet, arbeitet zusätzlich in B2B-Projekten und baut digitale Produkte mit KI – von Web-Plattformen bis zu Android-Apps. Soll ich dir ein paar Projekte zeigen?"
+    : "Khaled is an AI & full-stack software engineer in Trier, Germany. He founded Nefrin, also works on B2B projects, and builds digital products with AI – from web platforms to Android apps. Want to see a few projects?",
   diff: (l) => l === "de"
     ? "Er verbindet drei Dinge, die sonst oft getrennt sind: Softwareentwicklung, Produktdesign und KI. Dadurch baut er Produkte komplett selbst – von der Idee über die Architektur bis zur fertigen App, wie bei KIS oder Mizzz."
     : "He combines three things that are usually separate: software engineering, product design and AI. That lets him build complete products on his own – from idea to architecture to the finished app, like KIS or Mizzz.",
@@ -165,15 +165,15 @@ const ANSWERS = {
     ? "Vor allem Python/FastAPI und Next.js/TypeScript im Web, Kotlin/Jetpack Compose und Flutter für Mobile, Supabase/PostgreSQL als Backend – und LLM-Integration mit Tool Calling, MCP und RAG. Dazu kommt UX/UI-Design."
     : "Mainly Python/FastAPI and Next.js/TypeScript on the web, Kotlin/Jetpack Compose and Flutter for mobile, Supabase/PostgreSQL as backend – plus LLM integration with tool calling, MCP and RAG. He's also a UX/UI designer.",
   experience: (l) => l === "de"
-    ? "Khaled ist selbstständiger Software- und KI-Engineer mit seinem Unternehmen Nefrin und baut seit 2022 eigene Produkte. Davor war er mehrere Jahre UI/UX-Designer, zuletzt als Team Lead bei Microcis."
-    : "Khaled is a self-employed software and AI engineer with his company Nefrin and has been building his own products since 2022. Before that he spent several years as a UI/UX designer, most recently as team lead at Microcis.",
+    ? "Khaled ist Gründer von Nefrin und arbeitet zusätzlich selbstständig in B2B-Projekten; seit 2022 baut er eigene Software- und KI-Produkte. Davor war er mehrere Jahre UI/UX-Designer, zuletzt als Team Lead bei Microcis."
+    : "Khaled is the founder of Nefrin and also works independently on B2B projects; he has been building his own software and AI products since 2022. Before that he spent several years as a UI/UX designer, most recently as team lead at Microcis.",
   education: (l) => l === "de"
     ? "Er hat einen B.Sc. in Informatik (Avicenna University, 2016–2020) und hat davor Architektur studiert. 2025 folgte eine UX/UI-Weiterbildung an der mdh, 2026 eine Weiterbildung in Generative & Agentic AI."
     : "He has a B.Sc. in Computer Science (Avicenna University, 2016–2020) and studied architecture before that. In 2025 he did a UX/UI course at mdh, and in 2026 a course in generative & agentic AI.",
   languages: (l) => l === "de" ? "Deutsch (C1), Englisch fließend und Dari/Persisch als Muttersprache." : "German (C1), fluent English and native Dari/Persian.",
   rates: (l) => l === "de"
-    ? `Preise und Verfügbarkeit sind nicht veröffentlicht – das klärt Khaled am besten direkt (${DATA.person.email}). Er arbeitet selbstständig (B2B) und ist offen für Projekte und passende Rollen.`
-    : `Rates and availability aren't published – best to ask Khaled directly (${DATA.person.email}). He works self-employed (B2B) and is open to projects and suitable roles.`,
+    ? `Preise und Verfügbarkeit sind nicht veröffentlicht – das klärt Khaled am besten direkt (${DATA.person.email}). Er ist Gründer von Nefrin, arbeitet zusätzlich in B2B-Projekten und ist offen für Projekte und passende Rollen.`
+    : `Rates and availability aren't published – best to ask Khaled directly (${DATA.person.email}). He is the founder of Nefrin, also works on B2B projects, and is open to projects and suitable roles.`,
   person: (l) => l === "de"
     ? "Khaled ist AI- & Full-Stack-Engineer in Trier. Er ist neugierig, baut lieber, als lange zu reden, und achtet auf Details – von der Architektur bis zur Bedienung."
     : "Khaled is an AI & full-stack engineer based in Trier, Germany. He's curious, prefers building over talking, and cares about details – from architecture to user experience.",

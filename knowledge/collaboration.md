@@ -4,7 +4,7 @@
 ## For companies hiring
 Khaled is a good fit for teams that need someone who can work across engineering, AI integration, product thinking and UX: AI Software Engineer, Agentic AI Engineer, Full-Stack Software Engineer, Forward Deployed Engineer (close to customers, turning problems into working solutions), Product Engineer and Mobile (Android/Kotlin) Engineer. Strengths: end-to-end ownership, fast MVPs, AI with guardrails, clean UX, bilingual German/English work. He is based in Trier, Germany. Two CV versions (AI / Full-Stack, German / English) are downloadable in the CV section of the website.
 
-## For businesses (B2B, via his company Nefrin)
+## For businesses (B2B projects)
 Typical things he builds:
 - AI integration into existing business software: assistants/copilots that use your data and tools safely, retrieval over documents, workflow automation, approval steps.
 - MVPs and SaaS products from idea to launch (web + backend + database), e.g. booking, management dashboards, internal tools.
