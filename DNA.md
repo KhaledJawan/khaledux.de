@@ -128,7 +128,8 @@ worker/knowledge.js ──► Cloudflare Worker khaledux-ai (worker/index.js + w
    4. model chain: OpenAI gpt-4.1-mini (only if a valid OPENAI_API_KEY secret exists)
       → Workers AI gpt-oss-120b (reasoning effort low) → llama-3.3-70b
    5. SSE stream: sentence-level privacy filter, follow-up suggestions extracted (<<FOLLOWUPS>>)
-   6. no model available (quota/outage) → answer built from the best-matching knowledge chunks
+   0. simple factual questions (project lists, contact, CV) → answered directly by worker/offline.js (exact, no AI quota)
+   6. no model available (quota/outage) → worker/offline.js builds a complete answer from structured DATA in the visitor's language (intents: projects, single project, AI, skills, experience, education, languages, contact, CV, rates, person, greeting)
       ▼
 assets/js/chat.js: streaming UI, safe Markdown subset, project cards, follow-up chips, reset,
                    session memory in sessionStorage only (messages, inferred visitor type,

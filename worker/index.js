@@ -15,19 +15,20 @@
 // Legacy: POST { messages } (without stream) → JSON { reply }.
 import { KNOWLEDGE } from "./knowledge.js";
 import { systemPrompt, FOLLOWUP_MARKER } from "./prompt.js";
+import { answerOffline, isDirectQuestion } from "./offline.js";
 
 const ALLOWED_ORIGINS = new Set(["https://www.khaledux.de", "https://khaledux.de"]);
 const MODELS = [
-  { id: "@cf/openai/gpt-oss-120b", extra: { reasoning_effort: "low" }, maxTokens: 1400 },
+  { id: "@cf/openai/gpt-oss-120b", extra: { reasoning_effort: "low" }, maxTokens: 1000 },
   { id: "@cf/meta/llama-3.3-70b-instruct-fp8-fast", extra: {}, maxTokens: 900 },
 ];
 const OPENAI_MODEL = "gpt-4.1-mini";
 const EMBED_MODEL = "@cf/baai/bge-m3";
-const MAX_MESSAGES = 16;
+const MAX_MESSAGES = 10;
 const MAX_USER_CHARS = 1200;
 const MAX_ASSISTANT_CHARS = 1800;
-const TOP_K = 7;
-const CONTEXT_CHAR_BUDGET = 7500;
+const TOP_K = 5;
+const CONTEXT_CHAR_BUDGET = 5500;
 const RATE = { windowMs: 10 * 60 * 1000, max: 40 };
 
 // ---------------------------------------------------------------- utilities
@@ -259,27 +260,6 @@ function splitFollowups(text) {
   return { answer, followups };
 }
 
-// Answer without an LLM (quota exhausted / outage): show the best-matching knowledge passages.
-const FALLBACK_TEXT = {
-  German: ["Mein KI-Modell ist gerade nicht erreichbar (z. B. Tageslimit erreicht). Hier ist, was ich in Khaleds Wissensbasis dazu gefunden habe:", "Weitere Details findest du in den Case Studies unter https://www.khaledux.de/projekte/"],
-  English: ["My AI model isn't available right now (for example, the daily limit was reached). Here's what I found in Khaled's knowledge base:", "You'll find more detail in the case studies at https://www.khaledux.de/en/projects/"],
-  Persian: ["مدل هوش مصنوعی من در حال حاضر در دسترس نیست. این‌ها مرتبط‌ترین اطلاعاتی است که در پایگاه دانش خالد پیدا کردم:", "جزئیات بیشتر: https://www.khaledux.de/en/projects/"],
-};
-function fallbackAnswer(chunks, lang) {
-  const [intro, outro] = FALLBACK_TEXT[lang] || FALLBACK_TEXT.English;
-  // FAQ entries contain answer directions for the model; drop imperative sentences before showing them.
-  const clean = (c) =>
-    c.source.startsWith("faq") ? c.text.split(/(?<=[.!?])\s+/).filter((x) => !/^(Don't|Do not|Offer|Explain|Relate|Mention|Politely|Then|Depends)\b/.test(x)).join(" ") : c.text;
-  const picked = chunks.slice(0, 2);
-  const body = picked
-    .map((c) => {
-      const t = clean(c);
-      return `**${c.title.split(" › ").pop()}**\n${t.length > 700 ? t.slice(0, 700).replace(/\s+\S*$/, "") + " …" : t}`;
-    })
-    .join("\n\n");
-  return `${intro}\n\n${body}\n\n${outro}`;
-}
-
 function streamAnswer(env, messages, sources, fallback) {
   const enc = new TextEncoder();
   const { readable, writable } = new TransformStream();
@@ -334,7 +314,8 @@ function streamAnswer(env, messages, sources, fallback) {
     } catch (e) {
       console.error("generation failed", String(e));
       if (emitted === 0 && fallback) {
-        await send({ t: "delta", text: fallback });
+        await send({ t: "delta", text: fallback.text });
+        await send({ t: "followups", items: fallback.followups });
         await send({ t: "done", sources, model: "none", degraded: true, ...(env.DEBUG === "1" ? { detail: String(e).slice(0, 300) } : {}) });
       } else {
         await send({ t: "error" });
@@ -372,6 +353,17 @@ export default {
     if (!history.length || history[history.length - 1].role !== "user") return json({ error: "No user message" }, 400, origin);
 
     const userTurns = history.filter((m) => m.role === "user").map((m) => m.content);
+    const pageLang = body?.lang === "de" ? "de" : "en";
+
+    // Simple factual questions (project list, contact, CV): exact answer without spending AI quota.
+    if (isDirectQuestion(userTurns.at(-1))) {
+      const direct = answerOffline(userTurns.at(-1), pageLang);
+      if (!body?.stream) return json({ reply: direct.text, followups: direct.followups, sources: [], direct: true }, 200, origin);
+      const ev = (o) => `data: ${JSON.stringify(o)}\n\n`;
+      return new Response(ev({ t: "delta", text: direct.text }) + ev({ t: "followups", items: direct.followups }) + ev({ t: "done", sources: [], model: "direct" }), {
+        headers: { ...corsHeaders(origin), "Content-Type": "text/event-stream; charset=utf-8", "Cache-Control": "no-cache" },
+      });
+    }
     const focus = Array.isArray(body?.memory?.projects) ? body.memory.projects.filter((x) => typeof x === "string") : [];
     const query = [userTurns.at(-1), userTurns.at(-2) || "", focus.join(" ")].join("\n");
     const chunks = await retrieve(env, query, focus);
@@ -382,7 +374,7 @@ export default {
       ...history,
     ];
     const sources = chunks.map((c) => c.id);
-    const fallback = fallbackAnswer(chunks, lang);
+    const fallback = answerOffline(userTurns.at(-1), pageLang, chunks);
 
     if (body?.stream) {
       return new Response(streamAnswer(env, messages, sources, fallback), {
