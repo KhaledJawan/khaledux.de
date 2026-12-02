@@ -93,7 +93,7 @@ ${P.achievements.map((a) => `## ${en(a.title)}\n${en(a.text)}`).join("\n\n")}`);
 - Status: ${STATUS[p.status].en}${p.statusNote ? ` – ${en(p.statusNote)}` : ""}
 - Category: ${en(p.category)}
 - Case study: https://www.khaledux.de/en/projects/${p.slug}/ (German: https://www.khaledux.de/projekte/${p.slug}/)
-${p.url ? `- Website: ${p.url}\n` : ""}${(p.apps || []).map((a) => `- App download – ${en(a.name)}: ${[a.appStore && `App Store (iOS) ${a.appStore}`, a.googlePlay && `Google Play (Android) ${a.googlePlay}`].filter(Boolean).join("; ")}\n`).join("")}${p.github ? `- Public code: ${p.github}\n` : p.status !== "concept" ? "- Source code: private\n" : ""}${p.role ? `- Khaled's role: ${en(p.role)}\n` : ""}- Summary: ${en(p.summary)}
+${p.url ? `- Website: ${p.url}\n` : ""}${(p.apps || []).map((a) => `- App download – ${en(a.name)}: ${[a.appStore && `App Store (iOS) ${a.appStore}`, a.googlePlay && `Google Play (Android) ${a.googlePlay}`, a.googlePlayTest && `Google Play closed test (Android, works only for invited testers) ${a.googlePlayTest}`].filter(Boolean).join("; ")}\n`).join("")}${p.github ? `- Public code: ${p.github}\n` : p.status !== "concept" ? "- Source code: private\n" : ""}${p.role ? `- Khaled's role: ${en(p.role)}\n` : ""}- Summary: ${en(p.summary)}
 ${p.stack?.length ? `- Stack: ${p.stack.join(", ")}` : ""}
 ${p.problem ? `\n## ${p.name}: problem and solution\nProblem: ${en(p.problem)}\n\nSolution: ${en(p.solution)}` : ""}
 ${p.architecture ? `\n## ${p.name}: architecture\n${en(p.architecture).map((x) => `- ${x}`).join("\n")}` : ""}

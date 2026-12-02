@@ -13,7 +13,7 @@ import { buildKnowledge, PROJECT_ALIASES } from "./knowledge.mjs";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = P.SITE_URL;
 const LANGS = ["de", "en"];
-const ASSET_V = "20261202c";
+const ASSET_V = "20261202d";
 const written = [];
 
 // ---------- helpers ----------
@@ -70,6 +70,7 @@ const groupsOf = (p) => {
 const STORE = {
   appStore: { icon: "apple", top: { de: "Laden im", en: "Download on the" }, name: "App Store", os: "iOS" },
   googlePlay: { icon: "play", top: { de: "Jetzt bei", en: "Get it on" }, name: "Google Play", os: "Android" },
+  googlePlayTest: { icon: "play", top: { de: "Geschlossener Test", en: "Closed test" }, name: "Google Play", os: "Android", test: true },
 };
 // Official-style store buttons. compact = small text links for project cards.
 function storeButtons(p, lang, compact = false) {
@@ -80,15 +81,15 @@ function storeButtons(p, lang, compact = false) {
     const S = STORE[key];
     const label = `${t(a.name, lang)} – ${S.top[lang]} ${S.name}`;
     return compact
-      ? `<a class="store-mini" href="${a[key]}" target="_blank" rel="noopener" aria-label="${esc(label)}">${icon[S.icon]}<span>${S.name}</span></a>`
-      : `<a class="store-btn" href="${a[key]}" target="_blank" rel="noopener" aria-label="${esc(label)}">${icon[S.icon]}<span><small>${esc(S.top[lang])}</small>${S.name}</span></a>`;
+      ? `<a class="store-mini${S.test ? " store-mini--test" : ""}" href="${a[key]}" target="_blank" rel="noopener" aria-label="${esc(label)}">${icon[S.icon]}<span>${S.name}${S.test ? ` <em>${lang === "de" ? "Test" : "test"}</em>` : ""}</span></a>`
+      : `<a class="store-btn${S.test ? " store-btn--test" : ""}" href="${a[key]}" target="_blank" rel="noopener" aria-label="${esc(label)}">${icon[S.icon]}<span><small>${esc(S.top[lang])}</small>${S.name}</span></a>`;
   };
   if (compact) {
     const keys = Object.keys(STORE).filter((k) => apps.some((a) => a[k]));
     const first = (k) => apps.find((a) => a[k]);
     return `<p class="store-minis">${keys.map((k) => btn(first(k), k)).join("")}</p>`;
   }
-  return `<div class="store-groups">${apps.map((a) => `<div class="store-group">${multi ? `<p class="store-app">${esc(t(a.name, lang))}</p>` : ""}<div class="store-row">${Object.keys(STORE).filter((k) => a[k]).map((k) => btn(a, k)).join("")}</div></div>`).join("")}</div>`;
+  return `<div class="store-groups">${apps.map((a) => `<div class="store-group">${multi ? `<p class="store-app">${esc(t(a.name, lang))}</p>` : ""}<div class="store-row">${Object.keys(STORE).filter((k) => a[k]).map((k) => btn(a, k)).join("")}</div></div>`).join("")}</div>${apps.some((a) => a.googlePlayTest) ? `<p class="store-note small muted">${esc(lang === "de" ? "Google Play: geschlossener Test – der Link funktioniert, wenn du als Tester freigeschaltet bist." : "Google Play: closed testing – the link works if you're on the tester list.")}</p>` : ""}`;
 }
 const statusBadge = (p, lang) => `<span class="status status--${p.status}">${esc(t(STATUS[p.status], lang))}</span>`;
 const list = (items, cls = "") => (items && items.length ? `<ul class="${cls}">${items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>` : "");

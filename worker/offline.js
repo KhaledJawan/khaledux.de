@@ -153,13 +153,14 @@ function projectAnswer(p, l) {
 }
 const tx = (v, l) => (v && typeof v === "object" ? v[l] : v);
 function storeLines(p, l) {
-  return (p.apps || []).map((a) => `- ${tx(a.name, l)}: ${[a.appStore && `[App Store](${a.appStore})`, a.googlePlay && `[Google Play](${a.googlePlay})`].filter(Boolean).join(" · ")}`);
+  return (p.apps || []).map((a) => `- ${tx(a.name, l)}: ${[a.appStore && `[App Store](${a.appStore})`, a.googlePlay && `[Google Play](${a.googlePlay})`, a.googlePlayTest && `[Google Play – ${l === "de" ? "geschlossener Test" : "closed test"}](${a.googlePlayTest})`].filter(Boolean).join(" · ")}`);
 }
 function storesAnswer(l, only) {
   const ps = DATA.projects.filter((p) => p.apps?.length && (!only?.length || only.includes(p)));
   if (!ps.length) return l === "de" ? "Diese App ist noch in keinem Store veröffentlicht." : "That app isn't published in a store yet.";
   const lines = ps.flatMap((p) => storeLines(p, l)).join("\n");
-  return l === "de" ? `Klar, hier kannst du sie laden:\n${lines}` : `Sure, here${ps.flatMap((p) => p.apps).length > 1 ? "'s where to get them" : "'s the download link"}:\n${lines}`;
+  const testNote = ps.some((p) => p.apps.some((a) => a.googlePlayTest)) ? (l === "de" ? "\n\n(Die Google-Play-Links sind ein geschlossener Test – sie funktionieren, wenn du als Tester eingetragen bist.)" : "\n\n(The Google Play links are a closed test – they work if you're on the tester list.)") : "";
+  return l === "de" ? `Klar, hier kannst du sie laden:\n${lines}${testNote}` : `Sure, here${ps.flatMap((p) => p.apps).length > 1 ? "'s where to get them" : "'s the download link"}:\n${lines}${testNote}`;
 }
 function projectDetails(p, l) {
   const built = (p.built[l] || []).slice(0, 4).join("; ");

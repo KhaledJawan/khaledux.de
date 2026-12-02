@@ -308,6 +308,11 @@ ul, ol { margin: 0; padding: 0; }
 .store-mini { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 11px; border: 1px solid var(--line); border-radius: 999px; font-size: 0.8rem; font-weight: 600; color: var(--text); text-decoration: none; }
 .store-mini svg { width: 14px; height: 14px; }
 .store-mini:hover { border-color: var(--text-2); }
+.store-mini em, .store-btn--test small { font-style: normal; }
+.store-mini em { color: var(--muted); font-weight: 500; }
+.store-btn--test { background: transparent; color: var(--text); border: 1px dashed var(--text-2); }
+.store-btn--test:hover { box-shadow: none; border-style: solid; }
+.store-note { margin: 12px 0 0; max-width: 60ch; }
 :root[data-theme="dark"] .store-btn { border-color: #4a4d55; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .store-btn { border-color: #4a4d55; } }
 .cs-layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); padding-bottom: clamp(56px, 8vw, 96px); align-items: start; }
