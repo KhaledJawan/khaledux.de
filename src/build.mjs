@@ -13,7 +13,7 @@ import { buildKnowledge, PROJECT_ALIASES } from "./knowledge.mjs";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = P.SITE_URL;
 const LANGS = ["de", "en"];
-const ASSET_V = "20261130k";
+const ASSET_V = "20261202a";
 const written = [];
 
 // ---------- helpers ----------
@@ -222,11 +222,14 @@ function homePage(lang) {
   const path = routes[lang].home;
   const alt = routes[other(lang)].home;
   const featured = projects.filter((p) => p.featured).sort((a, b) => a.featured - b.featured);
-  const cvMain = P.cvFiles.find((c) => c.lang === lang && c.track === "ai");
-  const cvGroup = (track, title, text) => `<div class="cv-card reveal"><h3>${esc(title)}</h3><p>${esc(text)}</p><ul>${P.cvFiles
-    .filter((c) => c.track === track)
-    .map((c) => `<li><a class="btn btn--ghost btn--sm" href="${c.file}" download>${icon.download} ${c.lang === "de" ? "Deutsch" : "English"} <span class="muted">PDF</span></a></li>`)
-    .join("")}</ul></div>`;
+  const cvMain = P.cvFiles.find((c) => c.lang === lang);
+  const cvOrdered = [cvMain, ...P.cvFiles.filter((c) => c !== cvMain)];
+  const cvCard = `<div class="cv-card cv-card--single reveal">
+        <div class="cv-meta"><h3>${esc(S.cvCardTitle)}</h3><p>${esc(S.cvCardText)}</p></div>
+        <ul class="cv-actions">${cvOrdered
+          .map((c, i) => `<li><a class="btn ${i === 0 ? "btn--primary" : "btn--ghost"}" href="${c.file}" download hreflang="${c.lang}">${icon.download} ${c.lang === "de" ? "Deutsch" : "English"} <span class="cv-pdf">PDF</span></a></li>`)
+          .join("")}</ul>
+      </div>`;
 
   const body = `<body>
 ${header(lang, "home", alt)}
@@ -307,7 +310,7 @@ ${header(lang, "home", alt)}
   <section id="cv" class="section section--alt" aria-labelledby="cv-title">
     <div class="wrap">
       <div class="section-head"><h2 id="cv-title">${esc(S.cv)}</h2><p>${esc(S.cvLead)}</p></div>
-      <div class="cv-grid">${cvGroup("ai", S.cvAi, S.cvAiText)}${cvGroup("fullstack", S.cvFs, S.cvFsText)}</div>
+      ${cvCard}
     </div>
   </section>
 

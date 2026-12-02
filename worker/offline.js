@@ -174,8 +174,8 @@ const ANSWERS = {
     ? "Er verbindet drei Dinge, die sonst oft getrennt sind: Softwareentwicklung, Produktdesign und KI. Dadurch baut er Produkte komplett selbst – von der Idee über die Architektur bis zur fertigen App, wie bei KIS oder Mizzz."
     : "He combines three things that are usually separate: software engineering, product design and AI. That lets him build complete products on his own – from idea to architecture to the finished app, like KIS or Mizzz.",
   cv: (l) => l === "de"
-    ? `Klar! Es gibt zwei Versionen:\n\n${DATA.cv.filter((c) => c.lang === "de").map((c) => `- ${c.label.de}: ${c.file}`).join("\n")}\n\nAuch auf Englisch im Bereich Lebenslauf: ${DATA.pages.cv.de}`
-    : `Sure! There are two versions:\n\n${DATA.cv.filter((c) => c.lang === "en").map((c) => `- ${c.label.en}: ${c.file}`).join("\n")}\n\nGerman versions are in the CV section: ${DATA.pages.cv.en}`,
+    ? `Klar! Hier ist sein Lebenslauf: ${DATA.cv.find((c) => c.lang === "de").file} (Englisch: ${DATA.cv.find((c) => c.lang === "en").file})`
+    : `Sure! Here's his CV: ${DATA.cv.find((c) => c.lang === "en").file} (German version: ${DATA.cv.find((c) => c.lang === "de").file})`,
   contact: (l) => l === "de"
     ? `Am besten per E-Mail an ${DATA.person.email} oder über LinkedIn: ${DATA.person.links.linkedin}`
     : `Easiest is email: ${DATA.person.email} – or LinkedIn: ${DATA.person.links.linkedin}`,

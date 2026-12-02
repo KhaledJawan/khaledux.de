@@ -13,5 +13,6 @@ German up to C1 level.
 Algorithms, data structures, databases, software engineering. Bachelor thesis: “Augmented Reality in Education”.
 
 ## Certifications and earlier studies
-- Google UX Design Certificate
+- Google – Foundations of UX Design (2025)
+- Meta – Front-End Development (2025)
 - Studied architecture and construction before switching to computer science (details not published).

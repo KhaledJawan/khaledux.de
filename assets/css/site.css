@@ -261,6 +261,11 @@ ul, ol { margin: 0; padding: 0; }
 .cv-card ul { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; }
 @media (max-width: 700px) { .cv-grid { grid-template-columns: 1fr; } }
 
+.cv-card--single { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; max-width: 860px; }
+.cv-card--single .cv-meta p { margin: 4px 0 0; color: var(--muted); }
+.cv-actions { display: flex; gap: 10px; flex-wrap: wrap; list-style: none; }
+.cv-pdf { font: 500 0.72rem/1 var(--mono); opacity: 0.7; }
+
 /* ---------- contact ---------- */
 .contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 80px); align-items: start; }
 .contact-grid h2 { margin-bottom: 16px; }

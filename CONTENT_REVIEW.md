@@ -18,8 +18,8 @@ Legend: ✅ verified · ⚠️ needs confirmation · ❌ contradicts the evidenc
 | Microcis (UI/UX Designer & Team Lead) | 12/2020 – 08/2021 | ✅ from old site. Kept for a complete timeline. |
 | Moore Afghanistan (UI/UX Designer) | 06/2018 – 12/2020 | ✅ from old site. |
 | BlueSonic (Graphic & UI Designer) | 07/2015 – 05/2016 | ✅ from old site. On the website only, not in the CVs (space). |
-| Google UX Design Certificate | listed under Certifications | ⚠️ Marked "subject to verification" in your brief. Please confirm. |
-| Meta Front-End Development Certificate | **not shown** | ⚠️ Was in the old chatbot prompt but not in your brief. Add it back? |
+| Google UX Design Certificate | Google – Foundations of UX Design (2025) | ✅ Confirmed by your own CV. |
+| Meta Front-End Development Certificate | Meta – Front-End Development (2025) | ✅ Confirmed by your own CV; now shown. |
 | Architecture studies | **not shown** | ⚠️ Where, when, and was it completed? |
 | French A2 | **not shown** | Was on the old site. Your brief lists only DE/EN/Dari. |
 

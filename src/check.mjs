@@ -13,7 +13,7 @@ const fail = (f, m) => errors.push(`${f}: ${m}`);
 
 function walk(dir, out = []) {
   for (const n of readdirSync(dir)) {
-    if (["node_modules", ".git", "src", "worker"].includes(n)) continue;
+    if (["node_modules", ".git", "src", "worker", "dist"].includes(n)) continue;
     const p = join(dir, n);
     statSync(p).isDirectory() ? walk(p, out) : n.endsWith(".html") && out.push(p);
   }

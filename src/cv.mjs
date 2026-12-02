@@ -1,7 +1,8 @@
-// Generates the four ATS-friendly CV PDFs plus social preview images.
+// Generates the CV PDFs (English + German) plus social preview images.
 // Requires Playwright with Chromium (dev only): `npm run assets`.
 // Content comes from src/content — the same source as the website.
-
+// Design: Khaled's classic CV layout (Arial-style, black on white, bold section headings with thin
+// dividers, contact block top right) – two pages, single column, ATS-friendly selectable text.
 import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -12,193 +13,181 @@ import { projects } from "./content/projects.mjs";
 const require = createRequire(import.meta.url);
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT_HTML = join(ROOT, "src/cv-html");
-// Static TrueType instances (from the variable web font) so PDFs embed normal, ATS-friendly fonts.
+// Liberation Sans (SIL OFL) is metrically identical to Arial and embeds as normal TrueType.
 const FONT_DIR = "file://" + join(ROOT, "src/cv-fonts");
 mkdirSync(OUT_HTML, { recursive: true });
 mkdirSync(join(ROOT, "assets/cv"), { recursive: true });
 
 const esc = (s = "") => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const t = (v, l) => (v && typeof v === "object" && !Array.isArray(v) ? v[l] : v);
-const M = {
-  de: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12"],
-  en: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12"],
-};
-const d = (ym, l) => (ym ? `${M[l][Number(ym.slice(5, 7)) - 1]}/${ym.slice(0, 4)}` : l === "de" ? "heute" : "present");
-const range = (i, l) => {
-  const s = i.startLabel ? t(i.startLabel, l) : d(i.start, l);
-  const e = i.endLabel ? t(i.endLabel, l) : d(i.end, l);
-  return s === e ? s : `${s} – ${e}`;
-};
+const MON = { en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], de: ["Jan.", "Feb.", "März", "Apr.", "Mai", "Juni", "Juli", "Aug.", "Sept.", "Okt.", "Nov.", "Dez."] };
+const d = (ym, l) => (ym ? `${MON[l][Number(ym.slice(5, 7)) - 1]} ${ym.slice(0, 4)}` : l === "de" ? "heute" : "Present");
+const range = (i, l) => `${i.startLabel ? t(i.startLabel, l) : d(i.start, l)} – ${i.endLabel ? t(i.endLabel, l) : d(i.end, l)}`;
+const exp = (id) => P.experience.find((e) => e.id === id);
+const edu = (id) => P.education.find((e) => e.id === id);
 
-const H = {
-  de: { summary: "Profil", skills: "Technische Kenntnisse", projects: "Ausgewählte Projekte", experience: "Berufserfahrung", education: "Ausbildung & Weiterbildung", achievements: "Erfolge & Engagement", languages: "Sprachen", certs: "Zertifikate", status: "Status", stack: "Stack" },
-  en: { summary: "Summary", skills: "Technical Skills", projects: "Selected Projects", experience: "Experience", education: "Education & Training", achievements: "Achievements & Leadership", languages: "Languages", certs: "Certifications", status: "Status", stack: "Stack" },
-};
-
-const TRACKS = {
-  ai: {
-    title: { de: "AI Software Engineer", en: "AI Software Engineer" },
-    summary: {
-      de: "AI Software Engineer mit B.Sc. in Informatik und Hintergrund im Produktdesign. Ich entwickle LLM-gestützte Produkte von der Architektur bis zum Deployment: agentische Copilots mit Tool Calling, strikten Schemas und Grounding-Validierung, Human-in-the-Loop-Freigaben und deterministische Sicherheitsregeln – umgesetzt mit Python/FastAPI, PostgreSQL und React/Next.js. Aktuell vertiefe ich Generative AI, Agentic AI, RAG und MCP in einer Weiterbildung. Gründer von Nefrin, zusätzlich selbstständig in B2B-Projekten. Deutsch C1, wohnhaft in Trier.",
-      en: "AI software engineer with a B.Sc. in Computer Science and a product design background. I build LLM-powered products from architecture to deployment: agentic copilots with tool calling, strict schemas and grounding validation, human-in-the-loop approvals and deterministic safety rules – implemented with Python/FastAPI, PostgreSQL and React/Next.js. Currently deepening generative AI, agentic AI, RAG and MCP through continuing education. Founder of Nefrin, also working independently on B2B projects. German C1, based in Trier, Germany.",
-    },
-    skillOrder: ["ai", "backend", "frontend", "data", "mobile", "design"],
-    projects: ["kis", "mizzz", "miz-ai", "open-map-afghanistan"],
+// ---------------------------------------------------------------- CV text (facts only)
+const C = {
+  en: {
+    title: "AI & Full-Stack Software Engineer | Founder of Nefrin",
+    location: "Trier, Germany",
+    h: { profile: "Profile", skills: "Core Skills", experience: "Professional Experience", education: "Education", certs: "Certificates", cp: "Competitive Programming", volunteer: "Volunteering", languages: "Languages", strengths: "Strengths", products: "Selected Products", furtherEdu: "Continuing Education" },
+    profile: "Software engineer with a Computer Science degree and a product design background, building complete digital products – from data model and backend to web and Android apps and the AI layer on top. Experienced with LLM integration, AI agents and tool calling, RAG and MCP, Python/FastAPI, Next.js/TypeScript, Kotlin/Jetpack Compose and Supabase/PostgreSQL. Founder of Nefrin and available for B2B projects. German C1.",
+    skills: [
+      ["AI", "LLM integration (OpenAI, Anthropic, Gemini), AI agents & tool calling, RAG, MCP, structured outputs, AI workflow automation"],
+      ["Backend", "Python, FastAPI, Node.js, REST APIs, authentication & authorisation, Celery/Redis"],
+      ["Frontend", "React, Next.js, TypeScript, JavaScript, Tailwind CSS, HTML/CSS, responsive web apps"],
+      ["Mobile", "Kotlin, Jetpack Compose, Wear OS, Java, Flutter/Dart, Compose Multiplatform"],
+      ["Data & Infra", "PostgreSQL, PostGIS, Supabase, SQLite, Redis, Docker, CI/CD, Vercel, Cloudflare"],
+      ["Design", "UX/UI, Figma, Adobe Creative Suite, design systems, prototyping, UX research"],
+    ],
+    nefrin: [
+      "Design, build and run SaaS, AI and mobile products end to end – product idea, architecture, data model, backend, web and Android apps, deployment.",
+      "Integrate LLMs into real workflows: tool calling with strict schemas, grounding validation, human approval steps and MCP access to business data.",
+      "Write a project DNA before development to keep vision, architecture, design and implementation consistent.",
+    ],
+    productsList: [
+      ["Mizzz — Restaurant Platform & App Ecosystem", "Supabase backend for web apps and native Android apps (management, staff, floor service, Wear OS); live MCP server with its own OAuth 2.1 server that lets ChatGPT and Claude read restaurant data with the owner's permissions; offline local server in Rust."],
+      ["KIS — AI Hotel Revenue Intelligence (MVP)", "FastAPI, PostgreSQL and Next.js; AI copilot built on a tool registry with grounding validation; autopilot with approval center, rollback and a pricing safety engine."],
+      ["Teksi1 — Mobility Platform for Afghanistan", "Native Android rider and driver apps (Kotlin, Compose, Google Maps) on a shared Supabase backend; admin dashboard with two-factor sign-in."],
+      ["Farsi Familie, iName, OMA, ATAN PRO — live platforms", "Next.js, Supabase/PostGIS and Cloudflare Workers with row-level security, versioned APIs and tested tenant isolation."],
+    ],
+    microcis: ["Led UX/UI design and built complete design systems.", "Created user flows, wireframes and high-fidelity UI; ran iterative usability improvements.", "Worked closely with developers for pixel-perfect implementation."],
+    moore: ["Designed mobile and web interfaces for mobility, fintech and marketplace products.", "Produced flows, wireframes and high-fidelity UI over multiple iteration rounds with engineering."],
+    productsLabel: "Products",
+    microcisProducts: "Maktab (education platform) & Anar Store (e-commerce)",
+    mooreProducts: "Buber Taxi, Hesab Payment App, One.af",
+    bsc: "Algorithms, data structures, software design and development. Thesis: Augmented Reality in Education.",
+    cp: ["1st place – national ICPC programming contest, Afghanistan", "ICPC World Finals Moscow 2021 – Team Coach"],
+    volunteer: "Technisches Hilfswerk (THW), Trier – Federal Volunteer Service Dec 2024 – Nov 2025, volunteer since 2026",
+    languages: [["German", "C1"], ["English", "Fluent"], ["Dari / Persian", "Native"]],
   },
-  fullstack: {
-    title: { de: "Full-Stack Software Engineer", en: "Full-Stack Software Engineer" },
-    summary: {
-      de: "Full-Stack Software Engineer mit B.Sc. in Informatik und mehreren eigenständig entwickelten Produkten. Ich verantworte Datenmodell, Backend, Web- und Mobile-Frontend sowie Deployment: Next.js/React und TypeScript, Python/FastAPI, Supabase/PostgreSQL mit Row-Level-Security, native Android-Apps mit Kotlin und Jetpack Compose sowie KI-Integration. Mein UX/UI-Hintergrund sorgt für Produkte, die sich an echten Nutzern orientieren. Gründer von Nefrin, zusätzlich selbstständig in B2B-Projekten. Deutsch C1, wohnhaft in Trier.",
-      en: "Full-stack software engineer with a B.Sc. in Computer Science and several independently built products. I own the data model, backend, web and mobile frontend and deployment: Next.js/React and TypeScript, Python/FastAPI, Supabase/PostgreSQL with row-level security, native Android apps in Kotlin and Jetpack Compose, plus AI integration. My UX/UI background keeps products focused on real users. Founder of Nefrin, also working independently on B2B projects. German C1, based in Trier, Germany.",
-    },
-    skillOrder: ["frontend", "backend", "data", "mobile", "ai", "design"],
-    projects: ["mizzz", "teksi1", "farsi-familie", "iname", "kis"],
-  },
-};
-
-// Short, CV-specific project bullets (facts only; see projects.mjs for sources).
-const CVP = {
-  kis: {
-    de: [
-      "KI-Copilot über ein Tool-Registry mit strikten Schemas, Orchestrator-Zustandsautomat und Grounding-Validator; austauschbare LLM-Anbieter (OpenAI/Anthropic).",
-      "Autopilot mit Freigabe-Center, Rollback, Not-Aus und Pricing-Safety-Engine (feste Grenzen pro Änderung/24 h); die KI darf nichts freigeben.",
-      "FastAPI-Modulmonolith, PostgreSQL/PostGIS, Celery/Redis für geplantes Monitoring, SSE-Live-Updates, hash-verkettetes Audit-Log; Next.js-Frontend.",
+  de: {
+    title: "AI & Full-Stack Software Engineer | Gründer von Nefrin",
+    location: "Trier, Deutschland",
+    h: { profile: "Profil", skills: "Kernkompetenzen", experience: "Berufserfahrung", education: "Ausbildung", certs: "Zertifikate", cp: "Programmierwettbewerbe", volunteer: "Ehrenamt", languages: "Sprachen", strengths: "Stärken", products: "Ausgewählte Produkte", furtherEdu: "Weiterbildung" },
+    profile: "Software Engineer mit Informatikstudium und Hintergrund im Produktdesign. Ich entwickle digitale Produkte vollständig – vom Datenmodell über Backend, Web- und Android-Apps bis zur KI-Schicht. Erfahrung mit LLM-Integration, KI-Agenten und Tool Calling, RAG und MCP, Python/FastAPI, Next.js/TypeScript, Kotlin/Jetpack Compose und Supabase/PostgreSQL. Gründer von Nefrin und offen für B2B-Projekte. Deutsch C1.",
+    skills: [
+      ["KI", "LLM-Integration (OpenAI, Anthropic, Gemini), KI-Agenten & Tool Calling, RAG, MCP, Structured Outputs, KI-Workflow-Automatisierung"],
+      ["Backend", "Python, FastAPI, Node.js, REST-APIs, Authentifizierung & Autorisierung, Celery/Redis"],
+      ["Frontend", "React, Next.js, TypeScript, JavaScript, Tailwind CSS, HTML/CSS, responsive Web-Apps"],
+      ["Mobile", "Kotlin, Jetpack Compose, Wear OS, Java, Flutter/Dart, Compose Multiplatform"],
+      ["Daten & Infra", "PostgreSQL, PostGIS, Supabase, SQLite, Redis, Docker, CI/CD, Vercel, Cloudflare"],
+      ["Design", "UX/UI, Figma, Adobe Creative Suite, Designsysteme, Prototyping, UX-Research"],
     ],
-    en: [
-      "AI copilot built on a tool registry with strict schemas, an orchestrator state machine and a grounding validator; swappable LLM providers (OpenAI/Anthropic).",
-      "Autopilot with approval center, rollback, emergency stop and a pricing safety engine (hard limits per change/24 h); the AI cannot approve anything.",
-      "FastAPI modular monolith, PostgreSQL/PostGIS, Celery/Redis scheduled monitoring, SSE live updates, hash-chained audit log; Next.js frontend.",
+    nefrin: [
+      "Konzeption, Entwicklung und Betrieb von SaaS-, KI- und Mobile-Produkten – von Produktidee, Architektur und Datenmodell über Backend, Web- und Android-Apps bis zum Deployment.",
+      "Integration von LLMs in echte Abläufe: Tool Calling mit strikten Schemas, Grounding-Validierung, menschliche Freigaben und MCP-Zugriff auf Geschäftsdaten.",
+      "Vor jeder Entwicklung eine Projekt-DNA, die Vision, Architektur, Design und Umsetzung konsistent hält.",
     ],
-  },
-  mizzz: {
-    de: [
-      "Live-MCP-Server (TypeScript, MCP SDK) mit eigenem OAuth-2.1-Server (PKCE, Scopes, Token-Rotation): ChatGPT und Claude lesen Speisekarte, Bestand, Umsätze und Teamzeiten mit den Rechten des Inhabers über Supabase-RLS.",
-      "Ökosystem auf einem Supabase-Backend: Next.js-Web-Apps, native Android-Apps (Kotlin/Compose) für Management, Team, Service und Wear OS.",
-      "Lokaler Offline-Server in Rust (axum, SQLite, Tauri 2), der Supabase-Protokolle nachbildet; Synchronisation ohne doppelte Verkäufe.",
+    productsList: [
+      ["Mizzz — Restaurant-Plattform & App-Ökosystem", "Supabase-Backend für Web-Apps und native Android-Apps (Management, Team, Service, Wear OS); Live-MCP-Server mit eigenem OAuth-2.1-Server, über den ChatGPT und Claude Restaurantdaten mit den Rechten des Inhabers lesen; lokaler Offline-Server in Rust."],
+      ["KIS — KI-gestützte Revenue Intelligence für Hotels (MVP)", "FastAPI, PostgreSQL und Next.js; KI-Copilot auf einem Tool-Registry mit Grounding-Validierung; Autopilot mit Freigabe-Center, Rollback und Pricing-Safety-Engine."],
+      ["Teksi1 — Mobilitätsplattform für Afghanistan", "Native Android-Apps für Fahrgäste und Fahrer (Kotlin, Compose, Google Maps) auf gemeinsamem Supabase-Backend; Admin-Dashboard mit Zwei-Faktor-Anmeldung."],
+      ["Farsi Familie, iName, OMA, ATAN PRO — Live-Plattformen", "Next.js, Supabase/PostGIS und Cloudflare Workers mit Row-Level-Security, versionierten APIs und getesteter Mandantenisolation."],
     ],
-    en: [
-      "Live MCP server (TypeScript, MCP SDK) with its own OAuth 2.1 server (PKCE, scopes, token rotation): ChatGPT and Claude read menus, stock, sales and staff hours with the owner's permissions via Supabase RLS.",
-      "Ecosystem on one Supabase backend: Next.js web apps and native Android apps (Kotlin/Compose) for management, staff, floor service and Wear OS.",
-      "Offline local server in Rust (axum, SQLite, Tauri 2) mirroring Supabase protocols; sync without double-counted sales.",
-    ],
-  },
-  "miz-ai": {
-    de: [
-      "KI-first Food-Assistent (Flutter): Gemini-Tool-Calling-Loop, bei dem die KI die Oberfläche wählt; Speisekarten-OCR mit dreistufigem Abgleich gegen den Mizzz-Katalog (Supabase Edge Functions).",
-    ],
-    en: [
-      "AI-first food assistant (Flutter): a Gemini tool-calling loop where the AI chooses the interface; menu-photo OCR with three-tier matching against the Mizzz catalog (Supabase edge functions).",
-    ],
-  },
-  "farsi-familie": {
-    de: [
-      "Live-Community-Plattform (Next.js, Supabase, Vercel) für Persischsprachige in Deutschland: Städte, Vereine, Events, Jobs, Finanzberichte; Rollen und Rechte vollständig in RLS, jede Regel per SQL-Test abgesichert, Playwright + axe in CI.",
-    ],
-    en: [
-      "Live community platform (Next.js, Supabase, Vercel) for Persian speakers in Germany: cities, associations, events, jobs, financial reports; roles fully in RLS, every rule covered by SQL tests, Playwright + axe in CI.",
-    ],
-  },
-  teksi1: {
-    de: [
-      "Zwei native Android-Apps (Fahrgast, Fahrer; Kotlin, Compose, Hilt, Google Maps) auf gemeinsamem Supabase-Backend; serverseitiger Fahrpreis, Live-Tracking, PIN-Start, Mietwagen; Admin-Dashboard (Astro/Cloudflare) mit Zwei-Faktor-Anmeldung.",
-      "Rechts-nach-links-Layout für Dari/Paschtu, gedrosselte Hintergrund-Ortung, unit-getesteter Aktivierungs-Zustandsautomat.",
-    ],
-    en: [
-      "Two native Android apps (rider, driver; Kotlin, Compose, Hilt, Google Maps) on a shared Supabase backend; server-side fares, live tracking, PIN start, car rental; admin dashboard (Astro/Cloudflare) with two-factor sign-in.",
-      "Right-to-left layout for Dari/Pashto, throttled background location, unit-tested activation state machine.",
-    ],
-  },
-  "open-map-afghanistan": {
-    de: [
-      "Adressplattform für Kabul auf Basis von 34.396 OSM-Straßensegmenten: Next.js, MapLibre, PostGIS-Vektor-Tiles, Supabase mit RLS und versionierter API.",
-      "KI-Vorschläge über die OpenAI Responses API mit striktem JSON-Schema, Budget und Cache; Community-Abstimmung mit Manipulationsschutz.",
-    ],
-    en: [
-      "Address platform for Kabul built on 34,396 OSM road segments: Next.js, MapLibre, PostGIS vector tiles, Supabase with RLS and a versioned API.",
-      "AI suggestions via the OpenAI Responses API with strict JSON schema, budget and caching; community voting with anti-manipulation checks.",
-    ],
-  },
-  iname: {
-    de: [
-      "Mandantenfähige Buchungs-SaaS (Next.js, Supabase, Vercel), live seit 11/2026: Business-Profile, Online-Terminbuchung, Dashboard.",
-      "Verfügbarkeitsberechnung über Öffnungs- und Mitarbeiterzeiten; Doppelbuchungen per Datenbank-Exclusion-Constraint verhindert, Mandantenisolation getestet.",
-    ],
-    en: [
-      "Multi-tenant booking SaaS (Next.js, Supabase, Vercel), live since 11/2026: business profiles, online appointment booking, dashboard.",
-      "Availability computed from shop and employee hours; double bookings prevented by a database exclusion constraint, tenant isolation tested.",
-    ],
+    microcis: ["UX/UI-Leitung und Aufbau kompletter Designsysteme.", "User Flows, Wireframes und High-Fidelity-UI; iterative Verbesserung der Usability.", "Enge Zusammenarbeit mit der Entwicklung für eine pixelgenaue Umsetzung."],
+    moore: ["Mobile und Web-Interfaces für Mobilität, Fintech und Marktplätze.", "Flows, Wireframes und High-Fidelity-UI in mehreren Iterationen mit dem Engineering-Team."],
+    productsLabel: "Produkte",
+    microcisProducts: "Maktab (Lernplattform) & Anar Store (E-Commerce)",
+    mooreProducts: "Buber Taxi, Hesab Payment App, One.af",
+    bsc: "Algorithmen, Datenstrukturen, Softwaredesign und -entwicklung. Abschlussarbeit: Augmented Reality in der Bildung.",
+    cp: ["1. Platz – nationaler ICPC-Programmierwettbewerb, Afghanistan", "ICPC World Finals Moskau 2021 – Team-Coach"],
+    volunteer: "Technisches Hilfswerk (THW), Trier – Bundesfreiwilligendienst Dez. 2024 – Nov. 2025, seit 2026 ehrenamtlich",
+    languages: [["Deutsch", "C1"], ["Englisch", "Fließend"], ["Dari / Persisch", "Muttersprache"]],
   },
 };
 
-const STATUS_TXT = { live: { de: "Live", en: "Live" }, mvp: { de: "MVP", en: "MVP" }, development: { de: "In Entwicklung", en: "In development" }, prototype: { de: "Prototyp", en: "Prototype" }, concept: { de: "Konzept", en: "Concept" } };
+// Simple line icons (vector, not emoji) for the contact block.
+const ICON = {
+  pin: '<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+  mail: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+  link: '<svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
+  web: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
+  code: '<svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4"/></svg>',
+};
 
-function cvHtml(track, l) {
-  const T = TRACKS[track];
-  const h = H[l];
-  const skills = T.skillOrder.map((id) => P.skills.find((s) => s.id === id));
-  const projs = T.projects.map((s) => projects.find((p) => p.slug === s));
-  const exp = P.experience.filter((e) => e.cv);
-  const short = (u) => u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+function cvHtml(l) {
+  const c = C[l];
+  const role = (title, org, place, dates) => `<p class="role"><b>${esc(title)} — ${esc(org)}</b>${place ? `, ${esc(place)}` : ""} · ${esc(dates)}</p>`;
+  const ul = (items) => `<ul>${items.map((x) => `<li>${x}</li>`).join("")}</ul>`;
+  const n = exp("independent"), mi = exp("microcis"), mo = exp("moore");
+  const bsc = edu("bsc"), era = edu("era"), mdh = edu("mdh"), ger = edu("german");
   return `<!doctype html><html lang="${l}"><head><meta charset="utf-8">
-<title>${esc(P.person.shortName)} – ${esc(t(T.title, l))} – ${l === "de" ? "Lebenslauf" : "CV"}</title>
+<title>${esc(P.person.name)} – ${l === "de" ? "Lebenslauf" : "CV"}</title>
 <meta name="author" content="${esc(P.person.shortName)}">
-<meta name="subject" content="${esc(t(T.title, l))}">
+<meta name="subject" content="${esc(c.title)}">
 <meta name="keywords" content="${esc(P.person.targetRoles.join(", "))}">
 <style>
-@page { size: A4; margin: 14mm 15mm 13mm; }
+@font-face { font-family: "CV Sans"; font-weight: 400; src: url("${FONT_DIR}/LiberationSans-Regular.ttf") format("truetype"); }
+@font-face { font-family: "CV Sans"; font-weight: 700; src: url("${FONT_DIR}/LiberationSans-Bold.ttf") format("truetype"); }
+@page { size: A4; margin: 17mm 17mm 15mm; }
 * { box-sizing: border-box; }
-@font-face { font-family: "PJS CV"; font-weight: 400; src: url("${FONT_DIR}/pjs-400.ttf") format("truetype"); }
-@font-face { font-family: "PJS CV"; font-weight: 600; src: url("${FONT_DIR}/pjs-600.ttf") format("truetype"); }
-@font-face { font-family: "PJS CV"; font-weight: 700; src: url("${FONT_DIR}/pjs-700.ttf") format("truetype"); }
-body { margin: 0; font-family: "PJS CV", Inter, "Liberation Sans", Arial, sans-serif; font-size: 9.4pt; line-height: 1.42; color: #111; }
-h1 { font-size: 20pt; margin: 0; letter-spacing: -0.02em; font-weight: 700; }
-.role { font-size: 11.5pt; font-weight: 600; color: #0f6b5f; margin: 2px 0 6px; }
-.contact { font-size: 8.8pt; color: #333; margin: 0; }
-.contact a { color: #333; text-decoration: none; }
-h2 { font-size: 10pt; text-transform: uppercase; letter-spacing: 0.08em; margin: 13px 0 6px; padding-bottom: 3px; border-bottom: 1px solid #bbb; font-weight: 700; break-after: avoid; }
-p { margin: 0 0 4px; }
-ul { margin: 2px 0 0; padding-left: 14px; }
+body { margin: 0; font-family: "CV Sans", Arial, sans-serif; font-size: 9.6pt; line-height: 1.42; color: #000; }
+header { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; margin-bottom: 14px; }
+h1 { font-size: 21pt; font-weight: 700; margin: 0 0 3px; letter-spacing: -0.01em; }
+.title { font-weight: 700; font-size: 9.6pt; margin: 0; }
+.contact { list-style: none; margin: 2px 0 0; padding: 0; font-size: 8.8pt; line-height: 1.5; }
+.contact li { display: flex; align-items: center; gap: 6px; }
+.contact a { color: #000; text-decoration: none; }
+.contact svg { width: 10px; height: 10px; fill: none; stroke: #333; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+h2 { font-size: 12pt; font-weight: 700; margin: 0 0 7px; break-after: avoid; }
+section { padding: 11px 0 12px; border-top: 1px solid #c8c8c8; }
+section.first { border-top: 0; padding-top: 0; }
+p { margin: 0 0 5px; }
+.indent { padding-left: 10px; }
+.justify { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.skills p { margin: 0 0 2px; }
+.role { margin: 6px 0 3px; break-after: avoid; }
+.sub { margin: 7px 0 2px; font-weight: 700; break-after: avoid; }
+.prod { margin: 5px 0 1px; break-after: avoid; }
+ul { margin: 2px 0 6px; padding-left: 26px; }
 li { margin: 0 0 2px; }
-.item { margin: 0 0 7px; break-inside: avoid; }
-.item-head { display: flex; justify-content: space-between; gap: 12px; }
-.item-head strong { font-weight: 600; }
-.date { white-space: nowrap; color: #444; font-size: 8.8pt; }
-.sub { color: #444; font-size: 8.8pt; margin: 0 0 2px; }
-.skills p { margin: 0 0 3px; }
-.skills b { font-weight: 600; }
-.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
-.muted { color: #555; }
+.item { break-inside: avoid; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+.muted { color: #333; }
 </style></head><body>
 <header>
-  <h1>${esc(P.person.name)}</h1>
-  <p class="role">${esc(t(T.title, l))}</p>
-  <p class="contact">${esc(t(P.person.location, l))} · <a href="mailto:${P.person.email}">${P.person.email}</a> · <a href="${P.person.links.website}">${short(P.person.links.website)}</a> · <a href="${P.person.links.linkedin}">${short(P.person.links.linkedin)}</a> · <a href="${P.person.links.github}">${short(P.person.links.github)}</a></p>
+  <div><h1>${esc(P.person.name)}</h1><p class="title">${esc(c.title)}</p></div>
+  <ul class="contact">
+    <li>${ICON.pin}${esc(c.location)}</li>
+    <li>${ICON.mail}<a href="mailto:${P.person.email}">${P.person.email}</a></li>
+    <li>${ICON.link}<a href="${P.person.links.linkedin}">linkedin.com/in/khaled-jawan</a></li>
+    <li>${ICON.code}<a href="${P.person.links.github}">github.com/KhaledJawan</a></li>
+    <li>${ICON.web}<a href="${P.SITE_URL}">www.khaledux.de</a></li>
+  </ul>
 </header>
 
-<h2>${h.summary}</h2>
-<p>${esc(t(T.summary, l))}</p>
+<section class="first"><h2>${c.h.profile}</h2><p class="indent justify">${esc(c.profile)}</p></section>
 
-<h2>${h.skills}</h2>
-<div class="skills">${skills.map((s) => `<p><b>${esc(t(s.title, l))}:</b> ${esc(s.items.join(", "))}</p>`).join("")}</div>
+<section class="skills"><h2>${c.h.skills}</h2><div class="indent">${c.skills.map(([k, v]) => `<p><b>${esc(k)}:</b> ${esc(v)}</p>`).join("")}</div></section>
 
-<h2>${h.projects}</h2>
-${projs.map((p) => `<div class="item"><div class="item-head"><strong>${esc(p.name)} – ${esc(t(p.tagline, l))}</strong><span class="date">${esc(STATUS_TXT[p.status][l])}${p.url ? ` · ${short(p.url)}` : ""}</span></div>
-<ul>${CVP[p.slug][l].map((b) => `<li>${esc(b)}</li>`).join("")}</ul></div>`).join("")}
+<section><h2>${c.h.experience}</h2>
+  <div class="item">${role(t(n.title, l), "Nefrin & B2B", "", range(n, l))}${ul(c.nefrin.map(esc))}</div>
+  <p class="sub">${c.h.products}</p>
+  ${c.productsList.map(([name, text]) => `<div class="item"><p class="prod indent">${esc(name)}</p>${ul([esc(text)])}</div>`).join("")}
+  <div class="item">${role(t(mi.title, l), "Microcis", "Kabul", range(mi, l))}<p class="indent"><b>${c.productsLabel}:</b> ${esc(c.microcisProducts)}</p>${ul(c.microcis.map(esc))}</div>
+  <div class="item">${role(t(mo.title, l), "Moore Afghanistan", "Kabul", range(mo, l))}<p class="indent"><b>${c.productsLabel}:</b> ${esc(c.mooreProducts)}</p>${ul(c.moore.map(esc))}</div>
+</section>
 
-<h2>${h.experience}</h2>
-${exp.map((e) => `<div class="item"><div class="item-head"><strong>${esc(t(e.title, l))} · ${esc(t(e.org, l))}</strong><span class="date">${esc(range(e, l))}</span></div>
-${e.place ? `<p class="sub">${esc(t(e.place, l))}</p>` : ""}${e.compact ? "" : `<p>${esc(t(e.summary, l))}</p>`}</div>`).join("")}
+<section class="item"><h2>${c.h.education}</h2>
+  <p class="role"><b>${esc(t(bsc.title, l))}</b> – Avicenna University, Kabul · ${esc(range(bsc, l))}</p>
+  <p class="indent">${esc(c.bsc)}</p>
+  <p class="sub">${c.h.furtherEdu}</p>
+  ${ul([era, mdh, ger].map((e) => `${esc(t(e.title, l).replace(/^(Continuing Education: |Weiterbildung )/, ""))} – ${esc(t(e.org, l))} (${esc(range(e, l).replace(/^(\d{4}) – \1$/, "$1"))})`))}
+</section>
 
-<h2>${h.education}</h2>
-${P.education.map((e) => `<div class="item"><div class="item-head"><strong>${esc(t(e.title, l))}</strong><span class="date">${esc(range(e, l))}</span></div>
-<p class="sub">${esc(t(e.org, l))}</p>${e.id === "bsc" || e.id === "era" ? `<p>${esc(t(e.summary, l))}</p>` : ""}</div>`).join("")}
-<p><b>${h.certs}:</b> ${esc(P.certifications.map((c) => t(c.title, l)).join(", "))}</p>
+<section class="item cols">
+  <div><h2>${c.h.certs}</h2>${ul(P.certifications.map((x) => `<b>${esc(t(x.title, l))}</b>`))}</div>
+  <div><h2>${c.h.cp}</h2>${ul(c.cp.map((x) => `<b>${esc(x)}</b>`))}</div>
+</section>
 
-<h2>${h.achievements}</h2>
-<ul>${P.achievements.filter((a) => a.id !== "products").map((a) => `<li><b>${esc(t(a.title, l))}</b></li>`).join("")}</ul>
+<section class="item"><h2>${c.h.volunteer}</h2><p class="indent">${esc(c.volunteer)}</p></section>
 
-<h2>${h.languages}</h2>
-<p>${P.languages.map((x) => `${esc(t(x.name, l))} (${esc(t(x.level, l))})`).join(" · ")}</p>
+<section class="item cols">
+  <div><h2>${c.h.languages}</h2><div class="indent">${c.languages.map(([k, v]) => `<p><b>${esc(k)}</b> — ${esc(v)}</p>`).join("")}</div></div>
+  <div><h2>${c.h.strengths}</h2>${ul(P.strengths.map((x) => esc(t(x, l))))}</div>
+</section>
 </body></html>`;
 }
 
@@ -211,7 +200,7 @@ const browser = await chromium.launch();
 const page = await browser.newPage();
 
 for (const c of P.cvFiles) {
-  const html = cvHtml(c.track, c.lang);
+  const html = cvHtml(c.lang);
   const htmlFile = join(OUT_HTML, `${c.id}.html`);
   writeFileSync(htmlFile, html);
   await page.goto("file://" + htmlFile);

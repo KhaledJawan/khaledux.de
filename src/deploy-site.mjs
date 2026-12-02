@@ -9,6 +9,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, dirname, extname, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
+import { legacyCvFiles } from "./content/profile.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
@@ -46,7 +47,7 @@ const main = `${imports}
 const FILES = {
 ${table}
 };
-const REDIRECTS = { "/home.html": "/", "/story.html": "/#about", "/portfolio.html": "/projekte/", "/service.html": "/#expertise", "/contact.html": "/#contact" };
+const REDIRECTS = { "/home.html": "/", "/story.html": "/#about", "/portfolio.html": "/projekte/", "/service.html": "/#expertise", "/contact.html": "/#contact", ...${JSON.stringify(legacyCvFiles)} };
 const SECURITY = {
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "strict-origin-when-cross-origin",

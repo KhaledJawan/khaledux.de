@@ -165,8 +165,8 @@ export const experience = [
     place: { de: "Kabul, Afghanistan", en: "Kabul, Afghanistan" },
     start: "2020-12", end: "2021-08",
     summary: {
-      de: "Produktdesign für eine Lern-Plattform und einen Online-Marktplatz: Nutzerinterviews, Informationsarchitektur, Prototypen, Designsystem, Usability-Tests und Entwickler-Handoff.",
-      en: "Product design for a learning platform and an online marketplace: user interviews, information architecture, prototypes, design system, usability testing and developer handoff.",
+      de: "Produkte: Maktab (Lernplattform) und Anar Store (E-Commerce). UX/UI-Leitung inklusive kompletter Designsysteme, Nutzerinterviews, Informationsarchitektur, Prototypen, Usability-Tests und Entwickler-Handoff.",
+      en: "Products: Maktab (education platform) and Anar Store (e-commerce). Led UX/UI including complete design systems, user interviews, information architecture, prototypes, usability testing and developer handoff.",
     },
     cv: true,
   },
@@ -177,8 +177,8 @@ export const experience = [
     place: { de: "Kabul, Afghanistan", en: "Kabul, Afghanistan" },
     start: "2018-06", end: "2020-12",
     summary: {
-      de: "Interfaces, Wireframes und Prototypen für Online-Banking, Ride-Hailing, E-Commerce und Fitness; Nutzerforschung und Usability-Tests.",
-      en: "Interfaces, wireframes and prototypes for online banking, ride-hailing, e-commerce and fitness products; user research and usability testing.",
+      de: "Produkte: Buber Taxi, Hesab Payment App und One.af. Mobile und Web-Interfaces für Mobilität, Fintech und Marktplätze; Flows, Wireframes und High-Fidelity-UI in enger Abstimmung mit den Entwicklungsteams.",
+      en: "Products: Buber Taxi, Hesab Payment App and One.af. Mobile and web interfaces for mobility, fintech and marketplace products; flows, wireframes and high-fidelity UI in close collaboration with engineering.",
     },
     cv: true,
   },
@@ -237,7 +237,18 @@ export const education = [
 ];
 
 export const certifications = [
-  { title: { de: "Google UX Design Certificate", en: "Google UX Design Certificate" }, review: true },
+  { title: { de: "Google – Foundations of UX Design (2025)", en: "Google – Foundations of UX Design (2025)" } },
+  { title: { de: "Meta – Front-End Development (2025)", en: "Meta – Front-End Development (2025)" } },
+];
+
+// Shown in the CV (from Khaled's own CV).
+export const strengths = [
+  { de: "Produktdenken", en: "Product thinking" },
+  { de: "Problemlösung", en: "Problem solving" },
+  { de: "Nutzerzentriertes Design", en: "User-centred design" },
+  { de: "KI-Integration", en: "AI integration" },
+  { de: "Schnelles Prototyping", en: "Fast prototyping" },
+  { de: "Kreatives Denken", en: "Creative thinking" },
 ];
 
 export const achievements = [
@@ -304,12 +315,13 @@ export const testimonials = [
 ];
 
 export const cvFiles = [
-  { id: "ai-en", lang: "en", track: "ai", file: "/assets/cv/Khaled-Mohebi-CV-AI-Software-Engineer-EN.pdf",
-    label: { de: "AI Software Engineer – Englisch", en: "AI Software Engineer – English" } },
-  { id: "ai-de", lang: "de", track: "ai", file: "/assets/cv/Khaled-Mohebi-Lebenslauf-AI-Software-Engineer-DE.pdf",
-    label: { de: "AI Software Engineer – Deutsch", en: "AI Software Engineer – German" } },
-  { id: "fs-en", lang: "en", track: "fullstack", file: "/assets/cv/Khaled-Mohebi-CV-Full-Stack-Software-Engineer-EN.pdf",
-    label: { de: "Full-Stack Software Engineer – Englisch", en: "Full-Stack Software Engineer – English" } },
-  { id: "fs-de", lang: "de", track: "fullstack", file: "/assets/cv/Khaled-Mohebi-Lebenslauf-Full-Stack-Software-Engineer-DE.pdf",
-    label: { de: "Full-Stack Software Engineer – Deutsch", en: "Full-Stack Software Engineer – German" } },
+  { id: "en", lang: "en", file: "/assets/cv/Khaled-Mohebi-CV-EN.pdf", label: { de: "Englisch", en: "English" } },
+  { id: "de", lang: "de", file: "/assets/cv/Khaled-Mohebi-Lebenslauf-DE.pdf", label: { de: "Deutsch", en: "German" } },
 ];
+// Old CV file names (still linked elsewhere) → forwarded to the current files.
+export const legacyCvFiles = {
+  "/assets/cv/Khaled-Mohebi-CV-AI-Software-Engineer-EN.pdf": "/assets/cv/Khaled-Mohebi-CV-EN.pdf",
+  "/assets/cv/Khaled-Mohebi-CV-Full-Stack-Software-Engineer-EN.pdf": "/assets/cv/Khaled-Mohebi-CV-EN.pdf",
+  "/assets/cv/Khaled-Mohebi-Lebenslauf-AI-Software-Engineer-DE.pdf": "/assets/cv/Khaled-Mohebi-Lebenslauf-DE.pdf",
+  "/assets/cv/Khaled-Mohebi-Lebenslauf-Full-Stack-Software-Engineer-DE.pdf": "/assets/cv/Khaled-Mohebi-Lebenslauf-DE.pdf",
+};

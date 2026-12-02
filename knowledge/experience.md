@@ -15,10 +15,10 @@ Location: Trier. Voluntary engagement in civil protection.
 Location: Trier. One-year federal volunteer service with THW.
 
 ## UI/UX Designer & Team Lead – Microcis (12/2020 – 08/2021)
-Location: Kabul, Afghanistan. Product design for a learning platform and an online marketplace: user interviews, information architecture, prototypes, design system, usability testing and developer handoff.
+Location: Kabul, Afghanistan. Products: Maktab (education platform) and Anar Store (e-commerce). Led UX/UI including complete design systems, user interviews, information architecture, prototypes, usability testing and developer handoff.
 
 ## UI/UX Designer – Moore Afghanistan (06/2018 – 12/2020)
-Location: Kabul, Afghanistan. Interfaces, wireframes and prototypes for online banking, ride-hailing, e-commerce and fitness products; user research and usability testing.
+Location: Kabul, Afghanistan. Products: Buber Taxi, Hesab Payment App and One.af. Mobile and web interfaces for mobility, fintech and marketplace products; flows, wireframes and high-fidelity UI in close collaboration with engineering.
 
 ## Graphic & UI Designer – BlueSonic (07/2015 – 05/2016)
 Location: Kabul, Afghanistan. Marketing and branding material for print and digital.
