@@ -43,6 +43,7 @@ export const ui = {
       diagramAlt: "Architekturdiagramm von",
       diagram: "Vereinfachtes Architekturdiagramm (die öffentliche Seite zeigt nur den Login der Demo).",
       more: "Weitere Projekte",
+      download: "App herunterladen",
     },
     contact: {
       email: "E-Mail", name: "Name", emailField: "E-Mail-Adresse", message: "Nachricht",
@@ -109,6 +110,7 @@ export const ui = {
       diagramAlt: "Architecture diagram of",
       diagram: "Simplified architecture diagram (the public site only shows the demo login).",
       more: "More projects",
+      download: "Download the app",
     },
     contact: {
       email: "Email", name: "Name", emailField: "Email address", message: "Message",

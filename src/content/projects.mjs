@@ -155,15 +155,19 @@ export const projects = [
     },
     status: "mvp",
     statusNote: {
-      de: "Website, Web-App und MCP-Server sind live; die Android-Apps (Mizzz, Timz, Orderz, Orderz Watch) sind gebaut, aber noch nicht in einem Store veröffentlicht; der lokale Server ist in Entwicklung.",
-      en: "Website, web app and MCP server are live; the Android apps (Mizzz, Timz, Orderz, Orderz Watch) are built but not yet published in a store; the local server is in development.",
+      de: "Website, Web-App und MCP-Server sind live; die Manager-App Mizzz und die Team-App Timz sind im App Store (iOS) erhältlich. Orderz und Orderz Watch sind gebaut, aber noch nicht veröffentlicht; der lokale Server ist in Entwicklung.",
+      en: "Website, web app and MCP server are live; the Mizzz manager app and the Timz staff app are available on the App Store (iOS). Orderz and Orderz Watch are built but not yet published; the local server is in development.",
     },
+    apps: [
+      { name: "Mizzz – Restaurant Management", appStore: "https://apps.apple.com/app/id6836662195" },
+      { name: "Timz pro", appStore: "https://apps.apple.com/app/id6835881442" },
+    ],
     url: "https://www.mizzz.net",
     github: null,
     image: "/assets/projects/mizzz.webp",
     summary: {
-      de: "Ein Ökosystem für Restaurants, Cafés, Bars und Event-Locations: Web-Plattform und Manager-App, native Android-Apps für Management, Team (Timz), Service (Orderz) und Smartwatch (Orderz Watch), ein lokaler Offline-Server und ein MCP-Server, über den ChatGPT oder Claude sicher auf Restaurantdaten zugreifen – alles auf einem gemeinsamen Backend.",
-      en: "An ecosystem for restaurants, cafés, bars and event venues: web platform and manager app, native Android apps for management, staff (Timz), floor service (Orderz) and smartwatch (Orderz Watch), an offline local server, and an MCP server that lets ChatGPT or Claude access restaurant data safely – all on one shared backend.",
+      de: "Ein Ökosystem für Restaurants, Cafés, Bars und Event-Locations: Web-Plattform und Manager-App, native Mobile-Apps für Management, Team (Timz), Service (Orderz) und Smartwatch (Orderz Watch), ein lokaler Offline-Server und ein MCP-Server, über den ChatGPT oder Claude sicher auf Restaurantdaten zugreifen – alles auf einem gemeinsamen Backend.",
+      en: "An ecosystem for restaurants, cafés, bars and event venues: web platform and manager app, native mobile apps for management, staff (Timz), floor service (Orderz) and smartwatch (Orderz Watch), an offline local server, and an MCP server that lets ChatGPT or Claude access restaurant data safely – all on one shared backend.",
     },
     problem: {
       de: "Restaurants arbeiten oft mit vielen getrennten Werkzeugen für Speisekarte, Dienstplan, Bestellungen, Bestand und Abrechnung. Fällt das Internet aus, steht im schlimmsten Fall der Betrieb – und KI-Assistenten kommen an die eigenen Betriebsdaten gar nicht heran.",
@@ -276,9 +280,13 @@ export const projects = [
     category: { de: "Mobile / Mobilität / Geodaten", en: "Mobile / Mobility / Geospatial" },
     status: "mvp",
     statusNote: {
-      de: "Website live; Fahrgast- und Fahrer-App (Android, Version 1.0) sind gebaut, aber noch nicht im Store; Zahlungen laufen im Demo-Modus.",
-      en: "Website live; rider and driver apps (Android, version 1.0) are built but not yet in a store; payments run in demo mode.",
+      de: "Website live; die Fahrgast-App (Teksi) und die Fahrer-App (Teksi1) sind im App Store (iOS) erhältlich. Bezahlt wird bar; Online-Zahlungen laufen noch im Demo-Modus.",
+      en: "Website live; the rider app (Teksi) and the driver app (Teksi1) are available on the App Store (iOS). Rides are paid in cash; online payments still run in demo mode.",
     },
+    apps: [
+      { name: { de: "Teksi – Fahrgast-App", en: "Teksi – rider app" }, appStore: "https://apps.apple.com/app/id6827579488" },
+      { name: { de: "Teksi1 – Fahrer-App", en: "Teksi1 – driver app" }, appStore: "https://apps.apple.com/app/id6827581110" },
+    ],
     url: "https://teksi1.com",
     github: null,
     image: "/assets/projects/teksi1.webp",
@@ -455,15 +463,18 @@ export const projects = [
     category: { de: "Mobile / Bildung", en: "Mobile / Education" },
     status: "live",
     statusNote: {
-      de: "Für Android und iOS veröffentlicht (laut Projekt-Repository).",
-      en: "Published for Android and iOS (according to the project repository).",
+      de: "Im App Store (iOS) und bei Google Play (Android) erhältlich.",
+      en: "Available on the App Store (iOS) and Google Play (Android).",
     },
+    apps: [
+      { name: "WordsMap", appStore: "https://apps.apple.com/app/id6823419767", googlePlay: "https://play.google.com/store/apps/details?id=com.merlinict.wordmap" },
+    ],
     url: null,
     github: "https://github.com/KhaledJawan/words-map",
     image: null,
     summary: {
-      de: "Deutsch lernen von A1 bis C1 mit Erklärungen auf Englisch, Dari oder Paschtu: über 3.600 Wörter mit Bedeutungen, Verbtabellen, Grammatiklektionen, Lesetexten und täglichen Karteikarten.",
-      en: "Learn German from A1 to C1 with explanations in English, Dari or Pashto: 3,600+ words with meanings, verb tables, grammar lessons, reading texts and daily flashcards.",
+      de: "Deutsch Schritt für Schritt lernen, mit Erklärungen auf Englisch, Farsi oder Paschtu: 2.638 Wörter von A1 bis B2, 499 Verben mit Konjugationstabellen, Grammatiklektionen und Lesetexte – offline, ohne Konto, ohne Werbung.",
+      en: "Learn German step by step with explanations in English, Farsi or Pashto: 2,638 words from A1 to B2, 499 verbs with conjugation tables, grammar lessons and reading texts – offline, no account, no ads.",
     },
     role: { de: "Konzept, UX/UI-Design und Entwicklung.", en: "Concept, UX/UI design and development." },
     architecture: {
@@ -482,16 +493,18 @@ export const projects = [
     features: {
       built: {
         de: [
-          "Über 3.600 Wörter von A1 bis C1",
-          "Erklärungen auf Englisch, Dari und Paschtu",
-          "Verbtabellen, Grammatik und Lesetexte",
-          "Tägliche Karteikarten und Erinnerungen",
+          "2.638 Wörter von A1 bis B2 in 53 Kategorien, mit Artikel, Plural und Beispielsatz",
+          "Bedeutungen auf Englisch, Farsi, Paschtu, Türkisch und Französisch",
+          "499 Verben mit vollständigen Konjugationstabellen",
+          "85 Grammatiklektionen (A1–B1) mit Quiz und 29 Lesetexte",
+          "App auf Englisch, Farsi oder Paschtu mit Rechts-nach-links-Layout; offline, ohne Konto und Tracking",
         ],
         en: [
-          "3,600+ words from A1 to C1",
-          "Explanations in English, Dari and Pashto",
-          "Verb tables, grammar and reading texts",
-          "Daily flashcards and reminders",
+          "2,638 words from A1 to B2 in 53 categories, each with article, plural and example sentence",
+          "Meanings in English, Farsi, Pashto, Turkish and French",
+          "499 verbs with full conjugation tables",
+          "85 grammar lessons (A1–B1) with quizzes and 29 reading texts",
+          "App in English, Farsi or Pashto with right-to-left layout; offline, no account, no tracking",
         ],
       },
       planned: { de: [], en: [] },
@@ -758,11 +771,14 @@ export const projects = [
     name: "Farsi Führerschein",
     tagline: { de: "Führerschein-Theorie lernen auf Farsi", en: "Driving theory study app in Farsi" },
     category: { de: "Mobile / Bildung", en: "Mobile / Education" },
-    status: "mvp",
+    status: "live",
     statusNote: {
-      de: "Web-Version live; Android-App (1.0.1) für die Veröffentlichung vorbereitet.",
-      en: "Web version live; Android app (1.0.1) prepared for release.",
+      de: "Web-Version live; die App ist im App Store (iOS) erhältlich.",
+      en: "Web version live; the app is available on the App Store (iOS).",
     },
+    apps: [
+      { name: "Farsi Führerschein", appStore: "https://apps.apple.com/app/id6836653930" },
+    ],
     url: "https://drive.farsifamilie.de",
     github: null,
     image: null,

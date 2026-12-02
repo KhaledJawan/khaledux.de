@@ -292,6 +292,24 @@ ul, ol { margin: 0; padding: 0; }
 .breadcrumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.88rem; color: var(--muted); }
 .breadcrumbs a { color: var(--text-2); }
 .cs-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; list-style: none; margin-top: 24px; }
+/* app store buttons */
+.cs-download { margin-top: 26px; }
+.cs-download .h-small { margin: 0 0 10px; }
+.store-groups { display: flex; flex-wrap: wrap; gap: 14px 28px; }
+.store-app { margin: 0 0 8px; font-size: 0.88rem; font-weight: 600; color: var(--text-2); }
+.store-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.store-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 7px 16px 7px 13px; border-radius: 10px; background: #000; color: #fff; border: 1px solid #000; text-decoration: none; line-height: 1.1; font-weight: 600; font-size: 1.06rem; transition: transform .15s, box-shadow .15s; }
+.store-btn svg { width: 24px; height: 24px; flex: none; }
+.store-btn span { display: flex; flex-direction: column; }
+.store-btn small { font-size: 0.68rem; font-weight: 500; opacity: .85; letter-spacing: .01em; }
+.store-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgb(0 0 0 / .18); }
+.store-btn:focus-visible, .store-mini:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.store-minis { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 0; }
+.store-mini { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 11px; border: 1px solid var(--line); border-radius: 999px; font-size: 0.8rem; font-weight: 600; color: var(--text); text-decoration: none; }
+.store-mini svg { width: 14px; height: 14px; }
+.store-mini:hover { border-color: var(--text-2); }
+:root[data-theme="dark"] .store-btn { border-color: #4a4d55; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .store-btn { border-color: #4a4d55; } }
 .cs-layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); padding-bottom: clamp(56px, 8vw, 96px); align-items: start; }
 .cs-aside { position: sticky; top: calc(var(--header-h) + 24px); padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
 .cs-aside dl { margin: 0; display: grid; gap: 6px; }

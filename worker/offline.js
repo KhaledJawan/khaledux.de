@@ -59,6 +59,7 @@ const INTENTS = [
   ["hobbies", /\b(hobb(y|ies|ys)|free time|freizeit|interests?|interessen|for fun|spare time)\b|سرگرمی|اوقات فراغت|علاقه/i],
   ["whatdoes", /\b(what does (he|khaled) do|what is (he|khaled) doing|was macht (er|khaled)|was arbeitet)\b|چه کار(ی)? (می ?کند|انجام می ?دهد)|کارش چیست/i],
   ["diff", /\b(different|besonders|unterscheidet|unique|special|why (should we )?hire|warum (sollten wir )?(ihn|khaled))\b|چه فرقی|متفاوت/i],
+  ["stores", /\b(app ?store|play ?store|google play|download\w*|herunterladen|installier\w*)\b|اپ ?استور|پلی ?استور|دانلود/i],
   ["cv", /\b(cv|resume|résumé|lebenslauf)\b|رزومه/i],
   ["contact", /\b(contact|kontakt\w*|e-?mail|reach|erreich\w*|linkedin|get in touch|interview|meeting|termin)\b|تماس|ایمیل/i],
   ["projects", /\b(projects?|projekte?n?|portfolio|apps?|products?|produkte?|built|gebaut|entwickelt|works?)\b|پروژه|اپلیکیشن/i],
@@ -84,7 +85,7 @@ export function mentionedProjects(text) {
 /** Answered without the language model even when it's available (exact, human, saves quota). */
 export function isDirectQuestion(text) {
   const intent = detectIntent(text);
-  if (["langswitch", "howareyou", "thanks", "bye", "ack", "praise", "morning", "greeting", "cv"].includes(intent)) return true;
+  if (["langswitch", "howareyou", "thanks", "bye", "ack", "praise", "morning", "greeting", "cv", "stores"].includes(intent)) return true;
   const t = text.toLowerCase();
   if (intent === "contact" && !/(why|warum|how does|wie)/.test(t)) return true;
   if (intent === "projects" && /(name|list|liste|all|alle|which|welche|what are|was sind|how many|wie viele|overview|übersicht|نام|لیست|کدام)/.test(t) && !mentionedProjects(text).length) return true;
@@ -150,11 +151,23 @@ function projectAnswer(p, l) {
     ? `**${p.name}** – ${first} Status: ${p.status[l]}. Mehr dazu: ${p.page[l]}`
     : `**${p.name}** – ${first} Status: ${p.status[l]}. More: ${p.page[l]}`;
 }
+const tx = (v, l) => (v && typeof v === "object" ? v[l] : v);
+function storeLines(p, l) {
+  return (p.apps || []).map((a) => `- ${tx(a.name, l)}: ${[a.appStore && `[App Store](${a.appStore})`, a.googlePlay && `[Google Play](${a.googlePlay})`].filter(Boolean).join(" · ")}`);
+}
+function storesAnswer(l, only) {
+  const ps = DATA.projects.filter((p) => p.apps?.length && (!only?.length || only.includes(p)));
+  if (!ps.length) return l === "de" ? "Diese App ist noch in keinem Store veröffentlicht." : "That app isn't published in a store yet.";
+  const lines = ps.flatMap((p) => storeLines(p, l)).join("\n");
+  return l === "de" ? `Klar, hier kannst du sie laden:\n${lines}` : `Sure, here${ps.flatMap((p) => p.apps).length > 1 ? "'s where to get them" : "'s the download link"}:\n${lines}`;
+}
 function projectDetails(p, l) {
   const built = (p.built[l] || []).slice(0, 4).join("; ");
-  return l === "de"
+  const st = storeLines(p, l);
+  const dl = st.length ? (l === "de" ? `\n\nDownload:\n${st.join("\n")}` : `\n\nDownload:\n${st.join("\n")}`) : "";
+  return (l === "de"
     ? `**${p.name}** nutzt ${p.stack.slice(0, 8).join(", ")}.${built ? ` Umgesetzt sind u. a.: ${built}.` : ""} Details: ${p.page[l]}`
-    : `**${p.name}** uses ${p.stack.slice(0, 8).join(", ")}.${built ? ` Built so far: ${built}.` : ""} Details: ${p.page[l]}`;
+    : `**${p.name}** uses ${p.stack.slice(0, 8).join(", ")}.${built ? ` Built so far: ${built}.` : ""} Details: ${p.page[l]}`) + dl;
 }
 
 const ANSWERS = {
@@ -218,6 +231,7 @@ export function answerOffline(question, ctx = {}) {
     text = SMALL[key][lang];
     fk = NO_FOLLOWUPS.has(key) ? null : "start";
   }
+  else if (intent === "stores") { const lp = ctx.lastProject && by(ctx.lastProject); text = storesAnswer(l, projects.length ? projects : (lp && /\b(it|its|that|this|es|sie|die app)\b/i.test(question) ? [lp] : null)); fk = "projects"; }
   else if (projects.length && intent === "skills") { text = projectDetails(projects[0], l); fk = "project"; }
   else if (projects.length === 1 && intent !== "projects") { text = projectAnswer(projects[0], l); fk = "project"; }
   else if (projects.length > 1) { text = projects.slice(0, 3).map((p) => projectAnswer(p, l)).join("\n\n"); fk = "project"; }

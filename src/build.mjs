@@ -13,7 +13,7 @@ import { buildKnowledge, PROJECT_ALIASES } from "./knowledge.mjs";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = P.SITE_URL;
 const LANGS = ["de", "en"];
-const ASSET_V = "20261202a";
+const ASSET_V = "20261202c";
 const written = [];
 
 // ---------- helpers ----------
@@ -38,6 +38,8 @@ const range = (item, lang) => {
 const other = (lang) => (lang === "de" ? "en" : "de");
 
 const icon = {
+  apple: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>',
+  play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg>',
   github: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>',
   linkedin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>',
   mail: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11Zm0 .5 9 6 9-6"/></svg>',
@@ -65,6 +67,29 @@ const groupsOf = (p) => {
   if (["prototype", "concept"].includes(p.status)) g.push("early");
   return g;
 };
+const STORE = {
+  appStore: { icon: "apple", top: { de: "Laden im", en: "Download on the" }, name: "App Store", os: "iOS" },
+  googlePlay: { icon: "play", top: { de: "Jetzt bei", en: "Get it on" }, name: "Google Play", os: "Android" },
+};
+// Official-style store buttons. compact = small text links for project cards.
+function storeButtons(p, lang, compact = false) {
+  const apps = p.apps || [];
+  if (!apps.length) return "";
+  const multi = apps.length > 1;
+  const btn = (a, key) => {
+    const S = STORE[key];
+    const label = `${t(a.name, lang)} – ${S.top[lang]} ${S.name}`;
+    return compact
+      ? `<a class="store-mini" href="${a[key]}" target="_blank" rel="noopener" aria-label="${esc(label)}">${icon[S.icon]}<span>${S.name}</span></a>`
+      : `<a class="store-btn" href="${a[key]}" target="_blank" rel="noopener" aria-label="${esc(label)}">${icon[S.icon]}<span><small>${esc(S.top[lang])}</small>${S.name}</span></a>`;
+  };
+  if (compact) {
+    const keys = Object.keys(STORE).filter((k) => apps.some((a) => a[k]));
+    const first = (k) => apps.find((a) => a[k]);
+    return `<p class="store-minis">${keys.map((k) => btn(first(k), k)).join("")}</p>`;
+  }
+  return `<div class="store-groups">${apps.map((a) => `<div class="store-group">${multi ? `<p class="store-app">${esc(t(a.name, lang))}</p>` : ""}<div class="store-row">${Object.keys(STORE).filter((k) => a[k]).map((k) => btn(a, k)).join("")}</div></div>`).join("")}</div>`;
+}
 const statusBadge = (p, lang) => `<span class="status status--${p.status}">${esc(t(STATUS[p.status], lang))}</span>`;
 const list = (items, cls = "") => (items && items.length ? `<ul class="${cls}">${items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>` : "");
 const shot = (p, lang, sizes = "(min-width: 900px) 50vw, 100vw", eager = false) =>
@@ -204,6 +229,7 @@ function projectCard(p, lang, big = false) {
     <p>${esc(t(p.summary, lang))}</p>
     ${p.stack && p.stack.length ? `<ul class="tags" aria-label="${esc(L.project.stack)}">${p.stack.slice(0, big ? 7 : 5).map((s) => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}
     <a class="text-link" href="${href}">${esc(L.cta.caseStudy)} ${icon.arrow}</a>
+    ${storeButtons(p, lang, true)}
   </div>
 </article>`;
 }
@@ -408,6 +434,7 @@ ${header(lang, "projects", alt)}
       <div class="project-meta">${statusBadge(p, lang)}<span class="category">${esc(t(p.category, lang))}</span></div>
       <h1>${esc(p.name)} <span class="tagline">— ${esc(t(p.tagline, lang))}</span></h1>
       <p class="lead">${esc(t(p.summary, lang))}</p>
+      ${p.apps?.length ? `<section class="cs-download" aria-label="${esc(LP.download)}"><h2 class="h-small">${esc(LP.download)}</h2>${storeButtons(p, lang)}</section>` : ""}
       <ul class="cs-links">${links}</ul>
     </div></header>
 
@@ -449,6 +476,7 @@ ${footer(lang)}`;
       description: t(p.summary, lang),
       ...(p.status !== "concept" ? { applicationCategory: t(p.category, lang) } : {}),
       ...(p.url ? { url: p.url } : {}),
+      ...(p.apps?.length ? { downloadUrl: p.apps.flatMap((a) => [a.appStore, a.googlePlay].filter(Boolean)) } : {}),
       ...(p.github ? { codeRepository: p.github } : {}),
       ...(p.image ? { image: SITE + p.image } : {}),
       creator: { "@id": `${SITE}/#person` },
@@ -534,7 +562,7 @@ const DATA = {
   person: { name: P.person.name, email: P.person.email, links: P.person.links, title: P.person.title, location: P.person.location, intro: P.person.intro, about: P.person.about },
   projects: projects.map((p) => ({
     slug: p.slug, name: p.name, tagline: p.tagline, category: p.category, status: STATUS[p.status], statusKey: p.status, statusNote: p.statusNote || null,
-    summary: p.summary, url: p.url, github: p.github, stack: p.stack || [], built: p.features?.built || { de: [], en: [] }, planned: p.features?.planned || { de: [], en: [] },
+    summary: p.summary, url: p.url, github: p.github, apps: p.apps || [], stack: p.stack || [], built: p.features?.built || { de: [], en: [] }, planned: p.features?.planned || { de: [], en: [] },
     page: { de: SITE + routes.de.project(p.slug), en: SITE + routes.en.project(p.slug) }, featured: p.featured || 0,
     aliases: PROJECT_ALIASES[p.slug] || [p.name.toLowerCase()],
   })),
