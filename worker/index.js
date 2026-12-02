@@ -178,7 +178,7 @@ function memoryBlock(memory, history) {
   const projects = Array.isArray(m.projects) ? m.projects.filter((p) => typeof p === "string").slice(0, 9) : [];
   const interests = Array.isArray(m.interests) ? m.interests.filter((p) => typeof p === "string").map((x) => x.slice(0, 40)).slice(0, 8) : [];
   const turns = history.filter((x) => x.role === "user").length;
-  const contacted = history.some((x) => x.role === "assistant" && /hey@khaledux\.de|kontaktformular|contact form/i.test(x.content));
+  const contacted = history.some((x) => x.role === "assistant" && /kd\.mohebi@gmail\.com|kontaktformular|contact form/i.test(x.content));
   return [
     `- Visitor type (inferred, may be wrong): ${persona}. Adapt depth and angle accordingly.`,
     `- Projects already discussed: ${projects.length ? projects.join(", ") : "none yet"}. Don't re-introduce them from scratch.`,

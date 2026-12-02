@@ -15,7 +15,7 @@ export const person = {
   alternateNames: ["Khaled Jawan", "KhaledJawan"],
   title: { de: "AI & Full-Stack Software Engineer", en: "AI & Full-Stack Software Engineer" },
   location: { de: "Trier, Deutschland", en: "Trier, Germany" },
-  email: "hey@khaledux.de",
+  email: "kd.mohebi@gmail.com",
   links: {
     github: "https://github.com/KhaledJawan",
     linkedin: "https://www.linkedin.com/in/khaled-jawan/",
