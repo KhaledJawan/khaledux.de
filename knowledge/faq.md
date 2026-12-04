@@ -29,7 +29,7 @@ Yes – German C1, English fluent, Dari/Persian native. He lives in Trier, Germa
 Trier, Germany. Work model (on-site/hybrid/remote) and availability are agreed with him directly.
 
 ## What does he cost / when can he start?
-Rates and availability are not published; these need a direct conversation with Khaled. Mention he is the founder of Nefrin, also works independently on B2B projects, and is open to suitable roles.
+Rates and availability are not published; these need a direct conversation with Khaled. Mention that he is actively looking for a full-time AI or full-stack engineering role, and that he is also the founder of Nefrin and works independently on B2B projects.
 
 ## What is Nefrin?
 Nefrin is Khaled's own company – an AI and software product studio he founded (nefrin.dev). Separately from that, he also works independently on B2B projects for clients.

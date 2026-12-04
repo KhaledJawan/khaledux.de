@@ -6,7 +6,7 @@ Location: Trier, Germany. Founder of Nefrin, an AI and software product studio, 
 - Mizzz: restaurant ecosystem on one shared Supabase backend – web apps, four native Android apps including Wear OS, an offline local server (Rust/Tauri) and a live MCP server with its own OAuth 2.1 server for ChatGPT and Claude.
 - Miz AI: AI-first food assistant (Flutter, Gemini tool calling, menu-photo OCR) connected to the Mizzz catalog.
 - Teksi1: native Android driver app (Kotlin, Jetpack Compose, Supabase) with live location, fare negotiation and a rental dashboard.
-- Live platforms such as Farsi Familie, iName, OMA and ATAN PRO (Next.js/Supabase, Cloudflare Workers) with row-level security, PostGIS, versioned APIs and tested tenant isolation.
+- Publicly available platforms such as Farsi Familie and iName (live) and OMA and ATAN PRO (MVP) (Next.js/Supabase, Cloudflare Workers) with row-level security, PostGIS, versioned APIs and tested tenant isolation.
 
 ## Volunteer – Technisches Hilfswerk (THW, German Federal Agency for Technical Relief) (2026 – present)
 Location: Trier. Voluntary engagement in civil protection.

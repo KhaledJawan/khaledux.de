@@ -32,7 +32,7 @@ const C = {
     title: "AI & Full-Stack Software Engineer | Founder of Nefrin",
     location: "Trier, Germany",
     h: { profile: "Profile", skills: "Core Skills", experience: "Professional Experience", education: "Education", certs: "Certificates", cp: "Competitive Programming", volunteer: "Volunteering", languages: "Languages", strengths: "Strengths", products: "Selected Products", furtherEdu: "Continuing Education" },
-    profile: "Software engineer with a Computer Science degree and a product design background, building complete digital products – from data model and backend to web and Android apps and the AI layer on top. Experienced with LLM integration, AI agents and tool calling, RAG and MCP, Python/FastAPI, Next.js/TypeScript, Kotlin/Jetpack Compose and Supabase/PostgreSQL. Founder of Nefrin and available for B2B projects. German C1.",
+    profile: "Software engineer with a Computer Science degree and a product design background, building complete digital products – from data model and backend to web and Android apps and the AI layer on top. Experienced with LLM integration, AI agents and tool calling, RAG and MCP, Python/FastAPI, Next.js/TypeScript, Kotlin/Jetpack Compose and Supabase/PostgreSQL. Founder of Nefrin, now looking for a full-time role as an AI or full-stack engineer. German C1.",
     skills: [
       ["AI", "LLM integration (OpenAI, Anthropic, Gemini), AI agents & tool calling, RAG, MCP, structured outputs, AI workflow automation"],
       ["Backend", "Python, FastAPI, Node.js, REST APIs, authentication & authorisation, Celery/Redis"],
@@ -66,7 +66,7 @@ const C = {
     title: "AI & Full-Stack Software Engineer | Gründer von Nefrin",
     location: "Trier, Deutschland",
     h: { profile: "Profil", skills: "Kernkompetenzen", experience: "Berufserfahrung", education: "Ausbildung", certs: "Zertifikate", cp: "Programmierwettbewerbe", volunteer: "Ehrenamt", languages: "Sprachen", strengths: "Stärken", products: "Ausgewählte Produkte", furtherEdu: "Weiterbildung" },
-    profile: "Software Engineer mit Informatikstudium und Hintergrund im Produktdesign. Ich entwickle digitale Produkte vollständig – vom Datenmodell über Backend, Web- und Android-Apps bis zur KI-Schicht. Erfahrung mit LLM-Integration, KI-Agenten und Tool Calling, RAG und MCP, Python/FastAPI, Next.js/TypeScript, Kotlin/Jetpack Compose und Supabase/PostgreSQL. Gründer von Nefrin und offen für B2B-Projekte. Deutsch C1.",
+    profile: "Software Engineer mit Informatikstudium und Hintergrund im Produktdesign. Ich entwickle digitale Produkte vollständig – vom Datenmodell über Backend, Web- und Android-Apps bis zur KI-Schicht. Erfahrung mit LLM-Integration, KI-Agenten und Tool Calling, RAG und MCP, Python/FastAPI, Next.js/TypeScript, Kotlin/Jetpack Compose und Supabase/PostgreSQL. Gründer von Nefrin, jetzt auf der Suche nach einer Festanstellung als AI- oder Full-Stack-Engineer. Deutsch C1.",
     skills: [
       ["KI", "LLM-Integration (OpenAI, Anthropic, Gemini), KI-Agenten & Tool Calling, RAG, MCP, Structured Outputs, KI-Workflow-Automatisierung"],
       ["Backend", "Python, FastAPI, Node.js, REST-APIs, Authentifizierung & Autorisierung, Celery/Redis"],

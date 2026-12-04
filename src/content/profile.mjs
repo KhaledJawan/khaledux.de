@@ -49,12 +49,12 @@ export const person = {
     de: [
       "Ich bin Software Engineer mit einem B.Sc. in Informatik und einem Hintergrund im Produktdesign. Ich baue Produkte gern vollständig: vom Problemverständnis über Datenmodell und Backend bis zur Web- oder Android-App und der KI-Schicht darüber.",
       "Seit 2022 entwickle ich eigenständig Software- und KI-Produkte, heute auch als Gründer von Nefrin – über 15 Produkte von der Idee bis zum laufenden System: eine KI-gestützte Revenue-Intelligence-Plattform für Hotels, ein Restaurant-Ökosystem mit fünf Apps und einem MCP-Server für KI-Assistenten, eine Mobilitätsplattform und eine offene Adressplattform für Kabul, eine Community-Plattform für Persischsprachige in Deutschland, Marktplätze, Lern-Apps und eine Buchungsplattform.",
-      "Meine Jahre als UX/UI-Designer prägen, wie ich entwickle: Ich beginne beim Menschen, der das Produkt benutzt, und achte darauf, dass KI-Funktionen nachvollziehbar, sicher und kontrollierbar bleiben. Ich lebe in Trier, spreche Deutsch auf C1-Niveau habe Nefrin gegründet und arbeite zusätzlich selbstständig in B2B-Projekten – für Projekte und Zusammenarbeit als AI- oder Full-Stack-Engineer bin ich offen.",
+      "Meine Jahre als UX/UI-Designer prägen, wie ich entwickle: Ich beginne beim Menschen, der das Produkt benutzt, und achte darauf, dass KI-Funktionen nachvollziehbar, sicher und kontrollierbar bleiben. Ich lebe in Trier, spreche Deutsch auf C1-Niveau, habe Nefrin gegründet und arbeite zusätzlich selbstständig in B2B-Projekten. Jetzt suche ich eine Festanstellung als AI- oder Full-Stack-Engineer in einem Team, in dem ich Produkte mit echten Nutzern weiterentwickeln kann.",
     ],
     en: [
       "I'm a software engineer with a B.Sc. in Computer Science and a background in product design. I like building products end to end: from understanding the problem through the data model and backend to the web or Android app and the AI layer on top.",
       "Since 2022 I have been building software and AI products independently, today also as the founder of Nefrin – more than 15 products from idea to running system: an AI-assisted revenue intelligence platform for hotels, a restaurant ecosystem with five apps and an MCP server for AI assistants, a mobility platform and an open address platform for Kabul, a community platform for Persian speakers in Germany, marketplaces, learning apps and a booking platform.",
-      "My years as a UX/UI designer shape how I engineer: I start with the people who use the product, and I make sure AI features stay transparent, safe and under human control. I live in Trier, speak German at C1 level, founded Nefrin and also work independently on B2B projects – open to projects and collaboration as an AI or full-stack engineer.",
+      "My years as a UX/UI designer shape how I engineer: I start with the people who use the product, and I make sure AI features stay transparent, safe and under human control. I live in Trier, speak German at C1 level, founded Nefrin and also work independently on B2B projects. Now I am looking for a full-time role as an AI or full-stack engineer in a team where I can grow products with real users.",
     ],
   },
 };
@@ -122,14 +122,14 @@ export const experience = [
         "Mizzz: Restaurant-Ökosystem auf einem gemeinsamen Supabase-Backend – Web-Apps, vier native Android-Apps inkl. Wear OS, lokaler Offline-Server (Rust/Tauri) und ein live geschalteter MCP-Server mit eigenem OAuth-2.1-Server für ChatGPT und Claude.",
         "Miz AI: KI-first Food-Assistent (Flutter, Gemini Tool Calling, Bild-OCR von Speisekarten) mit Anbindung an den Mizzz-Katalog.",
         "Teksi1: native Android-Fahrer-App (Kotlin, Jetpack Compose, Supabase) mit Live-Standort, Fahrpreisverhandlung und Vermietungs-Dashboard.",
-        "Live-Plattformen wie Farsi Familie, iName, OMA und ATAN PRO (Next.js/Supabase, Cloudflare Workers) mit Row-Level-Security, PostGIS, versionierten APIs und getesteter Mandantenisolation.",
+        "Öffentlich erreichbare Plattformen wie Farsi Familie und iName (live) sowie OMA und ATAN PRO (MVP) (Next.js/Supabase, Cloudflare Workers) mit Row-Level-Security, PostGIS, versionierten APIs und getesteter Mandantenisolation.",
       ],
       en: [
         "KIS: AI-assisted hotel revenue intelligence platform (Next.js, FastAPI, PostgreSQL, Celery/Redis) with an AI copilot built on a tool registry, approval workflows and a pricing safety engine.",
         "Mizzz: restaurant ecosystem on one shared Supabase backend – web apps, four native Android apps including Wear OS, an offline local server (Rust/Tauri) and a live MCP server with its own OAuth 2.1 server for ChatGPT and Claude.",
         "Miz AI: AI-first food assistant (Flutter, Gemini tool calling, menu-photo OCR) connected to the Mizzz catalog.",
         "Teksi1: native Android driver app (Kotlin, Jetpack Compose, Supabase) with live location, fare negotiation and a rental dashboard.",
-        "Live platforms such as Farsi Familie, iName, OMA and ATAN PRO (Next.js/Supabase, Cloudflare Workers) with row-level security, PostGIS, versioned APIs and tested tenant isolation.",
+        "Publicly available platforms such as Farsi Familie and iName (live) and OMA and ATAN PRO (MVP) (Next.js/Supabase, Cloudflare Workers) with row-level security, PostGIS, versioned APIs and tested tenant isolation.",
       ],
     },
     cv: true,
@@ -290,8 +290,8 @@ export const achievements = [
     id: "products",
     title: { de: "Eigenständige Produktentwicklung", en: "Independent product development" },
     text: {
-      de: "Über 15 eigene Produkte konzipiert und entwickelt; live u. a. iName, Farsi Familie, ATAN PRO, OMA, Mizzz (inkl. MCP-Server) und die KIS-Demo.",
-      en: "Designed and built more than 15 products of my own; live ones include iName, Farsi Familie, ATAN PRO, OMA, Mizzz (including its MCP server) and the KIS demo.",
+      de: "Über 15 eigene Produkte konzipiert und entwickelt; live u. a. iName und Farsi Familie, als öffentliche MVPs u. a. ATAN PRO, OMA, Mizzz (inkl. MCP-Server) und die KIS-Demo.",
+      en: "Designed and built more than 15 products of my own; live ones include iName and Farsi Familie, and public MVPs include ATAN PRO, OMA, Mizzz (including its MCP server) and the KIS demo.",
     },
   },
   {
