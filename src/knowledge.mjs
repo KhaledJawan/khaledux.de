@@ -53,7 +53,7 @@ export function generateKnowledgeFiles() {
 - Title: ${en(P.person.title)}
 - Tagline: "${en(P.person.headline)}"
 - Location: Trier, Germany
-- Current status: founder of Nefrin (an AI and software product studio) and, separately, works independently on B2B projects; open to B2B projects and to suitable AI / full-stack engineering roles in Germany.
+- Current status: actively looking for a full-time AI or full-stack engineering role in Germany (also Luxembourg or remote). Founder of Nefrin (an AI and software product studio) and, separately, works independently on B2B projects.
 - Summary: ${en(P.person.intro)}
 - Languages: ${P.languages.map((l) => `${en(l.name)} (${en(l.level)})`).join(", ")}
 - Target roles: ${P.person.targetRoles.join(", ")}
