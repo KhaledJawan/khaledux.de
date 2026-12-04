@@ -83,3 +83,6 @@ Reviewed all repositories in your GitHub account. **Added**: Miz AI, Mizzz Mini,
 2. The previous Worker version was `6df3c0cc-1e68-4602-a6c7-c927ecf0d81f` (rollback: `npx wrangler rollback`).
 3. Consider adding a Cloudflare rate-limit rule to the Worker to cap AI usage.
 4. Germany: an **Impressum** and a **privacy policy (Datenschutzerklärung)** are generally required for a professional site with a contact form and a chat. They aren't included because they need your legal address. Please provide the details or a generator text.
+
+## Update – December 2026
+Farsi Führerschein was removed from the portfolio and the assistant at Khaled's request (the app may be updated or unpublished). The old case-study URLs redirect to the project list.

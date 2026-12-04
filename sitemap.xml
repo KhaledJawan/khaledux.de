@@ -1,231 +1,221 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://www.khaledux.de/</loc><lastmod>2026-12-02</lastmod><priority>1.0</priority>
+  <url><loc>https://www.khaledux.de/</loc><lastmod>2026-12-04</lastmod><priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.khaledux.de/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.khaledux.de/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.khaledux.de/"/>
   </url>
-  <url><loc>https://www.khaledux.de/en/</loc><lastmod>2026-12-02</lastmod><priority>1.0</priority>
+  <url><loc>https://www.khaledux.de/en/</loc><lastmod>2026-12-04</lastmod><priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.khaledux.de/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.khaledux.de/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.khaledux.de/"/>
   </url>
-  <url><loc>https://www.khaledux.de/projekte/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority>
+  <url><loc>https://www.khaledux.de/projekte/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.khaledux.de/projekte/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.khaledux.de/en/projects/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.khaledux.de/projekte/"/>
   </url>
-  <url><loc>https://www.khaledux.de/en/projects/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority>
+  <url><loc>https://www.khaledux.de/en/projects/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.khaledux.de/projekte/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.khaledux.de/en/projects/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.khaledux.de/projekte/"/>
   </url>
-  <url><loc>https://www.khaledux.de/projekte/kis/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority>
+  <url><loc>https://www.khaledux.de/projekte/kis/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.khaledux.de/projekte/kis/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.khaledux.de/en/projects/kis/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.khaledux.de/projekte/kis/"/>
   </url>
-  <url><loc>https://www.khaledux.de/en/projects/kis/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority>
+  <url><loc>https://www.khaledux.de/en/projects/kis/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.khaledux.de/projekte/kis/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.khaledux.de/en/projects/kis/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.khaledux.de/projekte/kis/"/>
   </url>
-  <url><loc>https://www.khaledux.de/projekte/mizzz/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority>
+  <url><loc>https://www.khaledux.de/projekte/mizzz/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.khaledux.de/projekte/mizzz/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.khaledux.de/en/projects/mizzz/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.khaledux.de/projekte/mizzz/"/>
   </url>
-  <url><loc>https://www.khaledux.de/en/projects/mizzz/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority>
+  <url><loc>https://www.khaledux.de/en/projects/mizzz/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.khaledux.de/projekte/mizzz/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.khaledux.de/en/projects/mizzz/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.khaledux.de/projekte/mizzz/"/>
   </url>
-  <url><loc>https://www.khaledux.de/projekte/teksi1/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority>
+  <url><loc>https://www.khaledux.de/projekte/teksi1/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.khaledux.de/projekte/teksi1/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.khaledux.de/en/projects/teksi1/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.khaledux.de/projekte/teksi1/"/>
   </url>
-  <url><loc>https://www.khaledux.de/en/projects/teksi1/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority>
+  <url><loc>https://www.khaledux.de/en/projects/teksi1/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.khaledux.de/projekte/teksi1/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.khaledux.de/en/projects/teksi1/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.khaledux.de/projekte/teksi1/"/>
   </url>
-  <url><loc>https://www.khaledux.de/projekte/open-map-afghanistan/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority>
+  <url><loc>https://www.khaledux.de/projekte/open-map-afghanistan/</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.khaledux.de/projekte/open-map-afghanistan/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.khaledux.de/en/projects/open-map-afghanistan/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.khaledux.de/projekte/open-map-afghanistan/"/>
   </url>
-  <url><loc>https://www.khaledux.de/en/projects/open-map-afghanistan/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority>
+  <url><loc>https://www.khaledux.de/en/projects/open-map-afghanistan/</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.khaledux.de/projekte/open-map-afghanistan/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.khaledux.de/en/projects/open-map-afghanistan/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.khaledux.de/projekte/open-map-afghanistan/"/>
   </url>
-  <url><loc>https://www.khaledux.de/projekte/wordsmap/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority>
+  <url><loc>https://www.khaledux.de/projekte/wordsmap/</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.khaledux.de/projekte/wordsmap/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.khaledux.de/en/projects/wordsmap/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.khaledux.de/projekte/wordsmap/"/>
   </url>
-  <url><loc>https://www.khaledux.de/en/projects/wordsmap/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority>
+  <url><loc>https://www.khaledux.de/en/projects/wordsmap/</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.khaledux.de/projekte/wordsmap/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.khaledux.de/en/projects/wordsmap/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.khaledux.de/projekte/wordsmap/"/>
   </url>
-  <url><loc>https://www.khaledux.de/projekte/iname/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority>
+  <url><loc>https://www.khaledux.de/projekte/iname/</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.khaledux.de/projekte/iname/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.khaledux.de/en/projects/iname/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.khaledux.de/projekte/iname/"/>
   </url>
-  <url><loc>https://www.khaledux.de/en/projects/iname/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority>
+  <url><loc>https://www.khaledux.de/en/projects/iname/</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.khaledux.de/projekte/iname/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.khaledux.de/en/projects/iname/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.khaledux.de/projekte/iname/"/>
   </url>
-  <url><loc>https://www.khaledux.de/projekte/miz-ai/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority>
+  <url><loc>https://www.khaledux.de/projekte/miz-ai/</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.khaledux.de/projekte/miz-ai/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.khaledux.de/en/projects/miz-ai/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.khaledux.de/projekte/miz-ai/"/>
   </url>
-  <url><loc>https://www.khaledux.de/en/projects/miz-ai/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority>
+  <url><loc>https://www.khaledux.de/en/projects/miz-ai/</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.khaledux.de/projekte/miz-ai/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.khaledux.de/en/projects/miz-ai/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.khaledux.de/projekte/miz-ai/"/>
   </url>
-  <url><loc>https://www.khaledux.de/projekte/mizzz-mini/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority>
+  <url><loc>https://www.khaledux.de/projekte/mizzz-mini/</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.khaledux.de/projekte/mizzz-mini/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.khaledux.de/en/projects/mizzz-mini/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.khaledux.de/projekte/mizzz-mini/"/>
   </url>
-  <url><loc>https://www.khaledux.de/en/projects/mizzz-mini/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority>
+  <url><loc>https://www.khaledux.de/en/projects/mizzz-mini/</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.khaledux.de/projekte/mizzz-mini/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.khaledux.de/en/projects/mizzz-mini/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.khaledux.de/projekte/mizzz-mini/"/>
   </url>
-  <url><loc>https://www.khaledux.de/projekte/farsi-familie/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority>
+  <url><loc>https://www.khaledux.de/projekte/farsi-familie/</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.khaledux.de/projekte/farsi-familie/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.khaledux.de/en/projects/farsi-familie/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.khaledux.de/projekte/farsi-familie/"/>
   </url>
-  <url><loc>https://www.khaledux.de/en/projects/farsi-familie/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority>
+  <url><loc>https://www.khaledux.de/en/projects/farsi-familie/</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.khaledux.de/projekte/farsi-familie/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.khaledux.de/en/projects/farsi-familie/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.khaledux.de/projekte/farsi-familie/"/>
   </url>
-  <url><loc>https://www.khaledux.de/projekte/farsi-fuehrerschein/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.khaledux.de/projekte/farsi-fuehrerschein/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.khaledux.de/en/projects/farsi-fuehrerschein/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.khaledux.de/projekte/farsi-fuehrerschein/"/>
-  </url>
-  <url><loc>https://www.khaledux.de/en/projects/farsi-fuehrerschein/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.khaledux.de/projekte/farsi-fuehrerschein/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.khaledux.de/en/projects/farsi-fuehrerschein/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.khaledux.de/projekte/farsi-fuehrerschein/"/>
-  </url>
-  <url><loc>https://www.khaledux.de/projekte/atan-pro/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority>
+  <url><loc>https://www.khaledux.de/projekte/atan-pro/</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.khaledux.de/projekte/atan-pro/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.khaledux.de/en/projects/atan-pro/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.khaledux.de/projekte/atan-pro/"/>
   </url>
-  <url><loc>https://www.khaledux.de/en/projects/atan-pro/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority>
+  <url><loc>https://www.khaledux.de/en/projects/atan-pro/</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.khaledux.de/projekte/atan-pro/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.khaledux.de/en/projects/atan-pro/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.khaledux.de/projekte/atan-pro/"/>
   </url>
-  <url><loc>https://www.khaledux.de/projekte/creator-page/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority>
+  <url><loc>https://www.khaledux.de/projekte/creator-page/</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.khaledux.de/projekte/creator-page/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.khaledux.de/en/projects/creator-page/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.khaledux.de/projekte/creator-page/"/>
   </url>
-  <url><loc>https://www.khaledux.de/en/projects/creator-page/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority>
+  <url><loc>https://www.khaledux.de/en/projects/creator-page/</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.khaledux.de/projekte/creator-page/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.khaledux.de/en/projects/creator-page/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.khaledux.de/projekte/creator-page/"/>
   </url>
-  <url><loc>https://www.khaledux.de/projekte/amozgar/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority>
+  <url><loc>https://www.khaledux.de/projekte/amozgar/</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.khaledux.de/projekte/amozgar/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.khaledux.de/en/projects/amozgar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.khaledux.de/projekte/amozgar/"/>
   </url>
-  <url><loc>https://www.khaledux.de/en/projects/amozgar/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority>
+  <url><loc>https://www.khaledux.de/en/projects/amozgar/</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.khaledux.de/projekte/amozgar/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.khaledux.de/en/projects/amozgar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.khaledux.de/projekte/amozgar/"/>
   </url>
-  <url><loc>https://www.khaledux.de/projekte/nolinecode/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority>
+  <url><loc>https://www.khaledux.de/projekte/nolinecode/</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.khaledux.de/projekte/nolinecode/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.khaledux.de/en/projects/nolinecode/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.khaledux.de/projekte/nolinecode/"/>
   </url>
-  <url><loc>https://www.khaledux.de/en/projects/nolinecode/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority>
+  <url><loc>https://www.khaledux.de/en/projects/nolinecode/</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.khaledux.de/projekte/nolinecode/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.khaledux.de/en/projects/nolinecode/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.khaledux.de/projekte/nolinecode/"/>
   </url>
-  <url><loc>https://www.khaledux.de/projekte/pay3a/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority>
+  <url><loc>https://www.khaledux.de/projekte/pay3a/</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.khaledux.de/projekte/pay3a/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.khaledux.de/en/projects/pay3a/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.khaledux.de/projekte/pay3a/"/>
   </url>
-  <url><loc>https://www.khaledux.de/en/projects/pay3a/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority>
+  <url><loc>https://www.khaledux.de/en/projects/pay3a/</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.khaledux.de/projekte/pay3a/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.khaledux.de/en/projects/pay3a/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.khaledux.de/projekte/pay3a/"/>
   </url>
-  <url><loc>https://www.khaledux.de/projekte/paisa/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority>
+  <url><loc>https://www.khaledux.de/projekte/paisa/</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.khaledux.de/projekte/paisa/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.khaledux.de/en/projects/paisa/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.khaledux.de/projekte/paisa/"/>
   </url>
-  <url><loc>https://www.khaledux.de/en/projects/paisa/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority>
+  <url><loc>https://www.khaledux.de/en/projects/paisa/</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.khaledux.de/projekte/paisa/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.khaledux.de/en/projects/paisa/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.khaledux.de/projekte/paisa/"/>
   </url>
-  <url><loc>https://www.khaledux.de/projekte/daily-diet/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority>
+  <url><loc>https://www.khaledux.de/projekte/daily-diet/</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.khaledux.de/projekte/daily-diet/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.khaledux.de/en/projects/daily-diet/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.khaledux.de/projekte/daily-diet/"/>
   </url>
-  <url><loc>https://www.khaledux.de/en/projects/daily-diet/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority>
+  <url><loc>https://www.khaledux.de/en/projects/daily-diet/</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.khaledux.de/projekte/daily-diet/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.khaledux.de/en/projects/daily-diet/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.khaledux.de/projekte/daily-diet/"/>
   </url>
-  <url><loc>https://www.khaledux.de/projekte/moon-mood/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority>
+  <url><loc>https://www.khaledux.de/projekte/moon-mood/</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.khaledux.de/projekte/moon-mood/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.khaledux.de/en/projects/moon-mood/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.khaledux.de/projekte/moon-mood/"/>
   </url>
-  <url><loc>https://www.khaledux.de/en/projects/moon-mood/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority>
+  <url><loc>https://www.khaledux.de/en/projects/moon-mood/</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.khaledux.de/projekte/moon-mood/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.khaledux.de/en/projects/moon-mood/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.khaledux.de/projekte/moon-mood/"/>
   </url>
-  <url><loc>https://www.khaledux.de/projekte/jobx/</loc><lastmod>2026-12-02</lastmod><priority>0.4</priority>
+  <url><loc>https://www.khaledux.de/projekte/jobx/</loc><lastmod>2026-12-04</lastmod><priority>0.4</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.khaledux.de/projekte/jobx/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.khaledux.de/en/projects/jobx/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.khaledux.de/projekte/jobx/"/>
   </url>
-  <url><loc>https://www.khaledux.de/en/projects/jobx/</loc><lastmod>2026-12-02</lastmod><priority>0.4</priority>
+  <url><loc>https://www.khaledux.de/en/projects/jobx/</loc><lastmod>2026-12-04</lastmod><priority>0.4</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.khaledux.de/projekte/jobx/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.khaledux.de/en/projects/jobx/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.khaledux.de/projekte/jobx/"/>
   </url>
-  <url><loc>https://www.khaledux.de/projekte/kabultehran/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority>
+  <url><loc>https://www.khaledux.de/projekte/kabultehran/</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.khaledux.de/projekte/kabultehran/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.khaledux.de/en/projects/kabultehran/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.khaledux.de/projekte/kabultehran/"/>
   </url>
-  <url><loc>https://www.khaledux.de/en/projects/kabultehran/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority>
+  <url><loc>https://www.khaledux.de/en/projects/kabultehran/</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.khaledux.de/projekte/kabultehran/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.khaledux.de/en/projects/kabultehran/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.khaledux.de/projekte/kabultehran/"/>
   </url>
-  <url><loc>https://www.khaledux.de/projekte/awaza/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority>
+  <url><loc>https://www.khaledux.de/projekte/awaza/</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.khaledux.de/projekte/awaza/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.khaledux.de/en/projects/awaza/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.khaledux.de/projekte/awaza/"/>
   </url>
-  <url><loc>https://www.khaledux.de/en/projects/awaza/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority>
+  <url><loc>https://www.khaledux.de/en/projects/awaza/</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.khaledux.de/projekte/awaza/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.khaledux.de/en/projects/awaza/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.khaledux.de/projekte/awaza/"/>

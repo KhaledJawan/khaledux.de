@@ -30,7 +30,6 @@ export const PROJECT_ALIASES = {
   "miz-ai": ["miz ai", "miz"],
   "mizzz-mini": ["mizzz mini"],
   "farsi-familie": ["farsi familie", "farsifamilie"],
-  "farsi-fuehrerschein": ["farsi führerschein", "führerschein", "driving theory", "driving licence"],
   "atan-pro": ["atan pro", "atan", "afghan fashion"],
   "creator-page": ["creator page", "instagram creator", "meta.nefrin.dev"],
   amozgar: ["amozgar"],

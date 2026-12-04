@@ -47,7 +47,7 @@ const main = `${imports}
 const FILES = {
 ${table}
 };
-const REDIRECTS = { "/home.html": "/", "/story.html": "/#about", "/portfolio.html": "/projekte/", "/service.html": "/#expertise", "/contact.html": "/#contact", ...${JSON.stringify(legacyCvFiles)} };
+const REDIRECTS = { "/home.html": "/", "/story.html": "/#about", "/portfolio.html": "/projekte/", "/service.html": "/#expertise", "/contact.html": "/#contact", "/projekte/farsi-fuehrerschein/": "/projekte/", "/projekte/farsi-fuehrerschein": "/projekte/", "/en/projects/farsi-fuehrerschein/": "/en/projects/", "/en/projects/farsi-fuehrerschein": "/en/projects/", ...${JSON.stringify(legacyCvFiles)} };
 const SECURITY = {
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "strict-origin-when-cross-origin",

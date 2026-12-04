@@ -768,65 +768,6 @@ export const projects = [
     },
   },
   {
-    slug: "farsi-fuehrerschein",
-    name: "Farsi Führerschein",
-    tagline: { de: "Führerschein-Theorie lernen auf Farsi", en: "Driving theory study app in Farsi" },
-    category: { de: "Mobile / Bildung", en: "Mobile / Education" },
-    status: "live",
-    statusNote: {
-      de: "Web-Version live; die App ist im App Store (iOS) erhältlich und bei Google Play im geschlossenen Test.",
-      en: "Web version live; the app is available on the App Store (iOS) and in closed testing on Google Play.",
-    },
-    apps: [
-      { name: "Farsi Führerschein", appStore: "https://apps.apple.com/app/id6836653930", googlePlayTest: "https://play.google.com/apps/testing/com.merlinict.farsifuehrerschein" },
-    ],
-    url: "https://drive.farsifamilie.de",
-    github: null,
-    image: null,
-    summary: {
-      de: "Eine Lern-App ohne Konto für die theoretische Führerscheinprüfung Klasse B, gemacht für Persischsprachige in Deutschland: Fragen auf Deutsch, Englisch und Farsi, Verkehrszeichen, Übungs- und Prüfungsmodus sowie ein Lernplan bis zum Prüfungstermin.",
-      en: "An account-free study app for the German class B driving theory test, made for Persian speakers in Germany: questions in German, English and Farsi, traffic signs, practice and exam modes, and a study plan up to the exam date.",
-    },
-    role: {
-      de: "Konzept, Design, Entwicklung und Inhaltsaufbereitung.",
-      en: "Concept, design, development and content pipeline.",
-    },
-    architecture: {
-      de: [
-        "Flutter mit Riverpod, go_router und Drift (lokale SQLite-Datenbank); Web-Version auf Cloudflare.",
-        "Python- und Dart-Werkzeuge zur Aufbereitung der Inhalte; ein regelbasierter Vereinfacher für Farsi-Texte schützt Zahlen, Verneinungen und IDs und ist durch Tests abgesichert.",
-      ],
-      en: [
-        "Flutter with Riverpod, go_router and Drift (local SQLite); web version on Cloudflare.",
-        "Python and Dart tooling for the content pipeline; a rule-guarded Farsi text simplifier protects numbers, negations and IDs and is covered by audit tests.",
-      ],
-    },
-    stack: ["Flutter", "Dart", "Riverpod", "SQLite", "Python", "Cloudflare"],
-    features: {
-      built: {
-        de: [
-          "2.405 Übungsfragen in 14 Kategorien, umschaltbar Deutsch/Englisch/Farsi",
-          "154 Verkehrszeichen offline mit Suche",
-          "Kategorie-Training, Mini- und vollständige Prüfungssimulation",
-          "Lernplan mit Tageszielen und Erinnerungen",
-          "Farsi-Oberfläche mit RTL, ohne Konto und Tracking",
-        ],
-        en: [
-          "2,405 practice questions in 14 categories, switchable German/English/Farsi",
-          "154 offline traffic signs with search",
-          "Category training, mini exams and full-length exam simulation",
-          "Study plan with daily targets and reminders",
-          "Farsi RTL interface, no account and no tracking",
-        ],
-      },
-      planned: { de: ["Weitere Führerscheinklassen (A, C)"], en: ["More licence classes (A, C)"] },
-    },
-    challenges: {
-      de: ["Mehrsprachige Inhalte in großer Menge prüfbar und konsistent halten."],
-      en: ["Keeping a large multilingual content set consistent and auditable."],
-    },
-  },
-  {
     slug: "atan-pro",
     name: "ATAN PRO",
     tagline: {

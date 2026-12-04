@@ -107,7 +107,6 @@ const PROJECT_WORDS = {
   "miz-ai": ["miz", "gemini"],
   "mizzz-mini": ["mini", "pos", "kasse"],
   "farsi-familie": ["familie", "community", "verein", "association"],
-  "farsi-fuehrerschein": ["führerschein", "fuhrerschein", "driving", "theorie"],
   "atan-pro": ["atan", "fashion", "mode", "marketplace", "marktplatz"],
   "creator-page": ["creator", "instagram", "influencer"],
   amozgar: ["amozgar", "lesson", "lektion", "school", "schule"],
