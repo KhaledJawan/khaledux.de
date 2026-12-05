@@ -284,3 +284,19 @@ details.menu .caret { font-size: 11px; opacity: 0.7; }
   .toolbar .view-select { flex: 1 1 auto; }
   .top-actions { margin-left: auto; width: auto; }
 }
+
+/* phone fixes: cards never wider than the screen, one-row header */
+.result { grid-template-columns: minmax(0, 1fr) auto; }
+.result > div { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 720px) {
+  .result { grid-template-columns: minmax(0, 1fr); }
+  .result .act { min-width: 0; align-items: stretch; }
+  .result .act small { max-width: none; text-align: left; }
+  .top-in { flex-wrap: nowrap; gap: 6px; padding: 8px 12px; }
+  .tabs { flex: 1 1 auto; min-width: 0; }
+  .tabs > a, .tabs details.menu > summary { padding: 6px 8px; }
+  .top-actions { flex: 0 0 auto; }
+}
+@media (max-width: 420px) {
+  .brand-text { display: none; }
+}

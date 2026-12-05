@@ -86,7 +86,7 @@ This file is the source of truth for how JobX works. Change it together with the
 | StepStone | **Works, sometimes refused** | StepStone is behind Akamai bot management. From Cloudflare's servers roughly one search in three gets HTTP 520 (connection dropped). JobX retries twice (after 1 s and 2 s) and otherwise shows “try again”. This is not worked around. |
 | Kleinanzeigen | **Works** | Occasionally answers HTTP 403 after many searches in a short time; shown as *blocked*, try again later. |
 | Arbeitsagentur | **Not verified** | Public job search API of the Bundesagentur für Arbeit (`rest.arbeitsagentur.de/jobboerse/jobsuche-service/pc/v4/jobs`, public client ID `jobboerse-jobsuche`, documented at jobsuche.api.bund.dev). The only source that supports a distance (`umkreis`). Tests ran through a US network and reached Cloudflare in Chicago, where the API answered HTTP 403; requests from Germany run in a German Cloudflare location and were not testable from here. Shown as *blocked* if refused. Add uses `pc/v4/jobdetails/<base64 refnr>` and falls back to the list data. |
-| Indeed | **Blocked** | Captcha (HTTP 403) from Cloudflare's servers. Unchecked by default in *More options*. |
+| Indeed | **Search works from Germany** (seen by the user on 5 Dec 2026; captcha from the US test location) | robots.txt allows `/jobs?q=…&l=…` but disallows every ad page (`/viewjob`, `/m/viewjob`, `/rc/clk`). So *Add* saves an Indeed job from the search-result data (title, company, place, date, short text, salary, job type) **without** opening the ad; the link opens the full ad on Indeed for you. |
 | LinkedIn | **Not permitted** | robots.txt, see below. No request is made. |
 
 ### Python worker (verified 5 December 2026 from a cloud datacenter IP)

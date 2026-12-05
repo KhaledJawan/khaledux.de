@@ -175,6 +175,21 @@ async function searchArbeitsagentur(q) {
 }
 
 // ---------------------------------------------------------------- Indeed / LinkedIn
+const INDEED_PERIOD = { YEARLY: 1, MONTHLY: 12, WEEKLY: 52, DAILY: 220, HOURLY: 1720 };
+export function indeedCard(x) {
+  const s = x.extractedSalary || {};
+  const f = INDEED_PERIOD[String(s.type || "").toUpperCase()];
+  const yr = (v) => (f && Number(v) > 0 ? Math.round(Number(v) * f) : null);
+  const pub = Number(x.pubDate) > 0 ? new Date(Number(x.pubDate)).toISOString() : relativeDate(x.formattedRelativeTime);
+  return {
+    platform: "indeed", platform_job_id: String(x.jobkey), url: `https://de.indeed.com/viewjob?jk=${encodeURIComponent(x.jobkey)}`,
+    title: text(x.displayTitle || x.title) || null, company: x.company ? text(x.company) : null, location: x.formattedLocation ? text(x.formattedLocation) : null,
+    published_at: pub, published_approx: !(Number(x.pubDate) > 0), snippet: text(x.snippet).slice(0, 600),
+    salary_min: yr(s.min), salary_max: yr(s.max) !== yr(s.min) ? yr(s.max) : null, salary_text: x.salarySnippet?.text ? text(x.salarySnippet.text) : null,
+    work_from_home: x.remoteLocation ? "full" : null, job_types: Array.isArray(x.jobTypes) ? x.jobTypes.map(String).slice(0, 5) : [],
+  };
+}
+
 async function searchIndeed(q) {
   // robots.txt disallows radius=; this request is answered with a bot challenge from server IPs -> Blocked
   const url = `https://de.indeed.com/jobs?q=${encodeURIComponent(q.keyword)}&l=${encodeURIComponent(q.location || "")}&sort=date`;
@@ -182,13 +197,7 @@ async function searchIndeed(q) {
   const m = r.text.match(/window\.mosaic\.providerData\["mosaic-provider-jobcards"\]\s*=\s*(\{[\s\S]*?\});\s*\n/);
   if (!m) throw new Error("Indeed result page has an unknown structure");
   const res = JSON.parse(m[1])?.metaData?.mosaicProviderJobCardsModel?.results || [];
-  return {
-    results: res.filter((x) => x.jobkey).map((x) => ({
-      platform: "indeed", platform_job_id: x.jobkey, url: `https://de.indeed.com/viewjob?jk=${x.jobkey}`, title: x.displayTitle || x.title,
-      company: x.company || null, location: x.formattedLocation || null, published_at: relativeDate(x.formattedRelativeTime), published_approx: true, snippet: "",
-    })),
-    note: "",
-  };
+  return { results: res.filter((x) => x.jobkey).map(indeedCard), note: "Indeed allows only its search page for robots, so jobs are saved from the search result (open the ad on Indeed for the full text)." };
 }
 
 async function searchLinkedIn() {
@@ -217,8 +226,19 @@ async function arbeitsagenturDetail(stub) {
   }
 }
 
+/** Indeed's robots.txt disallows /viewjob, so the job is saved from the search-result data without loading the ad. */
+function indeedFromResult(stub) {
+  const t = stub.snippet || "";
+  return { title: stub.title, company: stub.company, location: stub.location, published_at: stub.published_at, published_approx: stub.published_approx,
+    description_text: t ? `${t}\n\n(Short text from the Indeed search result – open the ad on Indeed for the full description.)` : "",
+    description_html: t ? `<p>${t.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c])}</p><p><em>Short text from the Indeed search result – open the ad on Indeed for the full description.</em></p>` : null,
+    salary_min: stub.salary_min ?? null, salary_max: stub.salary_max ?? null, salary_text: stub.salary_text || null, salary_hint: stub.salary_text || "",
+    employment_type: employmentType(null, (stub.job_types || []).join(" ")), workplace: stub.work_from_home === "full" ? "remote" : null, url: stub.url, apply_url: null };
+}
+
 export async function fetchDetail(stub) {
   if (stub.platform === "arbeitsagentur") return arbeitsagenturDetail(stub);
+  if (stub.platform === "indeed") return indeedFromResult(stub);
   const r = await politeFetch(stub.platform, stub.url);
   if (r.status === 404 || r.status === 410) throw new Error("This ad is no longer online.");
   if (stub.platform === "stepstone") return parseStepStoneDetail(r.text, stub);
@@ -226,11 +246,5 @@ export async function fetchDetail(stub) {
     if (!r.url.includes("/s-anzeige/")) throw new Error("This ad is no longer online.");
     return parseKleinanzeigenDetail(r.text, stub);
   }
-  // Indeed (only reachable where no bot challenge is shown)
-  const ld = jsonLdJob(r.text) || {};
-  const sal = salaryFromLd(ld);
-  return { title: ld.title || stub.title, company: ld.hiringOrganization?.name || stub.company, company_url: ld.hiringOrganization?.sameAs || null,
-    location: stub.location, published_at: parseDate(ld.datePosted) || stub.published_at, valid_through: parseDate(ld.validThrough),
-    description_html: ld.description || null, salary_min: sal.min, salary_max: sal.max, salary_text: sal.text,
-    employment_type: employmentType(ld.employmentType), url: stub.url };
+  throw new Error("Unknown platform");
 }

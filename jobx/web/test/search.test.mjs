@@ -5,7 +5,7 @@ import { canonicalUrl, descriptionFingerprint, normCompany, normLocation, normTi
 import { decide, REPOST_DAYS } from "../../api/search/dedup.mjs";
 import { complete, parseLanguages, parseSalary, relativeDate, sanitizeHtml } from "../../api/search/extract.mjs";
 import { detectBlock, parseRobots } from "../../api/search/net.mjs";
-import { jsonObjectAt, parseArbeitsagenturResults, parseKleinanzeigenResults, parseStepStoneResults, slug } from "../../api/search/platforms.mjs";
+import { indeedCard, jsonObjectAt, parseArbeitsagenturResults, parseKleinanzeigenResults, parseStepStoneResults, slug } from "../../api/search/platforms.mjs";
 
 // ---------------------------------------------------------------- normalisation
 test("normalisation removes gender tags, legal forms and postcodes", () => {
@@ -135,4 +135,15 @@ test("Arbeitsagentur results: reference number, place, distance", () => {
   assert.equal(r[0].distance_km, 12);
   assert.equal(r[0].published_at.slice(0, 10), "2026-12-01");
   assert.deepEqual(parseArbeitsagenturResults({}), []);
+});
+
+test("Indeed card: saved from the search result (ad pages are disallowed by robots.txt)", () => {
+  const r = indeedCard({ jobkey: "ab12", displayTitle: "Android Developer", company: "Acme &amp; Co", formattedLocation: "80333 München",
+    pubDate: Date.parse("2026-12-04T08:00:00Z"), snippet: "<ul><li>Kotlin</li><li>Jetpack Compose</li></ul>",
+    extractedSalary: { min: 4000, max: 5000, type: "MONTHLY" }, remoteLocation: false, jobTypes: ["Vollzeit"] });
+  assert.equal(r.url, "https://de.indeed.com/viewjob?jk=ab12");
+  assert.equal(r.company, "Acme & Co");
+  assert.equal(r.snippet, "Kotlin Jetpack Compose");
+  assert.deepEqual([r.salary_min, r.salary_max], [48000, 60000]);
+  assert.equal(r.published_approx, false);
 });

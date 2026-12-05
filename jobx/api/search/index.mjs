@@ -7,6 +7,7 @@ import { canonicalUrl, descriptionFingerprint, fold, normCompany, normLocation, 
 
 export const PLATFORMS = ["stepstone", "kleinanzeigen", "arbeitsagentur", "indeed", "linkedin"];
 const HOSTS = { stepstone: "www.stepstone.de", kleinanzeigen: "www.kleinanzeigen.de", arbeitsagentur: "www.arbeitsagentur.de", indeed: "de.indeed.com" };
+const num = (v) => (Number.isFinite(Number(v)) && Number(v) >= 1000 && Number(v) <= 1000000 ? Math.round(Number(v)) : null);
 const SAVED = 0; // added jobs start normal (grey); the user marks them blue (working on it) and green (applied)
 
 function candidate(r, i, fp = null) {
@@ -132,7 +133,10 @@ export async function addJob(store, body, netFor) {
   // 2) load and extract the full ad
   const stub = { platform: r.platform, platform_job_id: r.platform_job_id, url: url.href, title: r.title, company: r.company,
     location: r.location, published_at: r.published_at, published_approx: r.published_approx, work_from_home: r.work_from_home,
-    external_url: typeof r.external_url === "string" && /^https:\/\//.test(r.external_url) ? r.external_url : null };
+    external_url: typeof r.external_url === "string" && /^https:\/\//.test(r.external_url) ? r.external_url : null,
+    // result-only fields (used for Indeed, whose ad pages robots.txt does not allow); typed and size-limited
+    snippet: String(r.snippet || "").slice(0, 600), salary_text: r.salary_text ? String(r.salary_text).slice(0, 120) : null,
+    salary_min: num(r.salary_min), salary_max: num(r.salary_max), job_types: Array.isArray(r.job_types) ? r.job_types.map(String).slice(0, 5) : [] };
   let job;
   try {
     job = complete(await fetchDetail(stub));
