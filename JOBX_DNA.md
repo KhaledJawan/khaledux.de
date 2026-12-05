@@ -1,8 +1,9 @@
 # JobX — DNA
 
 JobX is a private, automated job search for one person, at **https://www.khaledux.de/jobs/**.
-It collects job ads with rule-based crawlers, removes duplicates, estimates net salaries and keeps
-track of applications. No AI APIs, no LLMs, no paid job APIs.
+You search StepStone and Kleinanzeigen from the dashboard, add the jobs you want to **My list**
+(as *booked*), and JobX tells you when a result is already in your list. It removes duplicates, estimates
+net salaries and keeps track of applications. No AI APIs, no LLMs, no paid job APIs.
 
 This file is the source of truth for how JobX works. Change it together with the code.
 
@@ -13,8 +14,9 @@ This file is the source of truth for how JobX works. Change it together with the
 ```
  Browser (you)                       Cloudflare Worker "khaledux-site"            Supabase (project iname.app)
  /jobs/ dashboard  ── HTTPS, cookie ──▶  /jobs/api/*        (jobx/api/routes.mjs)  ──▶  schema "jobx" (Postgres)
+                                        /jobs/api/search   (jobx/api/search/) ──▶ StepStone, Kleinanzeigen
                                         /jobs/api/worker/* (bearer token)              service role only, RLS on
-                                                ▲
+                                                ▲  optional
  Crawler worker (Python, your machine/VPS) ─────┘  HTTPS polling, JOBX_WORKER_TOKEN
    └─ StepStone · Kleinanzeigen · Indeed · LinkedIn (robots.txt-compliant, rate limited)
 ```
@@ -24,14 +26,17 @@ This file is the source of truth for how JobX works. Change it together with the
 | Dashboard | `jobx/web/public/` | Vanilla JS/CSS in the khaledux.de design system, served only after login |
 | Shared logic | `jobx/web/public/lib/` | `tax.mjs` (gross→net), `filters.mjs` (filter/sort/paginate/CSV), `status.mjs` (3-state) — used by both browser and API |
 | API | `jobx/api/` | `routes.mjs` (all endpoints), `auth.mjs` (password, session, CSRF, worker token), `db.mjs` (PostgREST client) |
+| Live search | `jobx/api/search/` | Runs inside the Worker: `platforms.mjs` (result/ad parsers), `net.mjs` (robots.txt, polite fetch, block detection), `extract.mjs`, `normalize.mjs`, `dedup.mjs` (JS ports of the Python rules), `index.mjs` (search + add) |
 | Database | `jobx/db/migrations/` | Schema, constraints, indexes and SQL functions; `jobx/db/migrate.mjs` applies them |
-| Worker | `jobx/worker/` | Python: crawlers, extraction, dedup, runner, APScheduler loop, Docker |
+| Worker (optional) | `jobx/worker/` | Python: crawlers, extraction, dedup, runner, APScheduler loop, Docker — only needed for *saved searches* and scheduled runs |
 
 **Why this shape**
 
 - The dashboard and API run inside the existing khaledux.de Worker: no new hosting, same domain, same
   deploy (`npm run deploy`). The database keys live only in Worker secrets.
-- The crawler cannot run inside a Cloudflare Worker (long runs, HTML parsing at scale), so it is a separate
+- **Live search** (the normal way) runs in the Worker: one result page per platform and keyword, in a few
+  seconds, and an ad page only when you press *Add*. Nothing needs to run on your machine.
+- Large scheduled crawls cannot run inside a Cloudflare Worker (long runs, HTML parsing at scale), so they use a separate
   Python process. It only *polls* the API over HTTPS — it needs no inbound port and holds **no database
   credentials**, only its own revocable token.
 - Searches are a queue in the database (`search_runs`): the dashboard inserts a `requested` run; the worker
@@ -74,7 +79,16 @@ This file is the source of truth for how JobX works. Change it together with the
   *History → Platforms*, and the other platforms continue. JobX never uses stealth flags, CAPTCHA services,
   rotating proxies, logins or fake browser fingerprints.
 
-### Platform status (verified 5 December 2026 from a cloud datacenter IP)
+### Live search from the Worker (verified 5 December 2026)
+
+| Platform | Status | Details |
+| --- | --- | --- |
+| StepStone | **Works, sometimes refused** | StepStone is behind Akamai bot management. From Cloudflare's servers roughly one search in three gets HTTP 520 (connection dropped). JobX retries twice (after 1 s and 2 s) and otherwise shows “try again”. This is not worked around. |
+| Kleinanzeigen | **Works** | Occasionally answers HTTP 403 after many searches in a short time; shown as *blocked*, try again later. |
+| Indeed | **Blocked** | Captcha (HTTP 403) from Cloudflare's servers. Unchecked by default in *More options*. |
+| LinkedIn | **Not permitted** | robots.txt, see below. No request is made. |
+
+### Python worker (verified 5 December 2026 from a cloud datacenter IP)
 
 | Platform | Status | Details |
 | --- | --- | --- |
@@ -112,7 +126,8 @@ SQL functions: `set_status` (validated 3-state transition + history), `set_ignor
 
 ## 5. Statuses
 
-- Checkbox cycles **grey (0) → blue “selected” (1) → green “applied” (2) → grey**. The database rejects any
+- Checkbox cycles **grey (0) “not booked” → blue “booked” (1) → green “applied” (2) → grey**. Jobs added from
+  the search start as **booked** (want to apply, not applied yet). The database rejects any
   other transition (`set_status`), so two tabs cannot corrupt it. Applied sets `applied_at` (editable in the
   details); going back to grey clears it.
 - Applied titles are **green**, reposted titles **yellow** (applied wins).
@@ -182,6 +197,24 @@ estimate, not tax advice (no Freibeträge from ELStAM, no Faktorverfahren, no on
 
 ## 9. Searching and scheduling
 
+### Live search (Search tab, default)
+
+1. Enter keywords (up to 5, comma-separated), a city and optionally “published within”. *More options*:
+   platforms, excluded words, fill the form from a saved search.
+2. `POST /jobs/api/search` asks the selected platforms in parallel (keywords one after another), merges
+   the results, applies age/excluded-word filters and checks every result against the database with the
+   duplicate rules of §6. Each result gets a state: **new**, **added** (already in your list — same listing,
+   or the same job from another listing/platform), **ignored**, **applied** or **repost**. The search is
+   recorded in History (counts only).
+3. **Add** (`POST /jobs/api/search/add`) loads that one ad page, extracts all fields (§7), checks duplicates
+   again with the full description and saves the job with status **booked**. If it is already there the
+   answer is “This job is already in your list”, “…in your ignored jobs” or “You already applied for this
+   job.” and nothing is added twice. *Add all new* adds every new result one by one.
+4. Security: only `https://` ad URLs on the platform's own host are accepted (`www.stepstone.de`,
+   `www.kleinanzeigen.de`, `de.indeed.com`) — no fetching of arbitrary URLs.
+
+### Saved searches with the Python worker (optional)
+
 - **Find new jobs** queues a search; a second click while one is active is refused (HTTP 409).
 - Live panel: platform, discovered, processed, new, duplicates, ignored skipped, applied skipped, reposted,
   filtered out, errors, per-platform state, log. **Stop** ends the search at the next request.
@@ -195,7 +228,10 @@ estimate, not tax advice (no Freibeträge from ELStAM, no Faktorverfahren, no on
 
 ## 10. Dashboard
 
-Views: All, New, Selected, Not applied, Applied, Ignored, Reposted, Archived (with counts). Instant search,
+Tabs: **Search** (live search, above), **My list**, Saved searches, History, Statistics, Settings. The
+“worker” pill and *Run saved searches* button only appear when the Python worker was seen in the last 7 days.
+
+My list views: All, New, Booked, Not applied, Applied, Ignored, Reposted, Archived (with counts). Instant search,
 filters (company, title, location, platform, gross range, max. experience, language, employment type,
 workplace, published within, added within) with active-filter chips and a badge, Reset, sortable columns,
 pagination (25/50/100/250), CSV export of the filtered list, “Mark all seen”. Filters, sort order and page
@@ -267,7 +303,7 @@ headless browser would be needed — getting past bot challenges — is exactly 
 ## 12. Tests
 
 ```bash
-node --test jobx/web/test/*.test.mjs               # tax calculator, status transitions, filters, sorting, CSV
+node --test jobx/web/test/*.test.mjs               # tax calculator, status, filters, sorting, CSV; live search: normalisation, dedup, extraction, robots, block detection, result parsers
 cd jobx/worker && python -m pytest -q              # dedup, normalisation, extraction, robots, block detection, parsers, profile filters
 python -m jobx_worker check <platform> --keyword … --location …   # live crawler check per platform
 ```

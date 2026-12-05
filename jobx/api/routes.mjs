@@ -7,6 +7,7 @@ import {
 } from "./auth.mjs";
 import { grossToNet, settingsHash, DEFAULT_SETTINGS } from "../web/public/lib/tax.mjs";
 import { isValidTransition } from "../web/public/lib/status.mjs";
+import { runSearch, addJob } from "./search/index.mjs";
 
 const PRIVATE_HEADERS = {
   "Cache-Control": "no-store",
@@ -197,6 +198,25 @@ async function dashboardApi(request, env, store, path, settings) {
     if (b.all) await store.update("jobs", "seen_at=is.null", { seen_at: now });
     else if (Array.isArray(b.ids) && b.ids.length) await store.update("jobs", `id=in.(${b.ids.map(Number).filter(Boolean).join(",")})&seen_at=is.null`, { seen_at: now });
     return json({ ok: true });
+  }
+
+  // live search: results are only shown; the user adds jobs one by one (stored as "booked")
+  if (path === "search" && method === "POST") {
+    try { return json(await runSearch(store, await body(request))); } catch (e) { if (e.status) return fail(e.status, e.message); throw e; }
+  }
+  if (path === "search/add" && method === "POST") {
+    const tax = await taxSettings(store);
+    const hash = settingsHash(tax);
+    const netFor = (min, max) => {
+      const n = (v) => (v == null ? null : grossToNet(Number(v), tax).netMonthly);
+      const r = { min: n(min), max: n(max) };
+      return { ...r, hash: r.min != null || r.max != null ? hash : null };
+    };
+    try {
+      const d = await addJob(store, await body(request), netFor);
+      if (d.job) d.job = withPlatforms(d.job);
+      return json(d);
+    } catch (e) { if (e.status) return fail(e.status, e.message); throw e; }
   }
 
   // profiles

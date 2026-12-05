@@ -8,7 +8,7 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const DASH = '<span class="dash">—</span>';
 const PLATFORM_NAME = { stepstone: "StepStone", linkedin: "LinkedIn", indeed: "Indeed", kleinanzeigen: "Kleinanzeigen" };
-const VIEW_LABEL = { all: "All", new: "New", selected: "Selected", not_applied: "Not applied", applied: "Applied", ignored: "Ignored", reposted: "Reposted", archived: "Archived" };
+const VIEW_LABEL = { all: "All", new: "New", selected: "Booked", not_applied: "Not applied", applied: "Applied", ignored: "Ignored", reposted: "Reposted", archived: "Archived" };
 const EMPLOYMENT = { full_time: "Full-time", part_time: "Part-time", contract: "Contract", temporary: "Temporary", internship: "Internship", apprenticeship: "Apprenticeship", working_student: "Working student", mini_job: "Mini job", freelance: "Freelance" };
 const WORKPLACE = { remote: "Remote", hybrid: "Hybrid", onsite: "On-site" };
 const LANG = { de: "German", en: "English", fr: "French", es: "Spanish", it: "Italian", nl: "Dutch", pl: "Polish", tr: "Turkish", ar: "Arabic", fa: "Persian", ru: "Russian" };
@@ -63,8 +63,8 @@ function initTheme() {
 }
 
 function showTab() {
-  const tab = (location.hash || "#jobs").slice(1);
-  const valid = ["jobs", "profiles", "runs", "stats", "settings"].includes(tab) ? tab : "jobs";
+  const tab0 = (location.hash || "#search").slice(1);
+  const valid = ["search", "jobs", "profiles", "runs", "stats", "settings"].includes(tab0) ? tab0 : "search";
   $$("[data-panel]").forEach((p) => (p.hidden = p.dataset.panel !== valid));
   $$(".tabs a").forEach((a) => (a.dataset.tab === valid ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
   if (valid === "runs") guard(loadRuns)();
@@ -74,7 +74,7 @@ function showTab() {
 
 // ------------------------------------------------------------------ jobs table
 const COLUMNS = [
-  { key: "status", label: "", sort: "status", title: "Status: grey → selected (blue) → applied (green)" },
+  { key: "status", label: "", sort: "status", title: "Status: booked (blue) → applied (green) → not booked (grey)" },
   { key: "copy", label: "" },
   { key: "title", label: "Title", sort: "title" },
   { key: "company", label: "Company", sort: "company" },
@@ -135,7 +135,15 @@ function filtered() {
   return sortJobs(applyFilters(state.jobs, state.filters), state.filters.sort);
 }
 
+function renderListCount() {
+  const n = state.jobs.filter((j) => !j.ignored && j.status === 1).length;
+  $("#list-count").textContent = n;
+  $("#list-count").hidden = !n;
+  $("#list-count").title = `${n} booked, not applied yet`;
+}
+
 function renderViews() {
+  renderListCount();
   const counts = Object.fromEntries(VIEWS.map((v) => [v, applyFilters(state.jobs, { ...DEFAULT_FILTERS, view: v }).length]));
   $("#views").innerHTML = VIEWS.map((v) => `<button type="button" role="tab" data-view="${v}" aria-selected="${state.filters.view === v}">${VIEW_LABEL[v]}<span class="n">${counts[v]}</span></button>`).join("");
 }
@@ -169,7 +177,7 @@ function renderJobs() {
   if (empty) {
     $("#jobs-empty").textContent = state.jobs.length
       ? "No jobs match these filters."
-      : "No jobs yet. Create a search profile, start the crawler worker and press “Find new jobs”.";
+      : "Your list is empty. Go to Search, find jobs and press “Add”.";
   }
   $("#pager").innerHTML = `<span class="muted">${pg.total} jobs</span>
     <select id="page-size" aria-label="Rows per page">${[25, 50, 100, 250].map((n) => `<option ${n === (state.filters.pageSize || 50) ? "selected" : ""}>${n}</option>`).join("")}</select>
@@ -670,7 +678,7 @@ function bars(el, items) {
 
 async function loadStats() {
   const { stats: s } = await api("stats");
-  const L = { total: "Total", active: "Active", new: "New", selected: "Selected", applied: "Applied", ignored: "Ignored", reposted: "Reposted", archived: "Offline / expired", with_salary: "With salary" };
+  const L = { total: "Total", active: "Active", new: "New", selected: "Booked", applied: "Applied", ignored: "Ignored", reposted: "Reposted", archived: "Offline / expired", with_salary: "With salary" };
   $("#stat-grid").innerHTML = Object.entries(L).map(([k, l]) => `<div><dt>${l}</dt><dd>${s[k] ?? 0}</dd></div>`).join("") +
     `<div><dt>Application rate</dt><dd>${s.total ? Math.round((s.applied / s.total) * 100) : 0}%</dd></div>`;
   const week = (w) => fmtDate(w)?.slice(0, 6) || w;
@@ -679,8 +687,140 @@ async function loadStats() {
   bars($("#platform-bars"), Object.entries(s.by_platform || {}).map(([p, n]) => ({ label: PLATFORM_NAME[p] || p, n })));
 }
 
+// ------------------------------------------------------------------ live search
+const STATE_TEXT = { added: "Already in your list", ignored: "In your ignored jobs", applied: "Already applied", repost: "Reposted – an earlier ad is in your list" };
+let lastResults = [];
+
+function resultItem(r, i) {
+  const url = safeUrl(r.url);
+  const done = ["added", "ignored", "applied"].includes(r.state);
+  const meta = [r.company && `<span>${esc(r.company)}</span>`, r.location && `<span>${esc(r.location)}</span>`,
+    r.published_at && `<span>${r.published_approx ? "~" : ""}${fmtDate(r.published_at)}</span>`, `<span class="plat">${esc(PLATFORM_NAME[r.platform] || r.platform)}</span>`].filter(Boolean).join("");
+  let act;
+  if (r.adding) act = `<button class="btn" type="button" disabled><span class="spinner"></span> Adding…</button>`;
+  else if (done) act = `<button class="btn btn-added" type="button" data-show="${r.job_id || ""}" title="Show in my list">✓ ${r.state === "applied" ? "Applied" : r.state === "ignored" ? "Ignored" : "Added"}</button>`;
+  else act = `<button class="btn btn-primary" type="button" data-add="${i}">${r.state === "repost" ? "Add (reposted)" : "Add"}</button>`;
+  const note = r.message || STATE_TEXT[r.state] || "";
+  return `<li class="result${done ? " is-added" : ""}" data-i="${i}">
+    <div><h3>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(r.title || "(no title)")}</a>` : esc(r.title)}</h3>
+    <div class="meta">${meta}</div>${r.snippet ? `<p class="snippet">${esc(r.snippet)}</p>` : ""}</div>
+    <div class="act">${act}${note ? `<small>${esc(note)}</small>` : ""}</div></li>`;
+}
+
+function renderResults() {
+  const hide = $("#hide-added").checked;
+  const items = lastResults.map((r, i) => [r, i]).filter(([r]) => !(hide && ["added", "ignored", "applied"].includes(r.state)));
+  $("#results").innerHTML = items.map(([r, i]) => resultItem(r, i)).join("");
+  const fresh = lastResults.filter((r) => r.state === "new" || r.state === "repost").length;
+  $("#results-count").textContent = `${lastResults.length} jobs found · ${fresh} not in your list yet`;
+  $("#results-bar").hidden = !lastResults.length;
+  $("#add-all").disabled = !fresh;
+}
+
+function searchForm() {
+  const f = $("#search-form");
+  return { keyword: f.keyword.value.trim(), location: f.location.value.trim(), maxAgeDays: f.maxAgeDays.value, excluded: f.excluded.value.trim(),
+    platforms: $$('input[name="platforms"]:checked', f).map((c) => c.value) };
+}
+
+async function doSearch() {
+  const q = searchForm();
+  if (!q.keyword) return;
+  if (!q.platforms.length) return toast("Choose at least one platform.", true);
+  try { localStorage.setItem("jobx-search", JSON.stringify(q)); } catch {}
+  const btn = $("#search-btn");
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Searching…';
+  $("#search-status").innerHTML = `<span class="pill run">Searching ${q.platforms.map((p) => PLATFORM_NAME[p]).join(", ")} …</span>`;
+  try {
+    const d = await api("search", { method: "POST", body: q });
+    lastResults = d.results;
+    const notes = [];
+    $("#search-status").innerHTML = Object.entries(d.platforms).map(([p, v]) => {
+      if (v.message) notes.push(`${PLATFORM_NAME[p]}: ${v.message}`);
+      else if (v.notes?.length) notes.push(`${PLATFORM_NAME[p]}: ${v.notes.join(" ")}`);
+      const cls = v.state === "ok" ? "ok" : v.state === "blocked" ? "bad" : "warn";
+      return `<span class="pill ${cls}">${esc(PLATFORM_NAME[p])}: ${v.state === "ok" ? `${v.count} found` : esc(v.state)}</span>`;
+    }).join("") + (d.filtered ? `<span class="pill">${d.filtered} left out by your filters</span>` : "") +
+      notes.map((n) => `<p class="note">${esc(n)}</p>`).join("");
+    renderResults();
+    if (!lastResults.length) $("#results").innerHTML = '<li class="empty">No jobs found. Try another keyword or city.</li>';
+  } catch (e) {
+    $("#search-status").innerHTML = `<span class="pill bad">${esc(e.message)}</span>`;
+    throw e;
+  } finally {
+    btn.disabled = false; btn.textContent = "Search";
+  }
+}
+
+async function addResult(i) {
+  const r = lastResults[i];
+  if (!r || r.adding || !["new", "repost"].includes(r.state)) return false;
+  r.adding = true; renderResults();
+  try {
+    const d = await api("search/add", { method: "POST", body: { result: r } });
+    if (d.added) {
+      r.state = "added"; r.job_id = d.job.id; r.message = "Added to your list as booked";
+      if (!state.byId.has(d.job.id)) { state.jobs.unshift(d.job); state.byId.set(d.job.id, d.job); }
+      renderJobs();
+      return true;
+    }
+    r.state = /applied/i.test(d.reason) ? "applied" : /ignored/i.test(d.reason) ? "ignored" : "added";
+    r.job_id = d.job_id; r.message = d.reason;
+    toast(d.reason);
+    return false;
+  } catch (e) {
+    r.message = e.message; toast(e.message, true);
+    return false;
+  } finally {
+    r.adding = false; renderResults();
+  }
+}
+
+function initSearch() {
+  try {
+    const q = JSON.parse(localStorage.getItem("jobx-search") || "null");
+    if (q) {
+      const f = $("#search-form");
+      for (const k of ["keyword", "location", "maxAgeDays", "excluded"]) if (q[k] != null) f[k].value = q[k];
+      if (q.platforms?.length) $$('input[name="platforms"]', f).forEach((c) => (c.checked = !c.disabled && q.platforms.includes(c.value)));
+    }
+  } catch {}
+  $("#search-form").addEventListener("submit", (e) => { e.preventDefault(); guard(doSearch)(); });
+  $("#hide-added").addEventListener("change", renderResults);
+  $("#results").addEventListener("click", async (e) => {
+    const add = e.target.closest("[data-add]");
+    if (add) { if (await addResult(Number(add.dataset.add))) toast("Added to your list as booked."); return; }
+    const show = e.target.closest("[data-show]");
+    if (show && show.dataset.show) { location.hash = "#jobs"; setTimeout(() => openDetails(Number(show.dataset.show)).catch(() => {}), 50); }
+  });
+  $("#add-all").addEventListener("click", async () => {
+    const todo = lastResults.map((r, i) => [r, i]).filter(([r]) => r.state === "new" || r.state === "repost");
+    if (!todo.length || !confirm(`Add ${todo.length} jobs to your list?`)) return;
+    let n = 0;
+    for (const [, i] of todo) if (await addResult(i)) n++;
+    toast(`${n} jobs added to your list as booked.`);
+  });
+  $("#profile-pick").addEventListener("change", (e) => {
+    const p = state.profiles.find((x) => x.id === Number(e.target.value));
+    if (!p) return;
+    const f = $("#search-form");
+    f.keyword.value = p.keywords.join(", ");
+    f.location.value = p.location || "";
+    f.excluded.value = (p.excluded_keywords || []).join(", ");
+    f.maxAgeDays.value = [1, 3, 7, 14, 30].includes(p.max_age_days) ? String(p.max_age_days) : "";
+    $$('input[name="platforms"]', f).forEach((c) => (c.checked = !c.disabled && p.platforms.includes(c.value)));
+  });
+}
+
+function renderProfilePick() {
+  $("#profile-pick").innerHTML = '<option value="">—</option>' + state.profiles.map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join("");
+}
+
 // ------------------------------------------------------------------ boot
 function renderWorker() {
+  const recent = state.settings.worker_last_seen && Date.now() - Date.parse(state.settings.worker_last_seen) < 7 * 86400000;
+  $("#worker-pill").hidden = !recent;
+  $("#find-btn").hidden = !recent;
   const p = $("#worker-pill");
   p.textContent = state.workerOnline ? "worker online" : "worker offline";
   p.className = `pill ${state.workerOnline ? "ok" : "bad"}`;
@@ -693,13 +833,13 @@ async function refreshBootstrap() {
   state.nextScheduled = d.next_scheduled; state.workerOnline = d.worker_online;
   const prevActive = state.run && ACTIVE.includes(state.run.status);
   if (!prevActive) state.run = d.run;
-  renderWorker(); renderRun(); renderProfiles();
+  renderWorker(); renderRun(); renderProfiles(); renderProfilePick();
   return d;
 }
 
 async function boot() {
   initTheme();
-  initJobs(); initRun(); initRuns(); initProfiles(); initSettings();
+  initJobs(); initRun(); initRuns(); initProfiles(); initSettings(); initSearch();
   const d = await refreshBootstrap();
   state.filters = { ...structuredClone(DEFAULT_FILTERS), ...(d.settings.filters || {}) };
   syncFilterForm();
