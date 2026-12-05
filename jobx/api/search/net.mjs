@@ -71,12 +71,12 @@ async function robotsFor(origin) {
   return rules;
 }
 
-export async function politeFetch(platform, url, { timeout = 15000 } = {}) {
+export async function politeFetch(platform, url, { timeout = 15000, headers = {} } = {}) {
   const u = new URL(url);
   const rules = await robotsFor(u.origin);
   if (rules && !rules.allowed(url)) throw new Blocked(platform, "not permitted", `robots.txt of ${u.host} does not allow ${u.pathname}${u.search}`);
   const get = () => fetch(url, {
-    headers: { "User-Agent": USER_AGENT, Accept: "text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8", "Accept-Language": "de-DE,de;q=0.9,en;q=0.7" },
+    headers: { "User-Agent": USER_AGENT, Accept: "text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8", "Accept-Language": "de-DE,de;q=0.9,en;q=0.7", ...headers },
     redirect: "follow", signal: AbortSignal.timeout(timeout),
   });
   let r = await get();

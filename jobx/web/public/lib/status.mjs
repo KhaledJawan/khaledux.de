@@ -1,7 +1,7 @@
-// Three-state application checkbox. 0 = not booked (grey), 1 = booked (blue, every job added from Search), 2 = applied (green).
-// Each click moves to the next state; after "applied" it returns to "not selected".
+// Three-state application checkbox. 0 = saved (grey, every job added from Search), 1 = working on it (blue), 2 = applied (green).
+// Each click moves to the next state; after "applied" it returns to grey.
 export const STATUS = { NONE: 0, SELECTED: 1, APPLIED: 2 };
-export const STATUS_LABEL = { 0: "Not booked", 1: "Booked", 2: "Applied" };
+export const STATUS_LABEL = { 0: "Saved", 1: "Working on it", 2: "Applied" };
 
 export function nextStatus(current) {
   const c = Number(current);

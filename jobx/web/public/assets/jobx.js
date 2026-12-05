@@ -7,8 +7,8 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const DASH = '<span class="dash">—</span>';
-const PLATFORM_NAME = { stepstone: "StepStone", linkedin: "LinkedIn", indeed: "Indeed", kleinanzeigen: "Kleinanzeigen" };
-const VIEW_LABEL = { all: "All", new: "New", selected: "Booked", not_applied: "Not applied", applied: "Applied", ignored: "Ignored", reposted: "Reposted", archived: "Archived" };
+const PLATFORM_NAME = { stepstone: "StepStone", linkedin: "LinkedIn", indeed: "Indeed", kleinanzeigen: "Kleinanzeigen", arbeitsagentur: "Arbeitsagentur" };
+const VIEW_LABEL = { all: "All", new: "New", selected: "Working on it", not_applied: "Not applied yet", applied: "Applied", ignored: "Ignored", reposted: "Reposted", archived: "Offline / expired" };
 const EMPLOYMENT = { full_time: "Full-time", part_time: "Part-time", contract: "Contract", temporary: "Temporary", internship: "Internship", apprenticeship: "Apprenticeship", working_student: "Working student", mini_job: "Mini job", freelance: "Freelance" };
 const WORKPLACE = { remote: "Remote", hybrid: "Hybrid", onsite: "On-site" };
 const LANG = { de: "German", en: "English", fr: "French", es: "Spanish", it: "Italian", nl: "Dutch", pl: "Polish", tr: "Turkish", ar: "Arabic", fa: "Persian", ru: "Russian" };
@@ -67,6 +67,9 @@ function showTab() {
   const valid = ["search", "jobs", "profiles", "runs", "stats", "settings"].includes(tab0) ? tab0 : "search";
   $$("[data-panel]").forEach((p) => (p.hidden = p.dataset.panel !== valid));
   $$(".tabs a").forEach((a) => (a.dataset.tab === valid ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
+  const sub = { profiles: "Saved searches", runs: "History", stats: "Statistics", settings: "Settings" }[valid];
+  $("#more-tab").classList.toggle("is-current", Boolean(sub));
+  $("#more-label").textContent = sub || "More";
   if (valid === "runs") guard(loadRuns)();
   if (valid === "stats") guard(loadStats)();
   if (valid === "settings") renderSettings();
@@ -74,7 +77,7 @@ function showTab() {
 
 // ------------------------------------------------------------------ jobs table
 const COLUMNS = [
-  { key: "status", label: "", sort: "status", title: "Status: booked (blue) → applied (green) → not booked (grey)" },
+  { key: "status", label: "", sort: "status", title: "Click: grey (saved) → blue (working on it) → green (applied)" },
   { key: "copy", label: "" },
   { key: "title", label: "Title", sort: "title" },
   { key: "company", label: "Company", sort: "company" },
@@ -136,16 +139,16 @@ function filtered() {
 }
 
 function renderListCount() {
-  const n = state.jobs.filter((j) => !j.ignored && j.status === 1).length;
+  const n = state.jobs.filter((j) => !j.ignored && !j.archived).length;
   $("#list-count").textContent = n;
   $("#list-count").hidden = !n;
-  $("#list-count").title = `${n} booked, not applied yet`;
+  $("#list-count").title = `${n} jobs in your list`;
 }
 
 function renderViews() {
   renderListCount();
   const counts = Object.fromEntries(VIEWS.map((v) => [v, applyFilters(state.jobs, { ...DEFAULT_FILTERS, view: v }).length]));
-  $("#views").innerHTML = VIEWS.map((v) => `<button type="button" role="tab" data-view="${v}" aria-selected="${state.filters.view === v}">${VIEW_LABEL[v]}<span class="n">${counts[v]}</span></button>`).join("");
+  $("#views").innerHTML = VIEWS.map((v) => `<option value="${v}" ${state.filters.view === v ? "selected" : ""}>${VIEW_LABEL[v]} (${counts[v]})</option>`).join("");
 }
 
 function renderChips() {
@@ -223,11 +226,13 @@ async function loadJobs() {
 }
 
 function initJobs() {
-  $("#views").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-view]");
-    if (!b) return;
-    state.filters.view = b.dataset.view;
+  $("#views").addEventListener("change", (e) => {
+    state.filters.view = e.target.value;
     filtersChanged();
+  });
+  // close dropdown menus after choosing an item or clicking elsewhere
+  document.addEventListener("click", (e) => {
+    $$("details.menu[open]").forEach((d) => { if (!d.contains(e.target) || e.target.closest(".menu-list a, .menu-list button")) d.open = false; });
   });
   let qTimer;
   $("#q").addEventListener("input", (e) => {
@@ -505,7 +510,7 @@ async function loadRuns() {
     return `<tr><td>${r.id}</td><td>${fmtDateTime(r.started_at || r.requested_at)}</td><td>${esc(r.trigger)}</td><td><span class="pill ${RUN_PILL[r.status] || ""}" title="${esc(r.error || "")}">${esc(r.status)}</span></td><td>${duration(r)}</td><td class="num">${c.discovered ?? 0}</td><td class="num">${c.new ?? 0}</td><td class="num">${c.duplicates ?? 0}</td><td class="num">${c.reposted ?? 0}</td><td class="num">${c.errors ?? 0}</td><td><button class="link-btn" type="button" data-run="${r.id}">log</button></td></tr>`;
   }).join("") : `<tr><td colspan="11" class="empty">No searches yet.</td></tr>`;
   const ps = state.settings.platform_status || {};
-  $("#platform-status").innerHTML = ["stepstone", "linkedin", "indeed", "kleinanzeigen"].map((p) => {
+  $("#platform-status").innerHTML = ["stepstone", "kleinanzeigen", "arbeitsagentur", "indeed", "linkedin"].map((p) => {
     const s = ps[p] || {};
     return `<div class="card"><h3>${PLATFORM_NAME[p]} <span class="pill ${PSTATE_PILL[s.state] || ""}">${esc(s.state || "never run")}</span></h3>
       <p class="small">Last successful sync: <strong>${fmtDateTime(s.last_success)}</strong></p>
@@ -678,7 +683,7 @@ function bars(el, items) {
 
 async function loadStats() {
   const { stats: s } = await api("stats");
-  const L = { total: "Total", active: "Active", new: "New", selected: "Booked", applied: "Applied", ignored: "Ignored", reposted: "Reposted", archived: "Offline / expired", with_salary: "With salary" };
+  const L = { total: "Total", active: "Active", new: "New", selected: "Working on it", applied: "Applied", ignored: "Ignored", reposted: "Reposted", archived: "Offline / expired", with_salary: "With salary" };
   $("#stat-grid").innerHTML = Object.entries(L).map(([k, l]) => `<div><dt>${l}</dt><dd>${s[k] ?? 0}</dd></div>`).join("") +
     `<div><dt>Application rate</dt><dd>${s.total ? Math.round((s.applied / s.total) * 100) : 0}%</dd></div>`;
   const week = (w) => fmtDate(w)?.slice(0, 6) || w;
@@ -695,7 +700,7 @@ function resultItem(r, i) {
   const url = safeUrl(r.url);
   const done = ["added", "ignored", "applied"].includes(r.state);
   const meta = [r.company && `<span>${esc(r.company)}</span>`, r.location && `<span>${esc(r.location)}</span>`,
-    r.published_at && `<span>${r.published_approx ? "~" : ""}${fmtDate(r.published_at)}</span>`, `<span class="plat">${esc(PLATFORM_NAME[r.platform] || r.platform)}</span>`].filter(Boolean).join("");
+    r.distance_km != null && `<span>${esc(String(r.distance_km))} km</span>`, r.published_at && `<span>${r.published_approx ? "~" : ""}${fmtDate(r.published_at)}</span>`, `<span class="plat">${esc(PLATFORM_NAME[r.platform] || r.platform)}</span>`].filter(Boolean).join("");
   let act;
   if (r.adding) act = `<button class="btn" type="button" disabled><span class="spinner"></span> Adding…</button>`;
   else if (done) act = `<button class="btn btn-added" type="button" data-show="${r.job_id || ""}" title="Show in my list">✓ ${r.state === "applied" ? "Applied" : r.state === "ignored" ? "Ignored" : "Added"}</button>`;
@@ -717,9 +722,14 @@ function renderResults() {
   $("#add-all").disabled = !fresh;
 }
 
+function renderSources() {
+  const on = $$('#search-form input[name="platforms"]:checked').map((c) => PLATFORM_NAME[c.value]);
+  $("#sources-label").textContent = on.length ? (on.length > 2 ? `${on.length} sites` : on.join(" + ")) : "no site";
+}
+
 function searchForm() {
   const f = $("#search-form");
-  return { keyword: f.keyword.value.trim(), location: f.location.value.trim(), maxAgeDays: f.maxAgeDays.value, excluded: f.excluded.value.trim(),
+  return { keyword: f.keyword.value.trim(), location: f.location.value.trim(), radius: f.radius.value, maxAgeDays: f.maxAgeDays.value, excluded: f.excluded.value.trim(),
     platforms: $$('input[name="platforms"]:checked', f).map((c) => c.value) };
 }
 
@@ -759,7 +769,7 @@ async function addResult(i) {
   try {
     const d = await api("search/add", { method: "POST", body: { result: r } });
     if (d.added) {
-      r.state = "added"; r.job_id = d.job.id; r.message = "Added to your list as booked";
+      r.state = "added"; r.job_id = d.job.id; r.message = "Added to your list";
       if (!state.byId.has(d.job.id)) { state.jobs.unshift(d.job); state.byId.set(d.job.id, d.job); }
       renderJobs();
       return true;
@@ -781,15 +791,17 @@ function initSearch() {
     const q = JSON.parse(localStorage.getItem("jobx-search") || "null");
     if (q) {
       const f = $("#search-form");
-      for (const k of ["keyword", "location", "maxAgeDays", "excluded"]) if (q[k] != null) f[k].value = q[k];
+      for (const k of ["keyword", "location", "radius", "maxAgeDays", "excluded"]) if (q[k] != null) f[k].value = q[k];
       if (q.platforms?.length) $$('input[name="platforms"]', f).forEach((c) => (c.checked = !c.disabled && q.platforms.includes(c.value)));
     }
   } catch {}
-  $("#search-form").addEventListener("submit", (e) => { e.preventDefault(); guard(doSearch)(); });
+  renderSources();
+  $("#search-form").addEventListener("change", (e) => { if (e.target.name === "platforms") renderSources(); });
+  $("#search-form").addEventListener("submit", (e) => { e.preventDefault(); $$("details.menu[open]").forEach((d) => (d.open = false)); guard(doSearch)(); });
   $("#hide-added").addEventListener("change", renderResults);
   $("#results").addEventListener("click", async (e) => {
     const add = e.target.closest("[data-add]");
-    if (add) { if (await addResult(Number(add.dataset.add))) toast("Added to your list as booked."); return; }
+    if (add) { if (await addResult(Number(add.dataset.add))) toast("Added to your list."); return; }
     const show = e.target.closest("[data-show]");
     if (show && show.dataset.show) { location.hash = "#jobs"; setTimeout(() => openDetails(Number(show.dataset.show)).catch(() => {}), 50); }
   });
@@ -798,9 +810,9 @@ function initSearch() {
     if (!todo.length || !confirm(`Add ${todo.length} jobs to your list?`)) return;
     let n = 0;
     for (const [, i] of todo) if (await addResult(i)) n++;
-    toast(`${n} jobs added to your list as booked.`);
+    toast(`${n} jobs added to your list.`);
   });
-  $("#profile-pick").addEventListener("change", (e) => {
+  $("#profile-pick")?.addEventListener("change", (e) => {
     const p = state.profiles.find((x) => x.id === Number(e.target.value));
     if (!p) return;
     const f = $("#search-form");
@@ -813,6 +825,7 @@ function initSearch() {
 }
 
 function renderProfilePick() {
+  if (!$("#profile-pick")) return;
   $("#profile-pick").innerHTML = '<option value="">—</option>' + state.profiles.map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join("");
 }
 

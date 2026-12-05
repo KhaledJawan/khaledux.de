@@ -19,7 +19,7 @@ const PRIVATE_HEADERS = {
   "Content-Security-Policy":
     "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
 };
-const PLATFORMS = ["stepstone", "linkedin", "indeed", "kleinanzeigen"];
+const PLATFORMS = ["stepstone", "linkedin", "indeed", "kleinanzeigen", "arbeitsagentur"];
 const LIST_COLUMNS =
   "id,title,company,company_url,location,published_at,published_approx,salary_min,salary_max,salary_text,net_month_min,net_month_max," +
   "experience_years,experience_text,languages,employment_type,workplace,url,apply_url,platform,status,status_changed_at,applied_at," +

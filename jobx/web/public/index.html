@@ -15,10 +15,14 @@
     <nav class="tabs" aria-label="Sections">
       <a href="#search" data-tab="search">Search</a>
       <a href="#jobs" data-tab="jobs">My list <span class="badge" id="list-count" hidden></span></a>
-      <a href="#profiles" data-tab="profiles">Saved searches</a>
-      <a href="#runs" data-tab="runs">History</a>
-      <a href="#stats" data-tab="stats">Statistics</a>
-      <a href="#settings" data-tab="settings">Settings</a>
+      <details class="menu" id="more-tab"><summary><span id="more-label">More</span> <span class="caret" aria-hidden="true">▾</span></summary>
+        <div class="menu-list">
+          <a href="#stats" data-tab="stats">Statistics</a>
+          <a href="#runs" data-tab="runs">History</a>
+          <a href="#profiles" data-tab="profiles">Saved searches</a>
+          <a href="#settings" data-tab="settings">Settings</a>
+        </div>
+      </details>
     </nav>
     <div class="top-actions">
       <span class="pill" id="worker-pill" title="Crawler worker status" hidden>worker …</span>
@@ -50,25 +54,34 @@
   <section data-panel="search">
     <form class="card search-form" id="search-form">
       <div class="search-grid">
-        <label class="field what"><span>What (job title or keywords, several separated by commas)</span><input name="keyword" required maxlength="200" placeholder="e.g. Softwareentwickler, Python Entwickler" autocomplete="off"></label>
-        <label class="field"><span>Where (city)</span><input name="location" maxlength="80" placeholder="e.g. Trier" autocomplete="off"></label>
-        <label class="field"><span>Published within</span>
-          <select name="maxAgeDays"><option value="">any time</option><option value="1">1 day</option><option value="3">3 days</option><option value="7">7 days</option><option value="14">14 days</option><option value="30">30 days</option></select>
+        <label class="field what"><span>Job</span><input name="keyword" required maxlength="200" placeholder="e.g. Softwareentwickler" autocomplete="off"></label>
+        <label class="field"><span>Where</span><input name="location" maxlength="80" placeholder="All of Germany" autocomplete="off"></label>
+        <label class="field"><span>Distance</span>
+          <select name="radius"><option value="">City only</option><option value="10">+ 10 km</option><option value="20">+ 20 km</option><option value="50">+ 50 km</option><option value="100">+ 100 km</option><option value="200">+ 200 km</option></select>
+        </label>
+        <label class="field"><span>Posted</span>
+          <select name="maxAgeDays"><option value="">Any time</option><option value="1">Last 24 hours</option><option value="3">Last 3 days</option><option value="7">Last 7 days</option><option value="14">Last 14 days</option><option value="30">Last 30 days</option></select>
         </label>
         <button class="btn btn-primary search-btn" type="submit" id="search-btn">Search</button>
       </div>
-      <details class="more"><summary>More options</summary>
-        <div class="grid">
-          <fieldset class="field checks"><legend>Platforms</legend>
+      <div class="search-extra">
+        <details class="menu">
+          <summary class="btn btn-small">Sites: <span id="sources-label">…</span> <span class="caret" aria-hidden="true">▾</span></summary>
+          <div class="menu-list menu-checks">
             <label><input type="checkbox" name="platforms" value="stepstone" checked> StepStone</label>
             <label><input type="checkbox" name="platforms" value="kleinanzeigen" checked> Kleinanzeigen</label>
-            <label title="Indeed usually blocks automated requests"><input type="checkbox" name="platforms" value="indeed"> Indeed</label>
-            <label title="LinkedIn does not permit automated access"><input type="checkbox" name="platforms" value="linkedin" disabled> LinkedIn (not permitted)</label>
-          </fieldset>
-          <label class="field"><span>Leave out ads containing (comma-separated)</span><input name="excluded" maxlength="300" placeholder="e.g. Praktikum, Werkstudent"></label>
-          <label class="field"><span>Fill from a saved search</span><select id="profile-pick"><option value="">—</option></select></label>
-        </div>
-      </details>
+            <label><input type="checkbox" name="platforms" value="arbeitsagentur" checked> Arbeitsagentur</label>
+            <label><input type="checkbox" name="platforms" value="indeed"> Indeed <small>often blocked</small></label>
+            <label class="is-off"><input type="checkbox" name="platforms" value="linkedin" disabled> LinkedIn <small>not allowed</small></label>
+          </div>
+        </details>
+        <details class="menu">
+          <summary class="btn btn-small">Exclude words <span class="caret" aria-hidden="true">▾</span></summary>
+          <div class="menu-list menu-form">
+            <label class="field"><span>Hide ads containing (comma-separated)</span><input name="excluded" maxlength="300" placeholder="e.g. Praktikum, Werkstudent"></label>
+          </div>
+        </details>
+      </div>
     </form>
     <div class="search-status" id="search-status" aria-live="polite"></div>
     <div class="toolbar" id="results-bar" hidden>
@@ -82,15 +95,21 @@
 
   <!-- ===================== MY LIST ===================== -->
   <section data-panel="jobs" hidden>
-    <div class="views" id="views" role="tablist" aria-label="Views"></div>
     <div class="toolbar">
-      <input class="search" id="q" type="search" placeholder="Search title, company, location, notes …" aria-label="Search">
+      <select class="view-select" id="views" aria-label="Show"></select>
+      <input class="search" id="q" type="search" placeholder="Search in my list …" aria-label="Search in my list">
       <button class="btn" id="filters-btn" type="button" aria-expanded="false">Filters <span class="badge" id="filter-count" hidden></span></button>
-      <button class="btn" id="reset-btn" type="button">Reset</button>
       <span class="spacer"></span>
-      <button class="btn" id="seen-btn" type="button" title="Mark every new job as seen">Mark all seen</button>
-      <button class="btn" id="csv-btn" type="button">Export CSV</button>
+      <details class="menu menu-right">
+        <summary class="btn" aria-label="More actions">⋯</summary>
+        <div class="menu-list">
+          <button type="button" id="reset-btn">Reset filters</button>
+          <button type="button" id="seen-btn">Mark all as seen</button>
+          <button type="button" id="csv-btn">Download as CSV</button>
+        </div>
+      </details>
     </div>
+    <p class="legend muted"><span class="dot s0"></span> saved <span class="dot s1"></span> working on it <span class="dot s2"></span> applied — click the box to change</p>
     <form class="filters card" id="filters" hidden>
       <label class="field"><span>Company</span><input name="company"></label>
       <label class="field"><span>Title</span><input name="title"></label>
@@ -108,6 +127,7 @@
         <label><input type="checkbox" name="platforms" value="linkedin"> LinkedIn</label>
         <label><input type="checkbox" name="platforms" value="indeed"> Indeed</label>
         <label><input type="checkbox" name="platforms" value="kleinanzeigen"> Kleinanzeigen</label>
+        <label><input type="checkbox" name="platforms" value="arbeitsagentur"> Arbeitsagentur</label>
       </fieldset>
       <fieldset class="field checks"><legend>Workplace</legend>
         <label><input type="checkbox" name="workplace" value="remote"> Remote</label>

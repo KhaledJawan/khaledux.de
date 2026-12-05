@@ -5,9 +5,9 @@ import { complete } from "./extract.mjs";
 import { decide } from "./dedup.mjs";
 import { canonicalUrl, descriptionFingerprint, fold, normCompany, normLocation, normTitle } from "./normalize.mjs";
 
-export const PLATFORMS = ["stepstone", "kleinanzeigen", "indeed", "linkedin"];
-const HOSTS = { stepstone: "www.stepstone.de", kleinanzeigen: "www.kleinanzeigen.de", indeed: "de.indeed.com" };
-const BOOKED = 1;
+export const PLATFORMS = ["stepstone", "kleinanzeigen", "arbeitsagentur", "indeed", "linkedin"];
+const HOSTS = { stepstone: "www.stepstone.de", kleinanzeigen: "www.kleinanzeigen.de", arbeitsagentur: "www.arbeitsagentur.de", indeed: "de.indeed.com" };
+const SAVED = 0; // added jobs start normal (grey); the user marks them blue (working on it) and green (applied)
 
 function candidate(r, i, fp = null) {
   return {
@@ -34,6 +34,7 @@ export async function runSearch(store, body) {
   const location = String(body.location || "").trim().slice(0, 80) || null;
   const platforms = (Array.isArray(body.platforms) ? body.platforms : PLATFORMS).filter((p) => PLATFORMS.includes(p));
   const maxAge = Number(body.maxAgeDays) > 0 ? Number(body.maxAgeDays) : null;
+  const radius = [5, 10, 20, 25, 50, 100, 200].includes(Number(body.radius)) ? Number(body.radius) : null;
   const excluded = String(body.excluded || "").split(/[,\n]/).map((x) => fold(x.trim())).filter(Boolean);
   const started = new Date().toISOString();
 
@@ -44,7 +45,7 @@ export async function runSearch(store, body) {
     const items = [];
     for (const kw of keywords) {
       try {
-        const r = await SEARCH[p]({ keyword: kw, location });
+        const r = await SEARCH[p]({ keyword: kw, location, radius, maxAgeDays: maxAge });
         items.push(...r.results.map((x) => ({ ...x, keyword: kw })));
         if (r.note && !res.notes.includes(r.note)) res.notes.push(r.note);
       } catch (e) {
@@ -109,10 +110,10 @@ export async function runSearch(store, body) {
     await store.update("user_settings", "id=eq.1", { platform_status: ps });
   } catch (e) { console.error("jobx search history", e); }
 
-  return { results, platforms: perPlatform, filtered, keywords, location };
+  return { results, platforms: perPlatform, filtered, keywords, location, radius };
 }
 
-/** Loads the ad, extracts all fields and adds it to the list as "booked" unless it is already there. */
+/** Loads the ad, extracts all fields and adds it to the list as "saved" (status 0) unless it is already there. */
 export async function addJob(store, body, netFor) {
   const r = body.result || {};
   if (!HOSTS[r.platform]) throw Object.assign(new Error("This platform cannot be added."), { status: 400 });
@@ -130,7 +131,8 @@ export async function addJob(store, body, netFor) {
 
   // 2) load and extract the full ad
   const stub = { platform: r.platform, platform_job_id: r.platform_job_id, url: url.href, title: r.title, company: r.company,
-    location: r.location, published_at: r.published_at, published_approx: r.published_approx, work_from_home: r.work_from_home };
+    location: r.location, published_at: r.published_at, published_approx: r.published_approx, work_from_home: r.work_from_home,
+    external_url: typeof r.external_url === "string" && /^https:\/\//.test(r.external_url) ? r.external_url : null };
   let job;
   try {
     job = complete(await fetchDetail(stub));
@@ -163,7 +165,7 @@ export async function addJob(store, body, netFor) {
     description_html: job.description_html, description_fp: fp, url: url.href, apply_url: job.apply_url || null, platform: r.platform,
     title_norm: c.title_norm, company_norm: c.company_norm, location_norm: c.location_norm,
     is_repost: d.action === "repost", repost_of: d.action === "repost" ? d.job_id : null, valid_through: job.valid_through || null,
-    status: BOOKED, seen_at: new Date().toISOString(),
+    status: SAVED, seen_at: new Date().toISOString(),
   };
   const [res] = await store.rpc("import_jobs", { p: [{ i: 0, job: row, sources: [src] }] });
   if (!res?.id) return { already: true, job_id: null, reason: "This ad is already in your list." };

@@ -1,8 +1,8 @@
 # JobX — DNA
 
 JobX is a private, automated job search for one person, at **https://www.khaledux.de/jobs/**.
-You search StepStone and Kleinanzeigen from the dashboard, add the jobs you want to **My list**
-(as *booked*), and JobX tells you when a result is already in your list. It removes duplicates, estimates
+You search StepStone, Kleinanzeigen and the Bundesagentur für Arbeit from the dashboard (all of Germany or
+around a city), add the jobs you want to **My list**, and JobX tells you when a result is already in your list. It removes duplicates, estimates
 net salaries and keeps track of applications. No AI APIs, no LLMs, no paid job APIs.
 
 This file is the source of truth for how JobX works. Change it together with the code.
@@ -85,6 +85,7 @@ This file is the source of truth for how JobX works. Change it together with the
 | --- | --- | --- |
 | StepStone | **Works, sometimes refused** | StepStone is behind Akamai bot management. From Cloudflare's servers roughly one search in three gets HTTP 520 (connection dropped). JobX retries twice (after 1 s and 2 s) and otherwise shows “try again”. This is not worked around. |
 | Kleinanzeigen | **Works** | Occasionally answers HTTP 403 after many searches in a short time; shown as *blocked*, try again later. |
+| Arbeitsagentur | **Not verified** | Public job search API of the Bundesagentur für Arbeit (`rest.arbeitsagentur.de/jobboerse/jobsuche-service/pc/v4/jobs`, public client ID `jobboerse-jobsuche`, documented at jobsuche.api.bund.dev). The only source that supports a distance (`umkreis`). Tests ran through a US network and reached Cloudflare in Chicago, where the API answered HTTP 403; requests from Germany run in a German Cloudflare location and were not testable from here. Shown as *blocked* if refused. Add uses `pc/v4/jobdetails/<base64 refnr>` and falls back to the list data. |
 | Indeed | **Blocked** | Captcha (HTTP 403) from Cloudflare's servers. Unchecked by default in *More options*. |
 | LinkedIn | **Not permitted** | robots.txt, see below. No request is made. |
 
@@ -126,8 +127,8 @@ SQL functions: `set_status` (validated 3-state transition + history), `set_ignor
 
 ## 5. Statuses
 
-- Checkbox cycles **grey (0) “not booked” → blue “booked” (1) → green “applied” (2) → grey**. Jobs added from
-  the search start as **booked** (want to apply, not applied yet). The database rejects any
+- Checkbox cycles **grey (0) “saved” → blue (1) “working on it” → green (2) “applied” → grey**. Jobs added from
+  the search start **grey**; you mark them blue when you start working on an application. The database rejects any
   other transition (`set_status`), so two tabs cannot corrupt it. Applied sets `applied_at` (editable in the
   details); going back to grey clears it.
 - Applied titles are **green**, reposted titles **yellow** (applied wins).
@@ -199,15 +200,18 @@ estimate, not tax advice (no Freibeträge from ELStAM, no Faktorverfahren, no on
 
 ### Live search (Search tab, default)
 
-1. Enter keywords (up to 5, comma-separated), a city and optionally “published within”. *More options*:
-   platforms, excluded words, fill the form from a saved search.
+1. Job (up to 5 keywords, comma-separated), Where (empty = all of Germany), Distance (city only, +10 … +200 km),
+   Posted (any time … last 30 days). Dropdowns *Sites* and *Exclude words*.
+   Distance is applied by the Arbeitsagentur only: StepStone's robots.txt allows only `?q=` (no radius, no
+   paging) and Kleinanzeigen's forbids all radius suffixes (`r5` … `r200`), so those two search the city
+   (StepStone: its own area around the city) or all of Germany.
 2. `POST /jobs/api/search` asks the selected platforms in parallel (keywords one after another), merges
    the results, applies age/excluded-word filters and checks every result against the database with the
    duplicate rules of §6. Each result gets a state: **new**, **added** (already in your list — same listing,
    or the same job from another listing/platform), **ignored**, **applied** or **repost**. The search is
    recorded in History (counts only).
 3. **Add** (`POST /jobs/api/search/add`) loads that one ad page, extracts all fields (§7), checks duplicates
-   again with the full description and saves the job with status **booked**. If it is already there the
+   again with the full description and saves the job with status **saved** (grey). If it is already there the
    answer is “This job is already in your list”, “…in your ignored jobs” or “You already applied for this
    job.” and nothing is added twice. *Add all new* adds every new result one by one.
 4. Security: only `https://` ad URLs on the platform's own host are accepted (`www.stepstone.de`,
@@ -228,10 +232,12 @@ estimate, not tax advice (no Freibeträge from ELStAM, no Faktorverfahren, no on
 
 ## 10. Dashboard
 
-Tabs: **Search** (live search, above), **My list**, Saved searches, History, Statistics, Settings. The
+Header: **Search**, **My list** (count) and **More ▾** (Statistics, History, Saved searches, Settings).
+My list: a *Show* dropdown for the views, search box, *Filters*, and a *⋯* menu (reset filters, mark all as
+seen, download CSV); a legend explains the three colours. The
 “worker” pill and *Run saved searches* button only appear when the Python worker was seen in the last 7 days.
 
-My list views: All, New, Booked, Not applied, Applied, Ignored, Reposted, Archived (with counts). Instant search,
+Views: All, New, Working on it, Not applied yet, Applied, Ignored, Reposted, Archived (with counts). Instant search,
 filters (company, title, location, platform, gross range, max. experience, language, employment type,
 workplace, published within, added within) with active-filter chips and a badge, Reset, sortable columns,
 pagination (25/50/100/250), CSV export of the filtered list, “Mark all seen”. Filters, sort order and page

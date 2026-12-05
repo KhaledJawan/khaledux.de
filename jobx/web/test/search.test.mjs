@@ -5,7 +5,7 @@ import { canonicalUrl, descriptionFingerprint, normCompany, normLocation, normTi
 import { decide, REPOST_DAYS } from "../../api/search/dedup.mjs";
 import { complete, parseLanguages, parseSalary, relativeDate, sanitizeHtml } from "../../api/search/extract.mjs";
 import { detectBlock, parseRobots } from "../../api/search/net.mjs";
-import { jsonObjectAt, parseKleinanzeigenResults, parseStepStoneResults, slug } from "../../api/search/platforms.mjs";
+import { jsonObjectAt, parseArbeitsagenturResults, parseKleinanzeigenResults, parseStepStoneResults, slug } from "../../api/search/platforms.mjs";
 
 // ---------------------------------------------------------------- normalisation
 test("normalisation removes gender tags, legal forms and postcodes", () => {
@@ -121,4 +121,18 @@ test("Kleinanzeigen result page: ads only, no alternative ads", () => {
   assert.equal(r[0].snippet, "Kurzer Text & mehr");
   assert.equal(r[0].published_approx, true);
   assert.deepEqual(parseKleinanzeigenResults("<html></html>"), []);
+});
+
+test("Arbeitsagentur results: reference number, place, distance", () => {
+  const r = parseArbeitsagenturResults({ stellenangebote: [
+    { refnr: "10001-1234-S", titel: "Softwareentwickler (m/w/d)", beruf: "Softwareentwickler/in", arbeitgeber: "Acme GmbH",
+      arbeitsort: { plz: "54290", ort: "Trier", entfernung: "12" }, aktuelleVeroeffentlichungsdatum: "2026-12-01", externeUrl: "https://acme.example/jobs/1" },
+    { titel: "no reference number" },
+  ] });
+  assert.equal(r.length, 1);
+  assert.equal(r[0].url, "https://www.arbeitsagentur.de/jobsuche/jobdetail/10001-1234-S");
+  assert.equal(r[0].location, "54290 Trier");
+  assert.equal(r[0].distance_km, 12);
+  assert.equal(r[0].published_at.slice(0, 10), "2026-12-01");
+  assert.deepEqual(parseArbeitsagenturResults({}), []);
 });

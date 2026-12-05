@@ -64,7 +64,8 @@ async function searchStepStone(q) {
     const title = text((r.text.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1]).slice(0, 80);
     throw new Error(`StepStone result page has an unknown structure (HTTP ${r.status}, ${r.text.length} bytes${title ? `, "${title}"` : ""})`);
   }
-  return { results, note: "First result page (robots.txt allows no paging/radius parameters)." };
+  const where = q.location ? `StepStone's own area around ${q.location}${q.radius ? " (StepStone's robots.txt allows no distance setting)" : ""}` : "all of Germany";
+  return { results, note: `${where}; first result page only (up to 25 ads).` };
 }
 
 // ---------------------------------------------------------------- Kleinanzeigen
@@ -124,7 +125,7 @@ async function kleinanzeigenLocation(city) {
 }
 
 async function searchKleinanzeigen(q) {
-  let locId = null, note = "City area (robots.txt allows no radius parameter).";
+  let locId = null, note = q.location ? `City area only${q.radius ? " (Kleinanzeigen's robots.txt allows no distance setting)" : ""}.` : "All of Germany.";
   if (q.location) {
     if (/^\d+$/.test(q.location.trim())) note = "Kleinanzeigen needs a city name, not a postal code; searched all of Germany.";
     else {
@@ -137,6 +138,40 @@ async function searchKleinanzeigen(q) {
   const r = await politeFetch("kleinanzeigen", url);
   if (!r.text.includes("srchrslt")) throw new Error("Kleinanzeigen result page has an unknown structure");
   return { results: parseKleinanzeigenResults(r.text), note };
+}
+
+// ---------------------------------------------------------------- Bundesagentur für Arbeit (Jobsuche)
+// Free public job search of the German Federal Employment Agency (the API behind arbeitsagentur.de/jobsuche,
+// documented at jobsuche.api.bund.dev). Supports all of Germany and a radius in km.
+const BA_API = "https://rest.arbeitsagentur.de/jobboerse/jobsuche-service";
+const BA_HEADERS = { "X-API-Key": "jobboerse-jobsuche", Accept: "application/json" }; // public client ID, not a secret
+export const BA_AD = "https://www.arbeitsagentur.de/jobsuche/jobdetail/";
+
+export function parseArbeitsagenturResults(data) {
+  const list = Array.isArray(data?.stellenangebote) ? data.stellenangebote : [];
+  return list.filter((x) => x.refnr).map((x) => {
+    const o = x.arbeitsort || {};
+    return {
+      platform: "arbeitsagentur", platform_job_id: x.refnr, url: BA_AD + encodeURIComponent(x.refnr),
+      title: x.titel || x.beruf || null, company: x.arbeitgeber || null,
+      location: [o.plz, o.ort].filter(Boolean).join(" ") || o.region || null,
+      published_at: parseDate(x.aktuelleVeroeffentlichungsdatum || x.modifikationsTimestamp), snippet: x.beruf && x.beruf !== x.titel ? x.beruf : "",
+      distance_km: Number.isFinite(o.entfernung) ? o.entfernung : o.entfernung ? Number(o.entfernung) : null,
+      external_url: x.externeUrl || null,
+    };
+  });
+}
+
+async function searchArbeitsagentur(q) {
+  const p = new URLSearchParams({ was: q.keyword, angebotsart: "1", size: "50", page: "1" });
+  if (q.location) { p.set("wo", q.location); p.set("umkreis", String(q.radius || 25)); }
+  if (q.maxAgeDays) p.set("veroeffentlichtseit", String(Math.min(100, q.maxAgeDays)));
+  const r = await politeFetch("arbeitsagentur", `${BA_API}/pc/v4/jobs?${p}`, { headers: BA_HEADERS });
+  let data;
+  try { data = JSON.parse(r.text); } catch { throw new Error(`Arbeitsagentur answered HTTP ${r.status} without JSON: ${r.text.slice(0, 160)}`); }
+  if (r.status !== 200) throw new Error(`Arbeitsagentur answered HTTP ${r.status}: ${r.text.slice(0, 160)}`);
+  const total = Number(data.maxErgebnisse) || 0;
+  return { results: parseArbeitsagenturResults(data), note: total > 50 ? `${total} matches in total; showing the 50 newest/most relevant.` : "" };
 }
 
 // ---------------------------------------------------------------- Indeed / LinkedIn
@@ -160,9 +195,30 @@ async function searchLinkedIn() {
   throw new Blocked("linkedin", "not permitted", "linkedin.com/robots.txt disallows all crawlers and LinkedIn's terms prohibit scraping");
 }
 
-export const SEARCH = { stepstone: searchStepStone, kleinanzeigen: searchKleinanzeigen, indeed: searchIndeed, linkedin: searchLinkedIn };
+export const SEARCH = { stepstone: searchStepStone, kleinanzeigen: searchKleinanzeigen, arbeitsagentur: searchArbeitsagentur, indeed: searchIndeed, linkedin: searchLinkedIn };
+
+/** Arbeitsagentur ad details through the same public API; falls back to the list data if the details cannot be read. */
+async function arbeitsagenturDetail(stub) {
+  const base = { title: stub.title, company: stub.company, location: stub.location, published_at: stub.published_at, url: stub.url, apply_url: stub.external_url || null };
+  try {
+    const id = btoa(unescape(encodeURIComponent(stub.platform_job_id)));
+    const r = await politeFetch("arbeitsagentur", `${BA_API}/pc/v4/jobdetails/${encodeURIComponent(id)}`, { headers: BA_HEADERS });
+    if (r.status !== 200) return base;
+    const d = JSON.parse(r.text);
+    const text = d.stellenangebotsBeschreibung || d.stellenbeschreibung || "";
+    const o = (Array.isArray(d.arbeitsorte) && d.arbeitsorte[0]) || d.arbeitsort || {};
+    return { ...base, title: d.stellenangebotsTitel || d.titel || base.title, company: d.firma || d.arbeitgeber || base.company,
+      location: [o.plz, o.ort].filter(Boolean).join(" ") || base.location, description_text: text,
+      description_html: text ? `<p>${text.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]).replace(/\n{2,}/g, "</p><p>").replace(/\n/g, "<br>")}</p>` : null,
+      salary_hint: d.verguetung || "", apply_url: d.externeUrl || d.allianzpartnerUrl || base.apply_url, valid_through: parseDate(d.datumBisZu) };
+  } catch (e) {
+    if (e instanceof Blocked) throw e;
+    return base;
+  }
+}
 
 export async function fetchDetail(stub) {
+  if (stub.platform === "arbeitsagentur") return arbeitsagenturDetail(stub);
   const r = await politeFetch(stub.platform, stub.url);
   if (r.status === 404 || r.status === 410) throw new Error("This ad is no longer online.");
   if (stub.platform === "stepstone") return parseStepStoneDetail(r.text, stub);

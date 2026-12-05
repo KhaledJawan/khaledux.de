@@ -83,7 +83,7 @@ fieldset.field { border: 0; padding: 0; }
 .brand-mark { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--accent); color: var(--accent-ink); font: 700 11px/1 var(--mono); }
 .top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .top-in { display: flex; align-items: center; gap: 16px; padding: 10px 16px; flex-wrap: wrap; }
-.tabs { display: flex; gap: 2px; overflow-x: auto; }
+.tabs { display: flex; gap: 2px; align-items: center; }
 .tabs a { padding: 6px 10px; border-radius: 8px; text-decoration: none; color: var(--text-2); font-weight: 600; white-space: nowrap; }
 .tabs a:hover { background: var(--bg-alt); color: var(--text); }
 .tabs a[aria-current="page"] { background: var(--accent-soft); color: var(--accent); }
@@ -214,7 +214,7 @@ th.num { text-align: right; }
 
 /* ---------- search ---------- */
 .search-form { margin-bottom: 12px; }
-.search-grid { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.2fr) minmax(0, 0.9fr) auto; gap: 10px; align-items: end; }
+.search-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.3fr) minmax(0, 0.8fr) minmax(0, 0.9fr) auto; gap: 10px; align-items: end; }
 .search-btn { height: 37px; padding: 0 22px; font-size: 14px; }
 .more { margin-top: 12px; }
 .more summary { cursor: pointer; color: var(--text-2); font-weight: 600; font-size: 13px; }
@@ -244,4 +244,43 @@ th.num { text-align: right; }
   .result { grid-template-columns: 1fr; }
   .result .act { align-items: stretch; min-width: 0; }
   .result .act small { text-align: left; max-width: none; }
+}
+
+/* ---------------------------------------------------------------- dropdown menus (simpler UI) */
+details.menu { position: relative; }
+details.menu > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+details.menu > summary::-webkit-details-marker { display: none; }
+details.menu .caret { font-size: 11px; opacity: 0.7; }
+.tabs details.menu > summary { padding: 6px 10px; border-radius: 8px; color: var(--text-2); font-weight: 600; white-space: nowrap; }
+.tabs details.menu > summary:hover, .tabs details.menu.is-current > summary { background: var(--accent-soft); color: var(--accent); }
+.menu-list { position: absolute; z-index: 30; top: calc(100% + 6px); left: 0; min-width: 190px; padding: 6px; display: grid; gap: 2px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14); }
+.menu-right .menu-list { left: auto; right: 0; }
+.menu-list a, .menu-list button { display: block; text-align: left; padding: 8px 10px; border-radius: 8px; border: 0; background: none; color: var(--text); font: 500 14px/1.2 var(--font); text-decoration: none; cursor: pointer; }
+.menu-list a:hover, .menu-list button:hover { background: var(--bg-alt); }
+.menu-list a[aria-current="page"] { color: var(--accent); font-weight: 700; }
+.menu-checks label { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 8px; cursor: pointer; font-size: 14px; }
+.menu-checks label:hover { background: var(--bg-alt); }
+.menu-checks small { margin-left: auto; color: var(--text-2); font-size: 11.5px; }
+.menu-checks .is-off { opacity: 0.55; cursor: not-allowed; }
+.menu-form { min-width: 280px; padding: 10px; }
+.search-extra { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.btn-small { padding: 5px 11px; font-size: 13px; }
+.view-select { min-width: 190px; font-weight: 600; }
+.legend { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12.5px; margin: -2px 0 10px; }
+.legend .dot { width: 12px; height: 12px; border-radius: 4px; border: 2px solid var(--grey); display: inline-block; margin-left: 6px; }
+.legend .dot.s1 { background: #2563eb; border-color: #2563eb; }
+.legend .dot.s2 { background: #16a34a; border-color: #16a34a; }
+@media (max-width: 720px) {
+  .search-grid .what { grid-column: 1 / -1; }
+  .view-select { flex: 1; min-width: 0; }
+  .toolbar .search { order: 5; flex-basis: 100%; }
+  .menu-form { min-width: 240px; }
+}
+.toolbar .view-select { width: auto; flex: 0 0 auto; }
+#more-tab .menu-list { left: auto; right: 0; }
+.menu-checks { min-width: 240px; }
+@media (max-width: 720px) {
+  .toolbar .view-select { flex: 1 1 auto; }
+  .top-actions { margin-left: auto; width: auto; }
 }
