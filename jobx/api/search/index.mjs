@@ -1,5 +1,5 @@
 // Live search from the dashboard: search -> results marked "already added" -> user adds jobs one by one.
-import { SEARCH, fetchDetail } from "./platforms.mjs";
+import { SEARCH, fetchDetail, jobFromResult } from "./platforms.mjs";
 import { Blocked } from "./net.mjs";
 import { complete } from "./extract.mjs";
 import { decide } from "./dedup.mjs";
@@ -141,7 +141,10 @@ export async function addJob(store, body, netFor) {
   try {
     job = complete(await fetchDetail(stub));
   } catch (e) {
-    throw Object.assign(new Error(e instanceof Blocked ? `The platform refused the request (${e.kind}).` : e.message), { status: 502 });
+    if (/no longer online/i.test(e.message)) throw Object.assign(new Error(e.message), { status: 410 });
+    // the ad page could not be loaded (e.g. HTTP 520, timeout, refused): save the job from the search result instead
+    if (!stub.title) throw Object.assign(new Error(e instanceof Blocked ? `The platform refused the request (${e.kind}).` : e.message), { status: 502 });
+    job = complete(jobFromResult(stub));
   }
   if (!job.title) throw Object.assign(new Error("The ad could not be read."), { status: 502 });
 
@@ -174,5 +177,5 @@ export async function addJob(store, body, netFor) {
   const [res] = await store.rpc("import_jobs", { p: [{ i: 0, job: row, sources: [src] }] });
   if (!res?.id) return { already: true, job_id: null, reason: "This ad is already in your list." };
   const [saved] = await store.select("jobs", `select=*,job_sources(platform,url)&id=eq.${res.id}`);
-  return { added: true, job: saved, repost: d.action === "repost" };
+  return { added: true, job: saved, repost: d.action === "repost", partial: Boolean(job.partial) };
 }

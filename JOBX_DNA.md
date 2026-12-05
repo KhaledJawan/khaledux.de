@@ -213,7 +213,10 @@ estimate, not tax advice (no Freibeträge from ELStAM, no Faktorverfahren, no on
 3. **Add** (`POST /jobs/api/search/add`) loads that one ad page, extracts all fields (§7), checks duplicates
    again with the full description and saves the job with status **saved** (grey). If it is already there the
    answer is “This job is already in your list”, “…in your ignored jobs” or “You already applied for this
-   job.” and nothing is added twice. *Add all new* adds every new result one by one.
+   job.” and nothing is added twice.
+   If the ad page cannot be loaded (e.g. StepStone HTTP 520, timeout, refused), the job is still added from the
+   search-result data (title, company, place, date, short text) with a note to open the full ad; only an ad
+   that is no longer online is an error. *Add all new* adds every new result one by one.
 4. Security: only `https://` ad URLs on the platform's own host are accepted (`www.stepstone.de`,
    `www.kleinanzeigen.de`, `de.indeed.com`) — no fetching of arbitrary URLs.
 

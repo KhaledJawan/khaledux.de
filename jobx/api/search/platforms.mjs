@@ -226,19 +226,21 @@ async function arbeitsagenturDetail(stub) {
   }
 }
 
-/** Indeed's robots.txt disallows /viewjob, so the job is saved from the search-result data without loading the ad. */
-function indeedFromResult(stub) {
-  const t = stub.snippet || "";
+const PNAME = { stepstone: "StepStone", kleinanzeigen: "Kleinanzeigen", arbeitsagentur: "Arbeitsagentur", indeed: "Indeed" };
+/** Job from the search-result data only. Used for Indeed (robots.txt disallows /viewjob) and when an ad page cannot be loaded. */
+export function jobFromResult(stub) {
+  const t = stub.snippet || "", p = PNAME[stub.platform] || "the platform";
+  const note = `Short text from the ${p} search result – open the ad on ${p} for the full description.`;
   return { title: stub.title, company: stub.company, location: stub.location, published_at: stub.published_at, published_approx: stub.published_approx,
-    description_text: t ? `${t}\n\n(Short text from the Indeed search result – open the ad on Indeed for the full description.)` : "",
-    description_html: t ? `<p>${t.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c])}</p><p><em>Short text from the Indeed search result – open the ad on Indeed for the full description.</em></p>` : null,
+    description_text: `${t ? `${t}\n\n` : ""}(${note})`,
+    description_html: `${t ? `<p>${t.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c])}</p>` : ""}<p><em>${note}</em></p>`,
     salary_min: stub.salary_min ?? null, salary_max: stub.salary_max ?? null, salary_text: stub.salary_text || null, salary_hint: stub.salary_text || "",
-    employment_type: employmentType(null, (stub.job_types || []).join(" ")), workplace: stub.work_from_home === "full" ? "remote" : null, url: stub.url, apply_url: null };
+    employment_type: employmentType(null, (stub.job_types || []).join(" ")), workplace: stub.work_from_home === "full" ? "remote" : null, url: stub.url, apply_url: stub.external_url || null, partial: true };
 }
 
 export async function fetchDetail(stub) {
   if (stub.platform === "arbeitsagentur") return arbeitsagenturDetail(stub);
-  if (stub.platform === "indeed") return indeedFromResult(stub);
+  if (stub.platform === "indeed") return jobFromResult(stub);
   const r = await politeFetch(stub.platform, stub.url);
   if (r.status === 404 || r.status === 410) throw new Error("This ad is no longer online.");
   if (stub.platform === "stepstone") return parseStepStoneDetail(r.text, stub);

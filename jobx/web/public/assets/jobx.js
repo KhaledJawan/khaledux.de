@@ -769,7 +769,7 @@ async function addResult(i) {
   try {
     const d = await api("search/add", { method: "POST", body: { result: r } });
     if (d.added) {
-      r.state = "added"; r.job_id = d.job.id; r.message = "Added to your list";
+      r.state = "added"; r.job_id = d.job.id; r.message = d.partial ? "Added (short text only – full ad on the website)" : "Added to your list";
       if (!state.byId.has(d.job.id)) { state.jobs.unshift(d.job); state.byId.set(d.job.id, d.job); }
       renderJobs();
       return true;
