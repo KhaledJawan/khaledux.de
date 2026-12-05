@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>JobX · Sign in</title>
+<link rel="stylesheet" href="/jobs/assets/jobx.css">
+<script type="module" src="/jobs/assets/login.js"></script>
+</head>
+<body class="login-body">
+<main class="login">
+  <form id="login" class="card login-card" autocomplete="on">
+    <p class="brand"><span class="brand-mark">JX</span> JobX</p>
+    <h1>Private job search</h1>
+    <p class="muted">This area belongs to the owner of khaledux.de.</p>
+    <input type="text" name="username" autocomplete="username" value="owner" hidden>
+    <label class="field"><span>Password</span>
+      <input type="password" name="password" autocomplete="current-password" required autofocus>
+    </label>
+    <p class="form-error" id="login-error" role="alert" hidden></p>
+    <button class="btn btn-primary" type="submit">Sign in</button>
+  </form>
+</main>
+</body>
+</html>

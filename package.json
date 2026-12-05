@@ -9,13 +9,15 @@
     "assets": "node src/cv.mjs",
     "check": "node src/check.mjs",
     "check:external": "node src/check.mjs --external",
-    "lint": "node --check src/build.mjs && node --check src/cv.mjs && node --check src/check.mjs && node --check src/knowledge.mjs && node --check src/dist.mjs && node --check src/deploy-site.mjs && node --check assets/js/site.js && node --check assets/js/chat.js && node --check worker/index.js && node --check worker/prompt.js && node --check worker/conversation.js && node --check worker/offline.js && node --check worker/test/conversations.mjs",
+    "lint": "node --check src/build.mjs && node --check src/cv.mjs && node --check src/check.mjs && node --check src/knowledge.mjs && node --check src/dist.mjs && node --check src/deploy-site.mjs && node --check assets/js/site.js && node --check assets/js/chat.js && node --check worker/index.js && node --check worker/prompt.js && node --check worker/conversation.js && node --check worker/offline.js && node --check worker/test/conversations.mjs && node --check jobx/api/routes.mjs && node --check jobx/api/auth.mjs && node --check jobx/api/db.mjs && node --check jobx/web/public/assets/jobx.js && node --check jobx/web/public/assets/login.js",
     "test": "npm run lint && npm run build && npm run check",
     "test:chat": "NODE_USE_ENV_PROXY=1 node worker/test/conversations.mjs",
     "dist": "node src/dist.mjs",
     "deploy:site": "node src/deploy-site.mjs",
     "deploy": "npm run build && npm run dist && npm run deploy:site",
-    "serve": "python3 -m http.server 8080"
+    "serve": "python3 -m http.server 8080",
+    "test:jobx": "node --test jobx/web/test/*.test.mjs && cd jobx/worker && python3 -m pytest -q",
+    "jobx:migrate": "node jobx/db/migrate.mjs"
   },
   "repository": {
     "type": "git",

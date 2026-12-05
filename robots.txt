@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /src/
 Disallow: /worker/
+Disallow: /jobs
 
 Sitemap: https://www.khaledux.de/sitemap.xml

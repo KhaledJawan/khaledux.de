@@ -552,7 +552,7 @@ ${urls
 </urlset>
 `;
 write("sitemap.xml", sm);
-write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /src/\nDisallow: /worker/\n\nSitemap: ${SITE}/sitemap.xml\n`);
+write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /src/\nDisallow: /worker/\nDisallow: /jobs\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
 const CARD_ALIASES = { teksi1: ["teksi"], "open-map-afghanistan": ["oma"], wordsmap: ["words map"], "creator-page": ["creator page", "meta.nefrin.dev"], "atan-pro": ["atan"], "daily-diet": ["dailydiet"] };
 // AI assistant: knowledge files + retrieval index for the Worker, card data for the browser.

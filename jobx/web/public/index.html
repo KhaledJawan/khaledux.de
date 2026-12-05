@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>JobX</title>
+<link rel="stylesheet" href="/jobs/assets/jobx.css">
+<script type="module" src="/jobs/assets/jobx.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#jobs"><span class="brand-mark">JX</span> JobX</a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#jobs" data-tab="jobs">Jobs</a>
+      <a href="#profiles" data-tab="profiles">Search profiles</a>
+      <a href="#runs" data-tab="runs">History</a>
+      <a href="#stats" data-tab="stats">Statistics</a>
+      <a href="#settings" data-tab="settings">Settings</a>
+    </nav>
+    <div class="top-actions">
+      <span class="pill" id="worker-pill" title="Crawler worker status">worker …</span>
+      <button class="btn btn-primary" id="find-btn" type="button">Find new jobs</button>
+      <button class="btn btn-danger" id="stop-btn" type="button" hidden>Stop</button>
+      <button class="icon-btn" id="theme-btn" type="button" title="Toggle dark / light" aria-label="Toggle dark / light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<section class="run-panel" id="run-panel" hidden aria-live="polite">
+  <div class="run-in">
+    <div class="run-head">
+      <strong id="run-title">Search</strong>
+      <span class="pill" id="run-status"></span>
+      <span class="muted" id="run-platform"></span>
+      <button class="link-btn" id="run-close" type="button" hidden>Close</button>
+    </div>
+    <dl class="counters" id="run-counters"></dl>
+    <div class="platform-results" id="run-platforms"></div>
+    <details class="run-log"><summary>Log</summary><ol id="run-log"></ol></details>
+  </div>
+</section>
+
+<main class="main">
+  <p class="toast" id="toast" role="status" hidden></p>
+
+  <!-- ===================== JOBS ===================== -->
+  <section data-panel="jobs">
+    <div class="views" id="views" role="tablist" aria-label="Views"></div>
+    <div class="toolbar">
+      <input class="search" id="q" type="search" placeholder="Search title, company, location, notes …" aria-label="Search">
+      <button class="btn" id="filters-btn" type="button" aria-expanded="false">Filters <span class="badge" id="filter-count" hidden></span></button>
+      <button class="btn" id="reset-btn" type="button">Reset</button>
+      <span class="spacer"></span>
+      <button class="btn" id="seen-btn" type="button" title="Mark every new job as seen">Mark all seen</button>
+      <button class="btn" id="csv-btn" type="button">Export CSV</button>
+    </div>
+    <form class="filters card" id="filters" hidden>
+      <label class="field"><span>Company</span><input name="company"></label>
+      <label class="field"><span>Title</span><input name="title"></label>
+      <label class="field"><span>Location</span><input name="location"></label>
+      <label class="field"><span>Gross from (€/yr)</span><input name="salaryMin" type="number" min="0" step="1000"></label>
+      <label class="field"><span>Gross to (€/yr)</span><input name="salaryMax" type="number" min="0" step="1000"></label>
+      <label class="field"><span>Experience at most (yrs)</span><input name="expMax" type="number" min="0" max="30"></label>
+      <label class="field"><span>Language</span>
+        <select name="language"><option value="">any</option><option value="de">German</option><option value="en">English</option><option value="fr">French</option><option value="es">Spanish</option><option value="it">Italian</option><option value="nl">Dutch</option><option value="pl">Polish</option><option value="tr">Turkish</option><option value="ar">Arabic</option><option value="fa">Persian</option><option value="ru">Russian</option></select>
+      </label>
+      <label class="field"><span>Published within (days)</span><input name="publishedDays" type="number" min="1" max="365"></label>
+      <label class="field"><span>Added within (days)</span><input name="addedDays" type="number" min="1" max="365"></label>
+      <fieldset class="field checks"><legend>Platform</legend>
+        <label><input type="checkbox" name="platforms" value="stepstone"> StepStone</label>
+        <label><input type="checkbox" name="platforms" value="linkedin"> LinkedIn</label>
+        <label><input type="checkbox" name="platforms" value="indeed"> Indeed</label>
+        <label><input type="checkbox" name="platforms" value="kleinanzeigen"> Kleinanzeigen</label>
+      </fieldset>
+      <fieldset class="field checks"><legend>Workplace</legend>
+        <label><input type="checkbox" name="workplace" value="remote"> Remote</label>
+        <label><input type="checkbox" name="workplace" value="hybrid"> Hybrid</label>
+        <label><input type="checkbox" name="workplace" value="onsite"> On-site</label>
+      </fieldset>
+      <fieldset class="field checks"><legend>Employment</legend>
+        <label><input type="checkbox" name="employment" value="full_time"> Full-time</label>
+        <label><input type="checkbox" name="employment" value="part_time"> Part-time</label>
+        <label><input type="checkbox" name="employment" value="contract"> Contract</label>
+        <label><input type="checkbox" name="employment" value="temporary"> Temporary</label>
+        <label><input type="checkbox" name="employment" value="internship"> Internship</label>
+        <label><input type="checkbox" name="employment" value="working_student"> Working student</label>
+        <label><input type="checkbox" name="employment" value="mini_job"> Mini job</label>
+        <label><input type="checkbox" name="employment" value="freelance"> Freelance</label>
+      </fieldset>
+    </form>
+    <div class="chips" id="active-chips"></div>
+    <div class="table-wrap">
+      <table class="jobs" id="jobs-table">
+        <thead><tr id="jobs-head"></tr></thead>
+        <tbody id="jobs-body"></tbody>
+      </table>
+      <p class="empty" id="jobs-empty" hidden></p>
+    </div>
+    <div class="pager" id="pager"></div>
+  </section>
+
+  <!-- ===================== PROFILES ===================== -->
+  <section data-panel="profiles" hidden>
+    <div class="section-head"><h2>Search profiles</h2><button class="btn btn-primary" id="new-profile" type="button">New profile</button></div>
+    <p class="muted">Every active profile runs on each search. One search per keyword and enabled platform.</p>
+    <div id="profiles-list" class="cards"></div>
+    <form class="card profile-form" id="profile-form" hidden>
+      <h3 id="profile-form-title">New profile</h3>
+      <input type="hidden" name="id">
+      <div class="grid">
+        <label class="field"><span>Name</span><input name="name" required maxlength="120"></label>
+        <label class="field"><span>City or postal code</span><input name="location" placeholder="e.g. Trier or 54290"></label>
+        <label class="field"><span>Radius (km)</span><input name="radius_km" type="number" min="0" max="500" value="30"></label>
+        <label class="field"><span>Max. age of ads (days)</span><input name="max_age_days" type="number" min="1" max="90" value="14"></label>
+        <label class="field"><span>Minimum gross salary (€/yr)</span><input name="min_salary" type="number" min="0" step="1000"></label>
+        <label class="field"><span>Result pages per keyword</span><input name="max_pages" type="number" min="1" max="20" value="3"></label>
+        <label class="field wide"><span>Job titles / keywords (one per line)</span><textarea name="keywords" rows="3" required></textarea></label>
+        <label class="field wide"><span>Excluded keywords (one per line; checked in title and description)</span><textarea name="excluded_keywords" rows="2"></textarea></label>
+        <fieldset class="field checks"><legend>Workplace (none = any)</legend>
+          <label><input type="checkbox" name="workplace" value="remote"> Remote</label>
+          <label><input type="checkbox" name="workplace" value="hybrid"> Hybrid</label>
+          <label><input type="checkbox" name="workplace" value="onsite"> On-site</label>
+        </fieldset>
+        <fieldset class="field checks"><legend>Employment (none = any)</legend>
+          <label><input type="checkbox" name="employment" value="full_time"> Full-time</label>
+          <label><input type="checkbox" name="employment" value="part_time"> Part-time</label>
+        </fieldset>
+        <fieldset class="field checks"><legend>Platforms</legend>
+          <label><input type="checkbox" name="platforms" value="stepstone" checked> StepStone</label>
+          <label><input type="checkbox" name="platforms" value="linkedin"> LinkedIn</label>
+          <label><input type="checkbox" name="platforms" value="indeed"> Indeed</label>
+          <label><input type="checkbox" name="platforms" value="kleinanzeigen" checked> Kleinanzeigen</label>
+        </fieldset>
+        <fieldset class="field checks"><legend>State</legend>
+          <label><input type="checkbox" name="active" checked> Active</label>
+        </fieldset>
+      </div>
+      <p class="form-error" id="profile-error" role="alert" hidden></p>
+      <div class="row"><button class="btn btn-primary" type="submit">Save profile</button><button class="btn" type="button" id="profile-cancel">Cancel</button></div>
+    </form>
+  </section>
+
+  <!-- ===================== RUNS ===================== -->
+  <section data-panel="runs" hidden>
+    <div class="section-head"><h2>Platforms</h2></div>
+    <div class="cards" id="platform-status"></div>
+    <div class="section-head"><h2>Search history</h2></div>
+    <div class="table-wrap"><table class="runs"><thead><tr><th>#</th><th>Started</th><th>Trigger</th><th>Status</th><th>Duration</th><th class="num">Discovered</th><th class="num">New</th><th class="num">Duplicates</th><th class="num">Reposted</th><th class="num">Errors</th><th></th></tr></thead><tbody id="runs-body"></tbody></table></div>
+    <div class="card" id="run-detail" hidden><div class="section-head"><h3 id="run-detail-title"></h3><button class="link-btn" type="button" id="run-detail-close">Close</button></div><ol class="log" id="run-detail-log"></ol></div>
+  </section>
+
+  <!-- ===================== STATS ===================== -->
+  <section data-panel="stats" hidden>
+    <div class="section-head"><h2>Statistics</h2></div>
+    <dl class="stat-grid" id="stat-grid"></dl>
+    <div class="grid two">
+      <div class="card"><h3>Added per week</h3><div class="bars" id="added-bars"></div></div>
+      <div class="card"><h3>Applications per week</h3><div class="bars" id="applied-bars"></div></div>
+      <div class="card"><h3>Listings per platform</h3><div class="bars" id="platform-bars"></div></div>
+    </div>
+  </section>
+
+  <!-- ===================== SETTINGS ===================== -->
+  <section data-panel="settings" hidden>
+    <div class="grid two">
+      <form class="card" id="schedule-form">
+        <h3>Automatic search</h3>
+        <label class="field"><span>Schedule</span>
+          <select name="schedule_mode"><option value="manual">Manual only</option><option value="6h">Every 6 hours</option><option value="12h">Every 12 hours</option><option value="24h">Every 24 hours</option><option value="custom">Custom interval</option></select>
+        </label>
+        <label class="field" id="custom-hours"><span>Interval (hours, 1–168)</span><input name="schedule_hours" type="number" min="1" max="168"></label>
+        <dl class="kv" id="schedule-info"></dl>
+        <p class="muted small">Scheduled searches start only while the crawler worker is running.</p>
+        <div class="row"><button class="btn btn-primary" type="submit">Save schedule</button></div>
+      </form>
+
+      <form class="card" id="tax-form">
+        <h3>Net salary estimate</h3>
+        <p class="muted small">Rule-based German payroll calculation (Lohnsteuer, Soli, church tax, social insurance). An estimate, not tax advice.</p>
+        <div class="grid">
+          <label class="field"><span>Tax year</span><select name="tax_year"><option>2026</option><option>2025</option></select></label>
+          <label class="field"><span>Steuerklasse</span><select name="steuerklasse"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+          <label class="field"><span>Bundesland</span><select name="bundesland" id="bl-select"></select></label>
+          <label class="field"><span>Age</span><input name="age" type="number" min="15" max="80"></label>
+          <label class="field"><span>Children</span><input name="children" type="number" min="0" max="10"></label>
+          <label class="field"><span>Health insurance</span><select name="kv_type"><option value="gkv">Statutory (GKV)</option><option value="pkv">Private (PKV)</option></select></label>
+          <label class="field"><span>GKV Zusatzbeitrag (%)</span><input name="kv_zusatz" type="number" step="0.01" min="0" max="10"></label>
+          <label class="field"><span>PKV premium (€/month)</span><input name="pkv_premium" type="number" step="1" min="0"></label>
+          <fieldset class="field checks wide"><legend>Options</legend>
+            <label><input type="checkbox" name="church"> Church tax</label>
+            <label><input type="checkbox" name="rv_insured"> Pension insurance</label>
+            <label><input type="checkbox" name="av_insured"> Unemployment insurance</label>
+          </fieldset>
+        </div>
+        <div class="calc">
+          <label class="field"><span>Try a gross salary (€/yr)</span><input id="calc-gross" type="number" min="0" step="1000" value="60000"></label>
+          <dl class="kv" id="calc-out"></dl>
+        </div>
+        <div class="row"><button class="btn btn-primary" type="submit">Save and recalculate all jobs</button></div>
+      </form>
+
+      <form class="card" id="password-form">
+        <h3>Password</h3>
+        <input type="text" name="username" autocomplete="username" value="owner" hidden>
+        <label class="field"><span>Current password</span><input name="current" type="password" autocomplete="current-password" required></label>
+        <label class="field"><span>New password (min. 12 characters)</span><input name="next" type="password" autocomplete="new-password" minlength="12" required></label>
+        <p class="muted small">Changing the password signs out every other session.</p>
+        <div class="row"><button class="btn" type="submit">Change password</button><button class="btn" type="button" id="logout-btn">Sign out</button></div>
+      </form>
+
+      <div class="card">
+        <h3>Crawler worker</h3>
+        <dl class="kv" id="worker-info"></dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog class="drawer" id="drawer">
+  <form method="dialog" class="drawer-head"><h2 id="d-title"></h2><button class="icon-btn" value="close" aria-label="Close">✕</button></form>
+  <div class="drawer-body" id="d-body"></div>
+</dialog>
+</body>
+</html>
