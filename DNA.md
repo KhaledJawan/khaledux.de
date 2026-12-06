@@ -81,7 +81,7 @@ Private repositories are **never** linked or named. Only `words-map` is public.
 4. Anything unverified gets `review: true` in content and an entry in `CONTENT_REVIEW.md`.
 5. Testimonials stay hidden (`verified: false`) until Khaled confirms them.
 6. No skill percentages or self-rated levels.
-7. Only software development, computer science and UX/UI experience appears on the site, in the CVs and in the chat. No service, hospitality or restaurant jobs.
+7. Only software development, computer science and UX/UI experience appears on the site, in the CVs and in the chat. No service, hospitality or restaurant jobs — with one named exception: Khaled's own authoritative CV (confirmed Dec 2026) lists part-time event planning at Hotel Nells Park directly in the experience timeline, so it is kept, exactly as there, everywhere else too.
 8. Menux was renamed to Mizzz. Always use "Mizzz"; Menux no longer exists.
 9. No salary expectations, date of birth or other unnecessary personal data on the site or in the CVs. Phone number: in the CVs only (Khaled confirmed, Dec 2026), not on the public website pages (lower exposure risk — a CV is handed to a chosen employer, a web page is scraped).
 

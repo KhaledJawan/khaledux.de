@@ -4,7 +4,7 @@
 Won the national round of the International Collegiate Programming Contest (ICPC) in Afghanistan.
 
 ## ICPC World Finals Moscow 2021 – Team Coach
-Coached the first Afghan university team at the ICPC World Finals in Moscow (October 2021): training, strategy and contest preparation.
+Trained and prepared the first Afghan university team to reach the finals.
 
 ## Founder of Avitech
 Founded Avitech, a technology and software development initiative.

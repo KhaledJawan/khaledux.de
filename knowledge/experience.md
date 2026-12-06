@@ -2,26 +2,32 @@
 # Professional experience (reverse chronological)
 ## Self-employed Software & AI Engineer – Own products & B2B projects (04/2023 – present)
 Location: Trier, Germany. Self-employed: concept, development and operation of my own products and B2B projects – from product idea through architecture and data model to deployment and iteration.
-- KIS: AI-assisted hotel revenue intelligence platform (Next.js, FastAPI, PostgreSQL, Celery/Redis) with an AI copilot built on a tool registry, approval workflows and a pricing safety engine.
-- Mizzz: restaurant ecosystem on one shared Supabase backend – web apps, four native Android apps including Wear OS, an offline local server (Rust/Tauri) and a live MCP server with its own OAuth 2.1 server for ChatGPT and Claude.
-- Miz AI: AI-first food assistant (Flutter, Gemini tool calling, menu-photo OCR) connected to the Mizzz catalog.
-- Teksi1: native Android driver app (Kotlin, Jetpack Compose, Supabase) with live location, fare negotiation and a rental dashboard.
-- Live platforms such as Farsi Familie, iName, OMA and ATAN PRO (Next.js/Supabase, Cloudflare Workers) with row-level security, PostGIS, versioned APIs and tested tenant isolation.
+- Full technical ownership from architecture to operations: data model, backend, frontend, Android, deployment.
+- Mizzz (since Dec 2024) — five-app restaurant ecosystem: Next.js platform, four Android apps (Kotlin, Jetpack Compose, Wear OS), a local offline-capable server, and an MCP server that lets ChatGPT and Claude reach operational data under row-level-security permissions. In production in two restaurants, ~35 users; live on the App Store and Google Play.
+- KIS (since Sep 2026) — revenue-intelligence platform for Hotel Karlsmühle near Trier: Python/FastAPI, PostgreSQL/PostGIS, SQLAlchemy, Celery/Redis. Continuous competitor rate monitoring and an AI copilot with an approval workflow: the model proposes pricing decisions and is never permitted to execute them.
+- Teksi1 (pilot) — mobility platform: passenger and driver apps (Kotlin, Jetpack Compose, Hilt), Google Maps, Supabase, admin dashboard; trilingual.
+- LLMs in production: RAG, tool calling, AI agents, Model Context Protocol; prompt-injection hardening, evaluation and monitoring of answer quality.
 
-## Volunteer – Technisches Hilfswerk (THW, German Federal Agency for Technical Relief) (2026 – present)
-Location: Trier. Voluntary engagement in civil protection.
+## Event Planning (part-time) – Hotel Nells Park (03/2026 – present)
+Location: Trier, Germany. Planning and coordination of conferences, corporate events and weddings; part-time alongside my self-employed engineering work.
 
-## Federal Volunteer Service (Bundesfreiwilligendienst) – Technisches Hilfswerk (THW) (12/2024 – 11/2025)
-Location: Trier. One-year federal volunteer service with THW.
+## Federal Voluntary Service, Civil Protection – German Federal Agency for Technical Relief (THW) (12/2024 – 11/2025)
+Location: Trier, Germany. One year of national service in civil protection: deployments, technical training, team operations – continued as a volunteer since 2026. Started building Mizzz in the same month, in parallel.
+- One year of national service in civil protection: deployments, technical training, team operations.
+- Started building Mizzz in the same month, in parallel.
 
 ## Senior Software Developer & Team Lead – Microcis (12/2020 – 03/2023)
-Location: Kabul, Afghanistan (remote from 2021). Products: Maktab (education platform) and Anar Store (e-commerce). Senior developer and technical lead of the development team: implementation, code review, task allocation, and sign-off with the product side.
+Location: Kabul, Afghanistan (remote from 2021). Products: Maktab (education platform) and Anar Store (e-commerce). Senior developer and technical lead of the development team: implementation, code review, task allocation within the team, and requirements alignment with the product side.
+- Senior developer and technical lead of the development team for two products: Maktab (e-learning platform) and Anar Store (e-commerce).
+- Implementation, code review, task allocation within the team, and requirements alignment with the product side.
 
 ## Android Developer, later UI/UX Designer – Moore Afghanistan (06/2018 – 12/2020)
-Location: Kabul, Afghanistan. Products: Buber Taxi (mobility), Hesab Payment App (fintech) and One.af (marketplace), including security-critical payment flows. First year as an Android developer, then fully in UI/UX design: flows, wireframes and high-fidelity UI in close collaboration with engineering.
+Location: Kabul, Afghanistan. Products: Buber Taxi (mobility), Hesab Payment App (fintech) and One.af (marketplace), including security-critical payment flows. First year as an Android developer, then fully in UI/UX design: flows, wireframes and high-fidelity UI, working directly with the development teams.
+- First year as an Android developer, then fully in UI/UX design; interface work had been a growing part of the role before that.
+- Mobile and web interfaces for Buber Taxi (mobility), Hesab Payment App (fintech) and One.af (marketplace), including security-critical payment flows — flows, wireframes and high-fidelity UI, working directly with the development teams.
 
 ## Web Developer (working student) – Avicenna University (06/2016 – 05/2018)
-Location: Kabul, Afghanistan. WordPress and system administration, alongside my degree.
+Location: Kabul, Afghanistan. Maintained and extended the university website (WordPress) and handled system administration, alongside my Computer Science degree.
 
 ## Graphic & UI Designer – BlueSonic (07/2015 – 05/2016)
 Location: Kabul, Afghanistan. Marketing and branding material for print and digital.

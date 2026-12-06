@@ -18,6 +18,7 @@ export const person = {
   email: "kd.mohebi@gmail.com",
   // CV only (not published on the public website — see DNA.md §5.9).
   phone: "+49 162 7934711",
+  drivingLicence: { de: "Führerschein (Klasse B)", en: "Driving licence (category B)" },
   links: {
     github: "https://github.com/KhaledJawan",
     linkedin: "https://www.linkedin.com/in/khaled-jawan/",
@@ -119,43 +120,53 @@ export const experience = [
     },
     bullets: {
       de: [
-        "KIS: KI-gestützte Revenue-Intelligence-Plattform für Hotels (Next.js, FastAPI, PostgreSQL, Celery/Redis) mit KI-Copilot über ein Tool-Registry, Freigabe-Workflows und Pricing-Safety-Engine.",
-        "Mizzz: Restaurant-Ökosystem auf einem gemeinsamen Supabase-Backend – Web-Apps, vier native Android-Apps inkl. Wear OS, lokaler Offline-Server (Rust/Tauri) und ein live geschalteter MCP-Server mit eigenem OAuth-2.1-Server für ChatGPT und Claude.",
-        "Miz AI: KI-first Food-Assistent (Flutter, Gemini Tool Calling, Bild-OCR von Speisekarten) mit Anbindung an den Mizzz-Katalog.",
-        "Teksi1: native Android-Fahrer-App (Kotlin, Jetpack Compose, Supabase) mit Live-Standort, Fahrpreisverhandlung und Vermietungs-Dashboard.",
-        "Live-Plattformen wie Farsi Familie, iName, OMA und ATAN PRO (Next.js/Supabase, Cloudflare Workers) mit Row-Level-Security, PostGIS, versionierten APIs und getesteter Mandantenisolation.",
+        "Volle technische Verantwortung von der Architektur bis zum Betrieb: Datenmodell, Backend, Frontend, Android, Deployment.",
+        "Mizzz (seit Dez. 2024) — Restaurant-Ökosystem aus fünf Anwendungen: Next.js-Plattform, vier Android-Apps (Kotlin, Jetpack Compose, Wear OS), ein lokaler, offline-fähiger Server und ein MCP-Server, über den ChatGPT und Claude unter Row-Level-Security-Rechten auf Betriebsdaten zugreifen. In Produktion in zwei Restaurants, rund 35 Nutzer:innen; live im App Store und bei Google Play.",
+        "KIS (seit Sept. 2026) — Revenue-Intelligence-Plattform für das Hotel Karlsmühle bei Trier: Python/FastAPI, PostgreSQL/PostGIS, SQLAlchemy, Celery/Redis. Laufende Beobachtung der Wettbewerbspreise und ein KI-Copilot mit Freigabe-Workflow: Das Modell schlägt Preisentscheidungen vor, darf sie aber nie selbst ausführen.",
+        "Teksi1 (Pilotbetrieb) — Mobilitätsplattform: Fahrgast- und Fahrer-Apps (Kotlin, Jetpack Compose, Hilt), Google Maps, Supabase, Admin-Dashboard; dreisprachig.",
+        "LLMs im produktiven Einsatz: RAG, Tool Calling, KI-Agenten, Model Context Protocol; Absicherung gegen Prompt Injection, Evaluation und Monitoring der Antwortqualität.",
       ],
       en: [
-        "KIS: AI-assisted hotel revenue intelligence platform (Next.js, FastAPI, PostgreSQL, Celery/Redis) with an AI copilot built on a tool registry, approval workflows and a pricing safety engine.",
-        "Mizzz: restaurant ecosystem on one shared Supabase backend – web apps, four native Android apps including Wear OS, an offline local server (Rust/Tauri) and a live MCP server with its own OAuth 2.1 server for ChatGPT and Claude.",
-        "Miz AI: AI-first food assistant (Flutter, Gemini tool calling, menu-photo OCR) connected to the Mizzz catalog.",
-        "Teksi1: native Android driver app (Kotlin, Jetpack Compose, Supabase) with live location, fare negotiation and a rental dashboard.",
-        "Live platforms such as Farsi Familie, iName, OMA and ATAN PRO (Next.js/Supabase, Cloudflare Workers) with row-level security, PostGIS, versioned APIs and tested tenant isolation.",
+        "Full technical ownership from architecture to operations: data model, backend, frontend, Android, deployment.",
+        "Mizzz (since Dec 2024) — five-app restaurant ecosystem: Next.js platform, four Android apps (Kotlin, Jetpack Compose, Wear OS), a local offline-capable server, and an MCP server that lets ChatGPT and Claude reach operational data under row-level-security permissions. In production in two restaurants, ~35 users; live on the App Store and Google Play.",
+        "KIS (since Sep 2026) — revenue-intelligence platform for Hotel Karlsmühle near Trier: Python/FastAPI, PostgreSQL/PostGIS, SQLAlchemy, Celery/Redis. Continuous competitor rate monitoring and an AI copilot with an approval workflow: the model proposes pricing decisions and is never permitted to execute them.",
+        "Teksi1 (pilot) — mobility platform: passenger and driver apps (Kotlin, Jetpack Compose, Hilt), Google Maps, Supabase, admin dashboard; trilingual.",
+        "LLMs in production: RAG, tool calling, AI agents, Model Context Protocol; prompt-injection hardening, evaluation and monitoring of answer quality.",
       ],
     },
     cv: true,
   },
   {
-    id: "thw-volunteer",
-    title: { de: "Ehrenamtliches Engagement", en: "Volunteer" },
-    org: { de: "Technisches Hilfswerk (THW)", en: "Technisches Hilfswerk (THW, German Federal Agency for Technical Relief)" },
-    place: { de: "Trier", en: "Trier" },
-    start: "2026-01", startLabel: { de: "2026", en: "2026" }, end: null, review: true,
+    id: "event-planning",
+    title: { de: "Eventplanung (Teilzeit)", en: "Event Planning (part-time)" },
+    org: { de: "Hotel Nells Park", en: "Hotel Nells Park" },
+    place: { de: "Trier, Deutschland", en: "Trier, Germany" },
+    start: "2026-03", end: null,
     summary: {
-      de: "Ehrenamtliche Mitarbeit im Bevölkerungsschutz.",
-      en: "Voluntary engagement in civil protection.",
+      de: "Planung und Koordination von Konferenzen, Firmenevents und Hochzeiten; in Teilzeit neben meiner selbstständigen Entwicklungstätigkeit.",
+      en: "Planning and coordination of conferences, corporate events and weddings; part-time alongside my self-employed engineering work.",
     },
     cv: true, compact: true,
   },
   {
-    id: "thw-bfd",
-    title: { de: "Bundesfreiwilligendienst", en: "Federal Volunteer Service (Bundesfreiwilligendienst)" },
-    org: { de: "Technisches Hilfswerk (THW)", en: "Technisches Hilfswerk (THW)" },
-    place: { de: "Trier", en: "Trier" },
+    id: "thw",
+    title: { de: "Bundesfreiwilligendienst, Bevölkerungsschutz", en: "Federal Voluntary Service, Civil Protection" },
+    org: { de: "Technisches Hilfswerk (THW)", en: "German Federal Agency for Technical Relief (THW)" },
+    place: { de: "Trier", en: "Trier, Germany" },
     start: "2024-12", end: "2025-11",
     summary: {
-      de: "Einjähriger Bundesfreiwilligendienst beim THW.",
-      en: "One-year federal volunteer service with THW.",
+      de: "Einjähriger Bundesfreiwilligendienst im Bevölkerungsschutz: Einsätze, technische Ausbildung, Teamarbeit – seit 2026 ehrenamtlich fortgesetzt. Im selben Monat parallel mit der Entwicklung von Mizzz begonnen.",
+      en: "One year of national service in civil protection: deployments, technical training, team operations – continued as a volunteer since 2026. Started building Mizzz in the same month, in parallel.",
+    },
+    bullets: {
+      de: [
+        "Einjähriger Bundesfreiwilligendienst im Bevölkerungsschutz: Einsätze, technische Ausbildung, Teamarbeit.",
+        "Im selben Monat parallel mit der Entwicklung von Mizzz begonnen.",
+      ],
+      en: [
+        "One year of national service in civil protection: deployments, technical training, team operations.",
+        "Started building Mizzz in the same month, in parallel.",
+      ],
     },
     cv: true, compact: true,
   },
@@ -166,8 +177,18 @@ export const experience = [
     place: { de: "Kabul, Afghanistan (ab 2021 remote)", en: "Kabul, Afghanistan (remote from 2021)" },
     start: "2020-12", end: "2023-03",
     summary: {
-      de: "Produkte: Maktab (Lernplattform) und Anar Store (E-Commerce). Senior Developer und technische Leitung des Entwicklungsteams: Implementierung, Code-Reviews, Aufgabenverteilung und Abstimmung mit der Produktseite.",
-      en: "Products: Maktab (education platform) and Anar Store (e-commerce). Senior developer and technical lead of the development team: implementation, code review, task allocation, and sign-off with the product side.",
+      de: "Produkte: Maktab (Lernplattform) und Anar Store (E-Commerce). Senior Developer und technische Leitung des Entwicklungsteams: Implementierung, Code-Reviews, Aufgabenverteilung im Team und Abstimmung der Anforderungen mit der Produktseite.",
+      en: "Products: Maktab (education platform) and Anar Store (e-commerce). Senior developer and technical lead of the development team: implementation, code review, task allocation within the team, and requirements alignment with the product side.",
+    },
+    bullets: {
+      de: [
+        "Senior Developer und technische Leitung des Entwicklungsteams für zwei Produkte: Maktab (Lernplattform) und Anar Store (E-Commerce).",
+        "Implementierung, Code-Reviews, Aufgabenverteilung im Team und Abstimmung der Anforderungen mit der Produktseite.",
+      ],
+      en: [
+        "Senior developer and technical lead of the development team for two products: Maktab (e-learning platform) and Anar Store (e-commerce).",
+        "Implementation, code review, task allocation within the team, and requirements alignment with the product side.",
+      ],
     },
     cv: true,
   },
@@ -178,8 +199,18 @@ export const experience = [
     place: { de: "Kabul, Afghanistan", en: "Kabul, Afghanistan" },
     start: "2018-06", end: "2020-12",
     summary: {
-      de: "Produkte: Buber Taxi (Mobilität), Hesab Payment App (Fintech) und One.af (Marktplatz), inklusive sicherheitskritischer Zahlungsabläufe. Erstes Jahr als Android-Entwickler, danach vollständig im UX/UI-Design: Flows, Wireframes und High-Fidelity-UI in enger Abstimmung mit dem Entwicklungsteam.",
-      en: "Products: Buber Taxi (mobility), Hesab Payment App (fintech) and One.af (marketplace), including security-critical payment flows. First year as an Android developer, then fully in UI/UX design: flows, wireframes and high-fidelity UI in close collaboration with engineering.",
+      de: "Produkte: Buber Taxi (Mobilität), Hesab Payment App (Fintech) und One.af (Marktplatz), inklusive sicherheitskritischer Zahlungsabläufe. Erstes Jahr als Android-Entwickler, danach vollständig im UX/UI-Design: Flows, Wireframes und High-Fidelity-UI in direkter Zusammenarbeit mit den Entwicklungsteams.",
+      en: "Products: Buber Taxi (mobility), Hesab Payment App (fintech) and One.af (marketplace), including security-critical payment flows. First year as an Android developer, then fully in UI/UX design: flows, wireframes and high-fidelity UI, working directly with the development teams.",
+    },
+    bullets: {
+      de: [
+        "Erstes Jahr als Android-Entwickler, danach vollständig im UI/UX-Design; Interface-Arbeit war bereits zuvor ein wachsender Teil der Rolle.",
+        "Mobile und Web-Interfaces für Buber Taxi (Mobilität), Hesab Payment App (Fintech) und One.af (Marktplatz), inklusive sicherheitskritischer Zahlungsabläufe — Flows, Wireframes und High-Fidelity-UI in direkter Zusammenarbeit mit den Entwicklungsteams.",
+      ],
+      en: [
+        "First year as an Android developer, then fully in UI/UX design; interface work had been a growing part of the role before that.",
+        "Mobile and web interfaces for Buber Taxi (mobility), Hesab Payment App (fintech) and One.af (marketplace), including security-critical payment flows — flows, wireframes and high-fidelity UI, working directly with the development teams.",
+      ],
     },
     cv: true,
   },
@@ -190,10 +221,10 @@ export const experience = [
     place: { de: "Kabul, Afghanistan", en: "Kabul, Afghanistan" },
     start: "2016-06", end: "2018-05",
     summary: {
-      de: "WordPress und Systemadministration, neben dem Studium.",
-      en: "WordPress and system administration, alongside my degree.",
+      de: "Pflege und Ausbau der Universitäts-Website (WordPress) sowie Systemadministration, neben dem Informatikstudium.",
+      en: "Maintained and extended the university website (WordPress) and handled system administration, alongside my Computer Science degree.",
     },
-    cv: false,
+    cv: true,
   },
   {
     id: "bluesonic",
@@ -205,7 +236,7 @@ export const experience = [
       de: "Marketing- und Branding-Materialien für Print und Digital.",
       en: "Marketing and branding material for print and digital.",
     },
-    cv: false,
+    cv: true,
   },
 ];
 
@@ -216,8 +247,8 @@ export const education = [
     org: { de: "ERA", en: "ERA" },
     start: "2026-01", startLabel: { de: "2026", en: "2026" }, end: null, endLabel: { de: "2026", en: "2026" }, review: true,
     summary: {
-      de: "Schwerpunkte: LLM-Anwendungen, Prompt Engineering, RAG, KI-Agenten und Tool Calling, Model Context Protocol (MCP), LangChain und KI-Workflow-Automatisierung.",
-      en: "Focus: LLM applications, prompt engineering, RAG, AI agents and tool calling, Model Context Protocol (MCP), LangChain and AI workflow automation.",
+      de: "Schwerpunkte: LLM-Anwendungen, RAG, KI-Agenten und Tool Calling, Model Context Protocol, LangChain, Workflow-Automatisierung.",
+      en: "Focus: LLM applications, RAG, AI agents and tool calling, Model Context Protocol, LangChain, workflow automation.",
     },
   },
   {
@@ -226,8 +257,8 @@ export const education = [
     org: { de: "Mediadesign Hochschule (mdh), Düsseldorf", en: "Mediadesign University of Applied Sciences (mdh), Düsseldorf" },
     start: "2025-07", end: "2025-12",
     summary: {
-      de: "Analyse, Konzeption, Wireframing, Prototyping, visuelles Design, HTML/CSS und Usability-Tests.",
-      en: "Analysis, concept development, wireframing, prototyping, visual design, HTML/CSS and usability testing.",
+      de: "Konzeption, Wireframing, Prototyping, HTML/CSS, Usability-Tests. Zertifikate 2025: Google Foundations of UX Design, Meta Front-End Development.",
+      en: "Concept, wireframing, prototyping, HTML/CSS, usability testing. Certificates 2025: Google Foundations of UX Design, Meta Front-End Development.",
     },
   },
   {
@@ -272,15 +303,16 @@ export const achievements = [
       de: "Sieg beim nationalen Wettbewerb des International Collegiate Programming Contest (ICPC) in Afghanistan.",
       en: "Won the national round of the International Collegiate Programming Contest (ICPC) in Afghanistan.",
     },
-    review: true,
+    review: true, cv: true,
   },
   {
     id: "icpc-wf",
     title: { de: "ICPC World Finals Moskau 2021 – Team-Coach", en: "ICPC World Finals Moscow 2021 – Team Coach" },
     text: {
-      de: "Coach des ersten afghanischen Universitätsteams bei den ICPC World Finals in Moskau (Oktober 2021): Training, Strategie und Wettbewerbsvorbereitung.",
-      en: "Coached the first Afghan university team at the ICPC World Finals in Moscow (October 2021): training, strategy and contest preparation.",
+      de: "Training und Vorbereitung des ersten afghanischen Universitätsteams, das die Finals erreichte.",
+      en: "Trained and prepared the first Afghan university team to reach the finals.",
     },
+    cv: true,
   },
   {
     id: "avitech",
@@ -289,7 +321,7 @@ export const achievements = [
       de: "Gründung von Avitech, einer Initiative für Technologie und Softwareentwicklung.",
       en: "Founded Avitech, a technology and software development initiative.",
     },
-    review: true,
+    review: true, cv: true,
   },
   {
     id: "ar-research",

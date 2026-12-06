@@ -27,74 +27,42 @@ const exp = (id) => P.experience.find((e) => e.id === id);
 const edu = (id) => P.education.find((e) => e.id === id);
 
 // ---------------------------------------------------------------- CV text (facts only)
+// Experience and education bullets are pulled directly from src/content/profile.mjs
+// (see expOrder/eduOrder in cvHtml) so the CV never drifts from the website/chat content.
+// Only CV-specific labels and the profile summary live here.
+const EXP_ORDER = ["independent", "event-planning", "thw", "microcis", "moore", "avicenna-webdev", "bluesonic"];
+const EDU_ORDER = ["era", "mdh", "german", "bsc"];
+
 const C = {
   en: {
     title: "AI & Full-Stack Software Engineer",
     location: "Trier, Germany",
-    h: { profile: "Profile", skills: "Core Skills", experience: "Professional Experience", education: "Education", certs: "Certificates", cp: "Competitive Programming", volunteer: "Volunteering", languages: "Languages", strengths: "Strengths", products: "Selected Products", furtherEdu: "Continuing Education" },
-    profile: "Software engineer with a Computer Science degree and a product design background, building complete digital products – from data model and backend to web and Android apps and the AI layer on top. Experienced with LLM integration, AI agents and tool calling, RAG and MCP, Python/FastAPI, Next.js/TypeScript, Kotlin/Jetpack Compose and Supabase/PostgreSQL. Self-employed since 2023, open to permanent roles in Germany. German C1.",
+    h: { profile: "Profile", skills: "Technical Skills", experience: "Experience", education: "Education & Training", awards: "Awards & Community", languages: "Languages & Additional" },
+    profile: "AI and full-stack software engineer with a B.Sc. in Computer Science: roughly seven years in software engineering — starting as an Android developer, most recently almost four years self-employed with an AI focus, and before that over two years as a senior developer and team lead. Plus over two years of UX/UI design in product teams. I build products end to end: data model, backend, web and Android clients, and the AI layer on top — among them a five-app restaurant ecosystem with its own MCP server, in production in two restaurants, and a revenue-intelligence platform for Hotel Karlsmühle near Trier. Focus: LLM integration, RAG, AI agents and backend architecture. 1st place in Afghanistan's national ICPC contest. German C1, English fluent, Dari native; open to relocation within Germany.",
     skills: [
-      ["AI", "LLM integration (OpenAI, Anthropic, Gemini), AI agents & tool calling, RAG, MCP, structured outputs, AI workflow automation"],
-      ["Backend", "Python, FastAPI, Node.js, REST APIs, authentication & authorisation, Celery/Redis"],
-      ["Frontend", "React, Next.js, TypeScript, JavaScript, Tailwind CSS, HTML/CSS, responsive web apps"],
-      ["Mobile", "Kotlin, Jetpack Compose, Wear OS, Java, Flutter/Dart, Compose Multiplatform"],
-      ["Data & Infra", "PostgreSQL, PostGIS, Supabase, SQLite, Redis, Docker, CI/CD, Vercel, Cloudflare"],
-      ["Design", "UX/UI, Figma, Adobe Creative Suite, design systems, prototyping, UX research"],
+      ["Artificial Intelligence", "LLM integration (OpenAI, Anthropic, Gemini), RAG, AI agents, tool calling, Model Context Protocol (MCP), LangChain, evaluation and monitoring"],
+      ["Backend", "Python, FastAPI, Node.js, REST APIs, authentication and authorization"],
+      ["Frontend", "TypeScript, React, Next.js, JavaScript, HTML, CSS, Tailwind CSS"],
+      ["Mobile", "Kotlin, Jetpack Compose, Wear OS, Compose Multiplatform, Java, Flutter/Dart"],
+      ["Databases", "PostgreSQL, PostGIS, pgvector, Supabase, Redis, MySQL, SQLite"],
+      ["Infrastructure", "Docker, CI/CD, Linux servers, Vercel, Cloudflare Workers/D1, Firebase"],
+      ["Product design", "UX/UI design, Figma, design systems, prototyping, UX research"],
     ],
-    independent: [
-      "Design, build and run SaaS, AI and mobile products end to end – product idea, architecture, data model, backend, web and Android apps, deployment.",
-      "Integrate LLMs into real workflows: tool calling with strict schemas, grounding validation, human approval steps and MCP access to business data.",
-      "Write a project DNA before development to keep vision, architecture, design and implementation consistent.",
-    ],
-    productsList: [
-      ["Mizzz — restaurant ecosystem of five applications", "Next.js platform, four Android apps (Kotlin, Jetpack Compose, Wear OS), a local offline server, and an MCP server that lets ChatGPT and Claude reach operational data under row-level-security permissions. Since December 2024. In production in two restaurants, around 35 users. Live on the Apple App Store and Google Play."],
-      ["KIS — revenue-intelligence platform, Hotel Karlsmühle (near Trier)", "Python/FastAPI, PostgreSQL/PostGIS, SQLAlchemy, Celery/Redis. Continuous competitor rate monitoring and an AI copilot with an approval workflow: the model proposes pricing decisions and is never permitted to execute them. Since September 2026."],
-      ["Teksi1 — mobility platform", "Passenger and driver apps (Kotlin, Jetpack Compose, Hilt), Google Maps, Supabase, admin dashboard, trilingual. Currently in pilot."],
-      ["Farsi Familie, iName, OMA, ATAN PRO — live platforms", "Next.js, Supabase/PostGIS and Cloudflare Workers with row-level security, versioned APIs and tested tenant isolation."],
-    ],
-    microcis: ["Senior developer and technical lead of the development team.", "Implementation, code review and task allocation; sign-off with the product side.", "Remote from 2021."],
-    moore: ["First year as an Android developer (Kotlin/Java), then fully in UI/UX design.", "Mobile and web interfaces for mobility, fintech and marketplace products, including security-critical payment flows."],
-    productsLabel: "Products",
-    microcisProducts: "Maktab (education platform) & Anar Store (e-commerce)",
-    mooreProducts: "Buber Taxi, Hesab Payment App, One.af",
-    bsc: "Algorithms, data structures, software design and development. Thesis: Augmented Reality in Education.",
-    cp: ["1st place – national ICPC programming contest, Afghanistan", "ICPC World Finals Moscow 2021 – Team Coach"],
-    volunteer: "Technisches Hilfswerk (THW), Trier – Federal Volunteer Service Dec 2024 – Nov 2025, volunteer since 2026",
-    languages: [["German", "C1"], ["English", "Fluent"], ["Dari / Persian", "Native"]],
   },
   de: {
     title: "AI & Full-Stack Software Engineer",
     location: "Trier, Deutschland",
-    h: { profile: "Profil", skills: "Kernkompetenzen", experience: "Berufserfahrung", education: "Ausbildung", certs: "Zertifikate", cp: "Programmierwettbewerbe", volunteer: "Ehrenamt", languages: "Sprachen", strengths: "Stärken", products: "Ausgewählte Produkte", furtherEdu: "Weiterbildung" },
-    profile: "Software Engineer mit Informatikstudium und Hintergrund im Produktdesign. Ich entwickle digitale Produkte vollständig – vom Datenmodell über Backend, Web- und Android-Apps bis zur KI-Schicht. Erfahrung mit LLM-Integration, KI-Agenten und Tool Calling, RAG und MCP, Python/FastAPI, Next.js/TypeScript, Kotlin/Jetpack Compose und Supabase/PostgreSQL. Selbstständig seit 2023, offen für eine Festanstellung in Deutschland. Deutsch C1.",
+    h: { profile: "Profil", skills: "Technische Fähigkeiten", experience: "Berufserfahrung", education: "Ausbildung & Weiterbildung", awards: "Erfolge & Engagement", languages: "Sprachen & Weiteres" },
+    profile: "KI- und Full-Stack-Software-Engineer mit B.Sc. in Informatik: rund sieben Jahre Erfahrung in der Softwareentwicklung — beginnend als Android-Entwickler, zuletzt fast vier Jahre selbstständig mit Fokus auf KI, davor über zwei Jahre als Senior Developer und Teamleiter. Dazu über zwei Jahre UX/UI-Design in Produktteams. Ich entwickle Produkte vollständig: Datenmodell, Backend, Web- und Android-Clients sowie die KI-Schicht darüber — darunter ein Restaurant-Ökosystem aus fünf Anwendungen mit eigenem MCP-Server, in Produktion in zwei Restaurants, und eine Revenue-Intelligence-Plattform für das Hotel Karlsmühle bei Trier. Schwerpunkt: LLM-Integration, RAG, KI-Agenten und Backend-Architektur. 1. Platz beim nationalen ICPC-Wettbewerb Afghanistans. Deutsch C1, Englisch fließend, Dari Muttersprache; offen für einen Umzug innerhalb Deutschlands.",
     skills: [
-      ["KI", "LLM-Integration (OpenAI, Anthropic, Gemini), KI-Agenten & Tool Calling, RAG, MCP, Structured Outputs, KI-Workflow-Automatisierung"],
-      ["Backend", "Python, FastAPI, Node.js, REST-APIs, Authentifizierung & Autorisierung, Celery/Redis"],
-      ["Frontend", "React, Next.js, TypeScript, JavaScript, Tailwind CSS, HTML/CSS, responsive Web-Apps"],
-      ["Mobile", "Kotlin, Jetpack Compose, Wear OS, Java, Flutter/Dart, Compose Multiplatform"],
-      ["Daten & Infra", "PostgreSQL, PostGIS, Supabase, SQLite, Redis, Docker, CI/CD, Vercel, Cloudflare"],
-      ["Design", "UX/UI, Figma, Adobe Creative Suite, Designsysteme, Prototyping, UX-Research"],
+      ["Künstliche Intelligenz", "LLM-Integration (OpenAI, Anthropic, Gemini), RAG, KI-Agenten, Tool Calling, Model Context Protocol (MCP), LangChain, Evaluation und Monitoring"],
+      ["Backend", "Python, FastAPI, Node.js, REST-APIs, Authentifizierung und Autorisierung"],
+      ["Frontend", "TypeScript, React, Next.js, JavaScript, HTML, CSS, Tailwind CSS"],
+      ["Mobile", "Kotlin, Jetpack Compose, Wear OS, Compose Multiplatform, Java, Flutter/Dart"],
+      ["Datenbanken", "PostgreSQL, PostGIS, pgvector, Supabase, Redis, MySQL, SQLite"],
+      ["Infrastruktur", "Docker, CI/CD, Linux-Server, Vercel, Cloudflare Workers/D1, Firebase"],
+      ["Produktdesign", "UX/UI-Design, Figma, Designsysteme, Prototyping, UX-Research"],
     ],
-    independent: [
-      "Konzeption, Entwicklung und Betrieb von SaaS-, KI- und Mobile-Produkten – von Produktidee, Architektur und Datenmodell über Backend, Web- und Android-Apps bis zum Deployment.",
-      "Integration von LLMs in echte Abläufe: Tool Calling mit strikten Schemas, Grounding-Validierung, menschliche Freigaben und MCP-Zugriff auf Geschäftsdaten.",
-      "Vor jeder Entwicklung eine Projekt-DNA, die Vision, Architektur, Design und Umsetzung konsistent hält.",
-    ],
-    productsList: [
-      ["Mizzz — Restaurant-Ökosystem aus fünf Anwendungen", "Next.js-Plattform, vier Android-Apps (Kotlin, Jetpack Compose, Wear OS), ein lokaler Offline-Server und ein MCP-Server, über den ChatGPT und Claude unter Row-Level-Security-Rechten auf Betriebsdaten zugreifen. Seit Dezember 2024. In Produktion in zwei Restaurants, rund 35 Nutzerinnen und Nutzern. Live im Apple App Store und bei Google Play."],
-      ["KIS — Revenue-Intelligence-Plattform, Hotel Karlsmühle (bei Trier)", "Python/FastAPI, PostgreSQL/PostGIS, SQLAlchemy, Celery/Redis. Laufende Beobachtung der Wettbewerbspreise und ein KI-Copilot mit Freigabe-Workflow: Das Modell schlägt Preisentscheidungen vor, darf sie aber nie selbst ausführen. Seit September 2026."],
-      ["Teksi1 — Mobilitätsplattform", "Fahrgast- und Fahrer-Apps (Kotlin, Jetpack Compose, Hilt), Google Maps, Supabase, Admin-Dashboard, dreisprachig. Aktuell im Pilotbetrieb."],
-      ["Farsi Familie, iName, OMA, ATAN PRO — Live-Plattformen", "Next.js, Supabase/PostGIS und Cloudflare Workers mit Row-Level-Security, versionierten APIs und getesteter Mandantenisolation."],
-    ],
-    microcis: ["Senior Developer und technische Leitung des Entwicklungsteams.", "Implementierung, Code-Reviews und Aufgabenverteilung; Abstimmung mit der Produktseite.", "Ab 2021 remote."],
-    moore: ["Erstes Jahr als Android-Entwickler (Kotlin/Java), danach vollständig im UX/UI-Design.", "Mobile und Web-Interfaces für Mobilität, Fintech und Marktplätze, inklusive sicherheitskritischer Zahlungsabläufe."],
-    productsLabel: "Produkte",
-    microcisProducts: "Maktab (Lernplattform) & Anar Store (E-Commerce)",
-    mooreProducts: "Buber Taxi, Hesab Payment App, One.af",
-    bsc: "Algorithmen, Datenstrukturen, Softwaredesign und -entwicklung. Abschlussarbeit: Augmented Reality in der Bildung.",
-    cp: ["1. Platz – nationaler ICPC-Programmierwettbewerb, Afghanistan", "ICPC World Finals Moskau 2021 – Team-Coach"],
-    volunteer: "Technisches Hilfswerk (THW), Trier – Bundesfreiwilligendienst Dez. 2024 – Nov. 2025, seit 2026 ehrenamtlich",
-    languages: [["Deutsch", "C1"], ["Englisch", "Fließend"], ["Dari / Persisch", "Muttersprache"]],
   },
 };
 
@@ -112,8 +80,10 @@ function cvHtml(l) {
   const c = C[l];
   const role = (title, org, place, dates) => `<p class="role"><b>${esc(title)} — ${esc(org)}</b>${place ? `, ${esc(place)}` : ""} · ${esc(dates)}</p>`;
   const ul = (items) => `<ul>${items.map((x) => `<li>${x}</li>`).join("")}</ul>`;
-  const n = exp("independent"), mi = exp("microcis"), mo = exp("moore");
-  const bsc = edu("bsc"), era = edu("era"), mdh = edu("mdh"), ger = edu("german");
+  const expItems = EXP_ORDER.map(exp);
+  const eduItems = EDU_ORDER.map(edu);
+  const awards = P.achievements.filter((a) => a.cv);
+  const eduLabel = (e) => t(e.title, l).replace(/^Continuing Education: /, "Professional training, ").replace(/^Weiterbildung /, "Weiterbildung, ");
   return `<!doctype html><html lang="${l}"><head><meta charset="utf-8">
 <title>${esc(P.person.name)} – ${l === "de" ? "Lebenslauf" : "CV"}</title>
 <meta name="author" content="${esc(P.person.shortName)}">
@@ -140,13 +110,9 @@ p { margin: 0 0 5px; }
 .justify { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 .skills p { margin: 0 0 2px; }
 .role { margin: 6px 0 3px; break-after: avoid; }
-.sub { margin: 7px 0 2px; font-weight: 700; break-after: avoid; }
-.prod { margin: 5px 0 1px; break-after: avoid; }
 ul { margin: 2px 0 6px; padding-left: 26px; }
 li { margin: 0 0 2px; }
 .item { break-inside: avoid; }
-.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
-.muted { color: #333; }
 </style></head><body>
 <header>
   <div><h1>${esc(P.person.name)}</h1><p class="title">${esc(c.title)}</p></div>
@@ -165,31 +131,23 @@ li { margin: 0 0 2px; }
 <section class="skills"><h2>${c.h.skills}</h2><div class="indent">${c.skills.map(([k, v]) => `<p><b>${esc(k)}:</b> ${esc(v)}</p>`).join("")}</div></section>
 
 <section><h2>${c.h.experience}</h2>
-  <div class="item">${role(t(n.title, l), t(n.org, l), "", range(n, l))}${ul(c.independent.map(esc))}</div>
-  <p class="sub">${c.h.products}</p>
-  ${c.productsList.map(([name, text]) => `<div class="item"><p class="prod indent">${esc(name)}</p>${ul([esc(text)])}</div>`).join("")}
-  <div class="item">${role(t(mi.title, l), "Microcis", "Kabul", range(mi, l))}<p class="indent"><b>${c.productsLabel}:</b> ${esc(c.microcisProducts)}</p>${ul(c.microcis.map(esc))}</div>
-  <div class="item">${role(t(mo.title, l), "Moore Afghanistan", "Kabul", range(mo, l))}<p class="indent"><b>${c.productsLabel}:</b> ${esc(c.mooreProducts)}</p>${ul(c.moore.map(esc))}</div>
+  ${expItems.map((e) => {
+    const bullets = t(e.bullets, l);
+    const body = bullets ? ul(bullets.map(esc)) : `<p class="indent">${esc(t(e.summary, l))}</p>`;
+    return `<div class="item">${role(t(e.title, l), t(e.org, l), e.place ? t(e.place, l) : "", range(e, l))}${body}</div>`;
+  }).join("")}
 </section>
 
 <section class="item"><h2>${c.h.education}</h2>
-  <p class="role"><b>${esc(t(bsc.title, l))}</b> – Avicenna University, Kabul · ${esc(range(bsc, l))}</p>
-  <p class="indent">${esc(c.bsc)}</p>
-  <p class="sub">${c.h.furtherEdu}</p>
-  ${ul([era, mdh, ger].map((e) => `${esc(t(e.title, l).replace(/^(Continuing Education: |Weiterbildung )/, ""))} – ${esc(t(e.org, l))} (${esc(range(e, l).replace(/^(\d{4}) – \1$/, "$1"))})`))}
+  ${eduItems.map((e) => `<div class="item"><p class="role"><b>${esc(eduLabel(e))}</b> – ${esc(t(e.org, l))} · ${esc(range(e, l).replace(/^(\d{4}) – \1$/, "$1"))}</p><p class="indent">${esc(t(e.summary, l))}</p></div>`).join("")}
 </section>
 
-<section class="item cols">
-  <div><h2>${c.h.certs}</h2>${ul(P.certifications.map((x) => `<b>${esc(t(x.title, l))}</b>`))}</div>
-  <div><h2>${c.h.cp}</h2>${ul(c.cp.map((x) => `<b>${esc(x)}</b>`))}</div>
-</section>
+<section class="item"><h2>${c.h.awards}</h2>${ul(awards.map((a) => `<b>${esc(t(a.title, l))}</b> — ${esc(t(a.text, l))}`))}</section>
 
-<section class="item"><h2>${c.h.volunteer}</h2><p class="indent">${esc(c.volunteer)}</p></section>
-
-<section class="item cols">
-  <div><h2>${c.h.languages}</h2><div class="indent">${c.languages.map(([k, v]) => `<p><b>${esc(k)}</b> — ${esc(v)}</p>`).join("")}</div></div>
-  <div><h2>${c.h.strengths}</h2>${ul(P.strengths.map((x) => esc(t(x, l))))}</div>
-</section>
+<section class="item"><h2>${c.h.languages}</h2><div class="indent">
+  <p>${P.languages.map((x) => `${esc(t(x.name, l))} — ${esc(t(x.level, l))}`).join(" · ")}</p>
+  <p>${esc(t(P.person.drivingLicence, l))} · ${esc(l === "de" ? "Offen für einen Umzug innerhalb Deutschlands" : "Open to relocation within Germany")}</p>
+</div></section>
 </body></html>`;
 }
 
