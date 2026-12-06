@@ -5,7 +5,7 @@
 - Title: AI & Full-Stack Software Engineer
 - Tagline: "From ideas to intelligent products."
 - Location: Trier, Germany
-- Current status: founder of Nefrin (an AI and software product studio) and, separately, works independently on B2B projects; open to B2B projects and to suitable AI / full-stack engineering roles in Germany.
+- Current status: self-employed Software & AI Engineer since April 2023, working on his own products and B2B projects; open to permanent employment in Germany as an AI or full-stack engineer, and to relocation within Germany.
 - Summary: I build intelligent digital products by combining artificial intelligence, full-stack software engineering, mobile development, and human-centered design. My focus is on creating practical, scalable solutions that solve real-world problems.
 - Languages: German (C1), English (Fluent), Dari / Persian (Native)
 - Target roles: AI Software Engineer, Agentic AI Engineer, Full-Stack Software Engineer, Forward Deployed Engineer, Product Engineer, Mobile Software Engineer
@@ -13,6 +13,6 @@
 ## About (website text)
 I'm a software engineer with a B.Sc. in Computer Science and a background in product design. I like building products end to end: from understanding the problem through the data model and backend to the web or Android app and the AI layer on top.
 
-Since 2022 I have been building software and AI products independently, today also as the founder of Nefrin – more than 15 products from idea to running system: an AI-assisted revenue intelligence platform for hotels, a restaurant ecosystem with five apps and an MCP server for AI assistants, a mobility platform and an open address platform for Kabul, a community platform for Persian speakers in Germany, marketplaces, learning apps and a booking platform.
+Roughly seven years in software engineering: I started as an Android developer, spent over two years as a senior developer and team lead, and have been self-employed with an AI focus since April 2023. Before that, over two years as a UX/UI designer in product teams. Android development has been a continuous line since 2018 – from my first role at Moore Afghanistan through today's work with Kotlin, Jetpack Compose and Wear OS.
 
-My years as a UX/UI designer shape how I engineer: I start with the people who use the product, and I make sure AI features stay transparent, safe and under human control. I live in Trier, speak German at C1 level, founded Nefrin and also work independently on B2B projects – open to projects and collaboration as an AI or full-stack engineer.
+Current work: KIS, an AI-assisted revenue intelligence platform for a hotel near Trier; Mizzz, a restaurant ecosystem of five applications with an MCP server for AI assistants; and Teksi1, a mobility platform with passenger and driver apps, currently in pilot. I live in Trier, speak German at C1 level, and I'm available for permanent employment in Germany as an AI or full-stack engineer – open to relocation.

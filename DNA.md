@@ -13,7 +13,7 @@ Central source of truth for the portfolio of **Ab. Khaled Mohebi**. Read this be
 | Headline | *From ideas to intelligent products.* / *Von der Idee zum intelligenten Produkt.* |
 | Location | Trier, Germany |
 | Target roles | AI Software Engineer · Agentic AI Engineer · Full-Stack Software Engineer · Forward Deployed Engineer · Product Engineer · Mobile Software Engineer |
-| Current status | Founder of **Nefrin** (AI & software product studio); also works independently on B2B projects |
+| Current status | Self-employed Software & AI Engineer since April 2023 (own products & B2B projects); open to permanent employment in Germany, including relocation |
 | Target market | Germany: B2B clients, tech companies and AI-focused startups |
 | Positioning | A multidisciplinary engineer who designs, builds and ships complete intelligent products, combining software engineering, AI and human-centered design. **Not** positioned as a UX/UI designer; design is a strength, not the headline. |
 | Contact | kd.mohebi@gmail.com · linkedin.com/in/khaled-jawan · github.com/KhaledJawan |
@@ -60,7 +60,7 @@ Homepage sections (anchors): `#projects`, `#expertise`, `#about`, `#experience`,
 | Slug | Project | Status | Featured |
 |---|---|---|---|
 | `kis` | KIS: AI Hotel Revenue Intelligence | MVP (live demo/pilot) | 1 |
-| `mizzz` | Mizzz: Restaurant Management Platform | MVP | 2 |
+| `mizzz` | Mizzz: Restaurant Management Platform | Live (production, 2 restaurants, ~35 users) | 2 |
 | `teksi1` | Teksi1: Mobility Platform | MVP | 3 |
 | `open-map-afghanistan` | Open Map Afghanistan | MVP (live test) | – |
 | `wordsmap` | WordsMap | Live (per repo; confirm) | – |
@@ -83,7 +83,7 @@ Private repositories are **never** linked or named. Only `words-map` is public.
 6. No skill percentages or self-rated levels.
 7. Only software development, computer science and UX/UI experience appears on the site, in the CVs and in the chat. No service, hospitality or restaurant jobs.
 8. Menux was renamed to Mizzz. Always use "Mizzz"; Menux no longer exists.
-9. No salary expectations, date of birth, phone number or other unnecessary personal data on the site or in the CVs.
+9. No salary expectations, date of birth or other unnecessary personal data on the site or in the CVs. Phone number: in the CVs only (Khaled confirmed, Dec 2026), not on the public website pages (lower exposure risk — a CV is handed to a chosen employer, a web page is scraped).
 
 ## 6. Design principles
 

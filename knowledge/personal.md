@@ -21,7 +21,7 @@ Khaled is engaged. Nothing about his partner is shared: no name, photos, backgro
 
 ## Goals and values
 - Financial and professional independence.
-- Building his own independent technology company (he founded Nefrin).
+- Building his own independent technology products.
 - Developing products that create real value for people.
 - Continuous learning.
 - Building a stable future for his family.

@@ -65,7 +65,7 @@ const INTENTS = [
   ["projects", /\b(projects?|projekte?n?|portfolio|apps?|products?|produkte?|built|gebaut|entwickelt|works?)\b|پروژه|اپلیکیشن/i],
   ["ai", /\b(ai|ki|llm|agent\w*|agentic|mcp|rag|gpt|chatgpt|claude|gemini|machine learning|künstliche intelligenz|artificial intelligence)\b|هوش مصنوعی/i],
   ["skills", /\b(skills?|stack|tech\w*|kenntnis\w*|fähigkeit\w*|tools?|frameworks?|programming|programmier\w*|kotlin|python|react|features?|funktionen)\b|مهارت|تکنولوژی|برنامه نویسی/i],
-  ["experience", /\b(experience|erfahrung|work(ed)? (at|for|as)|career|karriere|beruf\w*|jobs?|employ\w*|nefrin|company|firma|unternehmen)\b|تجربه|سابقه/i],
+  ["experience", /\b(experience|erfahrung|work(ed)? (at|for|as)|career|karriere|beruf\w*|jobs?|employ\w*|company|firma|unternehmen)\b|تجربه|سابقه/i],
   ["education", /\b(education|stud(y|ied|ium)|studier\w*|degree|universit\w*|bachelor|ausbildung|weiterbildung|certificat\w*|zertifikat\w*|icpc)\b|تحصیل|دانشگاه/i],
   ["languages", /\b(does he speak|spricht er|which languages|welche sprachen|german level|deutschkenntnisse)\b|چه زبان/i],
   ["rates", /\b(rate|price|pricing|cost|kosten|preis\w*|salary|gehalt|available|availability|verfügbar\w*|start date|freelance|hire|hiring|einstellen)\b|قیمت|حقوق/i],
@@ -176,14 +176,14 @@ const ANSWERS = {
   relationship: (l) => l === "de" ? "Noch nicht – er ist verlobt." : "Not yet – he's engaged.",
   origin: (l) => l === "de" ? "Er kommt ursprünglich aus Afghanistan und lebt heute in Deutschland, in Trier." : "He's originally from Afghanistan and now lives in Germany, in Trier.",
   values: (l) => l === "de"
-    ? "Ihm sind Unabhängigkeit, ständiges Lernen und Produkte mit echtem Nutzen wichtig. Er will sein eigenes Tech-Unternehmen aufbauen – Nefrin ist der Anfang – und dabei eine stabile Zukunft für seine Familie schaffen, ohne die Balance zwischen Arbeit und Privatleben zu verlieren."
-    : "He cares about independence, continuous learning and products that bring real value. He wants to build his own tech company – Nefrin is the start – and a stable future for his family, without losing the balance between work and personal life.",
+    ? "Ihm sind Unabhängigkeit, ständiges Lernen und Produkte mit echtem Nutzen wichtig. Er will sein eigenes unabhängiges Tech-Unternehmen aufbauen und dabei eine stabile Zukunft für seine Familie schaffen, ohne die Balance zwischen Arbeit und Privatleben zu verlieren."
+    : "He cares about independence, continuous learning and products that bring real value. He wants to build his own independent tech company and a stable future for his family, without losing the balance between work and personal life.",
   hobbies: (l) => l === "de"
     ? "Technik und KI, modernes Design, Unternehmertum, Autos und Gaming – und er hält sich mit Fitness in Form."
     : "Technology, AI, modern design, entrepreneurship, cars and gaming – and he stays active with fitness.",
   whatdoes: (l) => l === "de"
-    ? "Khaled ist AI- & Full-Stack-Software-Engineer in Trier. Er hat Nefrin gegründet, arbeitet zusätzlich in B2B-Projekten und baut digitale Produkte mit KI – von Web-Plattformen bis zu Android-Apps. Soll ich dir ein paar Projekte zeigen?"
-    : "Khaled is an AI & full-stack software engineer in Trier, Germany. He founded Nefrin, also works on B2B projects, and builds digital products with AI – from web platforms to Android apps. Want to see a few projects?",
+    ? "Khaled ist AI- & Full-Stack-Software-Engineer in Trier. Er arbeitet selbstständig an eigenen Produkten und B2B-Projekten und baut digitale Produkte mit KI – von Web-Plattformen bis zu Android-Apps. Soll ich dir ein paar Projekte zeigen?"
+    : "Khaled is an AI & full-stack software engineer in Trier, Germany. He works independently on his own products and B2B projects, and builds digital products with AI – from web platforms to Android apps. Want to see a few projects?",
   diff: (l) => l === "de"
     ? "Er verbindet drei Dinge, die sonst oft getrennt sind: Softwareentwicklung, Produktdesign und KI. Dadurch baut er Produkte komplett selbst – von der Idee über die Architektur bis zur fertigen App, wie bei KIS oder Mizzz."
     : "He combines three things that are usually separate: software engineering, product design and AI. That lets him build complete products on his own – from idea to architecture to the finished app, like KIS or Mizzz.",
@@ -200,15 +200,15 @@ const ANSWERS = {
     ? "Vor allem Python/FastAPI und Next.js/TypeScript im Web, Kotlin/Jetpack Compose und Flutter für Mobile, Supabase/PostgreSQL als Backend – und LLM-Integration mit Tool Calling, MCP und RAG. Dazu kommt UX/UI-Design."
     : "Mainly Python/FastAPI and Next.js/TypeScript on the web, Kotlin/Jetpack Compose and Flutter for mobile, Supabase/PostgreSQL as backend – plus LLM integration with tool calling, MCP and RAG. He's also a UX/UI designer.",
   experience: (l) => l === "de"
-    ? "Khaled ist Gründer von Nefrin und arbeitet zusätzlich selbstständig in B2B-Projekten; seit 2022 baut er eigene Software- und KI-Produkte. Davor war er mehrere Jahre UI/UX-Designer, zuletzt als Team Lead bei Microcis."
-    : "Khaled is the founder of Nefrin and also works independently on B2B projects; he has been building his own software and AI products since 2022. Before that he spent several years as a UI/UX designer, most recently as team lead at Microcis.",
+    ? "Khaled arbeitet seit April 2023 selbstständig an eigenen Software- und KI-Produkten sowie B2B-Projekten. Davor war er über zwei Jahre Senior Developer und Teamleiter bei Microcis, und begann seine Karriere als Android-Entwickler, bevor er mehrere Jahre als UI/UX-Designer arbeitete."
+    : "Khaled has been self-employed since April 2023, building his own software and AI products and working on B2B projects. Before that he spent over two years as a senior developer and team lead at Microcis, and started his career as an Android developer before spending several years as a UI/UX designer.",
   education: (l) => l === "de"
     ? "Er hat einen B.Sc. in Informatik (Avicenna University, 2016–2020) und hat davor Architektur studiert. 2025 folgte eine UX/UI-Weiterbildung an der mdh, 2026 eine Weiterbildung in Generative & Agentic AI."
     : "He has a B.Sc. in Computer Science (Avicenna University, 2016–2020) and studied architecture before that. In 2025 he did a UX/UI course at mdh, and in 2026 a course in generative & agentic AI.",
   languages: (l) => l === "de" ? "Deutsch (C1), Englisch fließend und Dari/Persisch als Muttersprache." : "German (C1), fluent English and native Dari/Persian.",
   rates: (l) => l === "de"
-    ? `Preise und Verfügbarkeit sind nicht veröffentlicht – das klärt Khaled am besten direkt (${DATA.person.email}). Er ist Gründer von Nefrin, arbeitet zusätzlich in B2B-Projekten und ist offen für Projekte und passende Rollen.`
-    : `Rates and availability aren't published – best to ask Khaled directly (${DATA.person.email}). He is the founder of Nefrin, also works on B2B projects, and is open to projects and suitable roles.`,
+    ? `Preise und Verfügbarkeit sind nicht veröffentlicht – das klärt Khaled am besten direkt (${DATA.person.email}). Er arbeitet selbstständig an eigenen Produkten und B2B-Projekten und ist offen für eine Festanstellung in Deutschland.`
+    : `Rates and availability aren't published – best to ask Khaled directly (${DATA.person.email}). He works independently on his own products and B2B projects, and is open to permanent employment in Germany.`,
   person: (l) => l === "de"
     ? "Khaled ist AI- & Full-Stack-Engineer in Trier. Er ist neugierig, baut lieber, als lange zu reden, und achtet auf Details – von der Architektur bis zur Bedienung."
     : "Khaled is an AI & full-stack engineer based in Trier, Germany. He's curious, prefers building over talking, and cares about details – from architecture to user experience.",

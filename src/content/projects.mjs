@@ -30,8 +30,8 @@ export const projects = [
     image: "/assets/projects/kis-architecture.png",
     imageKind: "diagram",
     summary: {
-      de: "Eine Revenue-Management-Plattform, die Wettbewerbspreise von Hotels beobachtet, Preisverläufe analysiert und Preisentscheidungen mit einem KI-Copilot, Freigabe-Workflows und festen Sicherheitsregeln unterstützt.",
-      en: "A revenue management platform that monitors competitor hotel prices, analyses pricing history and supports pricing decisions with an AI copilot, approval workflows and hard safety rules.",
+      de: "Eine Revenue-Management-Plattform für das Hotel Karlsmühle bei Trier: Sie beobachtet Wettbewerbspreise von Hotels, analysiert Preisverläufe und unterstützt Preisentscheidungen mit einem KI-Copilot, Freigabe-Workflows und festen Sicherheitsregeln. Seit September 2026.",
+      en: "A revenue management platform built for Hotel Karlsmühle near Trier: it monitors competitor hotel prices, analyses pricing history and supports pricing decisions with an AI copilot, approval workflows and hard safety rules. Since September 2026.",
     },
     problem: {
       de: "Kleine und mittlere Hotels prüfen Wettbewerbspreise oft manuell und unregelmäßig. Automatische Preissysteme sind dagegen schwer nachvollziehbar – und ein falscher automatischer Preis kostet direkt Umsatz oder Vertrauen.",
@@ -153,10 +153,10 @@ export const projects = [
       de: "SaaS / Full-Stack / Mobile / KI-Integration",
       en: "SaaS / Full-Stack / Mobile / AI Integration",
     },
-    status: "mvp",
+    status: "live",
     statusNote: {
-      de: "Website, Web-App und MCP-Server sind live; die Manager-App Mizzz und die Team-App Timz sind im App Store (iOS) erhältlich; Mizzz, Timz und Orderz laufen bei Google Play im geschlossenen Test. Orderz Watch ist noch nicht veröffentlicht; der lokale Server ist in Entwicklung.",
-      en: "Website, web app and MCP server are live; the Mizzz manager app and the Timz staff app are available on the App Store (iOS); Mizzz, Timz and Orderz are in closed testing on Google Play. Orderz Watch is not yet published; the local server is in development.",
+      de: "In Produktion seit Dezember 2024, im Einsatz in zwei Restaurants mit rund 35 Nutzerinnen und Nutzern. Die Kern-Apps (Mizzz, Timz, Orderz) sind im Apple App Store und bei Google Play live. Orderz Watch ist noch nicht veröffentlicht; der lokale Offline-Server ist in Entwicklung.",
+      en: "In production since December 2024, running in two restaurants with around 35 users. Core apps (Mizzz, Timz, Orderz) are live on the Apple App Store and Google Play. Orderz Watch is not yet published, and the offline local server is in development.",
     },
     apps: [
       { name: "Mizzz – Restaurant Management", appStore: "https://apps.apple.com/app/id6836662195", googlePlayTest: "https://play.google.com/apps/testing/dev.nefrin.mizzz" },

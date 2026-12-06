@@ -53,7 +53,7 @@ export function generateKnowledgeFiles() {
 - Title: ${en(P.person.title)}
 - Tagline: "${en(P.person.headline)}"
 - Location: Trier, Germany
-- Current status: founder of Nefrin (an AI and software product studio) and, separately, works independently on B2B projects; open to B2B projects and to suitable AI / full-stack engineering roles in Germany.
+- Current status: self-employed Software & AI Engineer since April 2023, working on his own products and B2B projects; open to permanent employment in Germany as an AI or full-stack engineer, and to relocation within Germany.
 - Summary: ${en(P.person.intro)}
 - Languages: ${P.languages.map((l) => `${en(l.name)} (${en(l.level)})`).join(", ")}
 - Target roles: ${P.person.targetRoles.join(", ")}
@@ -143,8 +143,8 @@ export function buildIndex() {
 
   // Compact facts that are always in context (identity + project index).
   const core = [
-    `Khaled = ${P.person.name} (${P.person.fullName}), ${en(P.person.title)}, Trier, Germany. Founder of Nefrin (AI & software product studio) and also works independently on B2B projects; open to B2B projects and suitable AI / full-stack roles in Germany. Languages: German C1, English fluent, Dari/Persian native. Website khaledux.de; public contact kd.mohebi@gmail.com.`,
-    `Path in one line: originally from Afghanistan; studied architecture and construction → B.Sc. Computer Science, Avicenna University Kabul (2016–2020, thesis on AR in education) → ICPC national winner and ICPC World Finals 2021 coach, founder of Avitech → UI/UX designer 2015–2021 → Germany: German C1, mdh UX/UI continuing education 2025, THW volunteer → independent software & AI engineer since 2022, founder of Nefrin, ERA Generative & Agentic AI 2026.`,
+    `Khaled = ${P.person.name} (${P.person.fullName}), ${en(P.person.title)}, Trier, Germany. Self-employed since April 2023, working on his own products and B2B projects; open to permanent employment in Germany as an AI or full-stack engineer, and to relocation. Languages: German C1, English fluent, Dari/Persian native. Website khaledux.de; public contact kd.mohebi@gmail.com.`,
+    `Path in one line: originally from Afghanistan; studied architecture and construction → B.Sc. Computer Science, Avicenna University Kabul (2016–2020, thesis on AR in education) → ICPC national winner and ICPC World Finals 2021 coach, founder of Avitech → Android developer, then UI/UX designer, Moore Afghanistan (2018–2020) → Senior Software Developer & Team Lead, Microcis (2020–2023, remote from 2021) → Germany: German C1, mdh UX/UI continuing education 2025, THW volunteer → self-employed Software & AI Engineer since April 2023, ERA Generative & Agentic AI 2026.`,
     "Personal (confirmed): originally from Afghanistan, lives in Trier, Germany; born in August, a Leo (exact date private); engaged, not married yet (nothing about the partner is shared); about 180 cm; doesn't smoke. Interests: tech/AI, modern design, entrepreneurship, cars (Audi, Mercedes-Benz), gaming (PUBG, Zelda), fitness, Afghan and Iranian cuisine. Values: independence, building his own tech company, products with real value, continuous learning, a stable future for his family, work-life balance.",
     "Precision notes: KIS gets competitor prices from a hotel-price data API via an adapter (never describe it as scraping); KIS's channel-manager connection is only a sandbox simulator; the Mizzz MCP server is live (read tools only; confirmed menu writes built but disabled; no assistant connected in production yet); most of his Android apps are built but not yet published in app stores.",
     "Projects (status): " + projects.map((p) => `${p.name} – ${en(p.tagline)} [${STATUS[p.status].en}]`).join("; ") + ".",

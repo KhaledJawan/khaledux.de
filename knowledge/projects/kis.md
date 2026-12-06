@@ -7,7 +7,7 @@
 - Website: https://kis.mizzz.net
 - Source code: private
 - Khaled's role: Sole product concept, architecture, backend, frontend and AI engineering, product/UX design and deployment.
-- Summary: A revenue management platform that monitors competitor hotel prices, analyses pricing history and supports pricing decisions with an AI copilot, approval workflows and hard safety rules.
+- Summary: A revenue management platform built for Hotel Karlsmühle near Trier: it monitors competitor hotel prices, analyses pricing history and supports pricing decisions with an AI copilot, approval workflows and hard safety rules. Since September 2026.
 - Stack: Python, FastAPI, PostgreSQL, PostGIS, SQLAlchemy, Celery, Redis, Next.js, React, TypeScript, Tailwind CSS, ECharts, OpenAI API, Anthropic API, Docker, Cloudflare Tunnel
 
 ## KIS: problem and solution

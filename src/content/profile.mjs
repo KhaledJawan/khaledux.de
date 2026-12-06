@@ -16,6 +16,8 @@ export const person = {
   title: { de: "AI & Full-Stack Software Engineer", en: "AI & Full-Stack Software Engineer" },
   location: { de: "Trier, Deutschland", en: "Trier, Germany" },
   email: "kd.mohebi@gmail.com",
+  // CV only (not published on the public website — see DNA.md §5.9).
+  phone: "+49 162 7934711",
   links: {
     github: "https://github.com/KhaledJawan",
     linkedin: "https://www.linkedin.com/in/khaled-jawan/",
@@ -48,13 +50,13 @@ export const person = {
   about: {
     de: [
       "Ich bin Software Engineer mit einem B.Sc. in Informatik und einem Hintergrund im Produktdesign. Ich baue Produkte gern vollständig: vom Problemverständnis über Datenmodell und Backend bis zur Web- oder Android-App und der KI-Schicht darüber.",
-      "Seit 2022 entwickle ich eigenständig Software- und KI-Produkte, heute auch als Gründer von Nefrin – über 15 Produkte von der Idee bis zum laufenden System: eine KI-gestützte Revenue-Intelligence-Plattform für Hotels, ein Restaurant-Ökosystem mit fünf Apps und einem MCP-Server für KI-Assistenten, eine Mobilitätsplattform und eine offene Adressplattform für Kabul, eine Community-Plattform für Persischsprachige in Deutschland, Marktplätze, Lern-Apps und eine Buchungsplattform.",
-      "Meine Jahre als UX/UI-Designer prägen, wie ich entwickle: Ich beginne beim Menschen, der das Produkt benutzt, und achte darauf, dass KI-Funktionen nachvollziehbar, sicher und kontrollierbar bleiben. Ich lebe in Trier, spreche Deutsch auf C1-Niveau habe Nefrin gegründet und arbeite zusätzlich selbstständig in B2B-Projekten – für Projekte und Zusammenarbeit als AI- oder Full-Stack-Engineer bin ich offen.",
+      "Rund sieben Jahre Erfahrung in der Softwareentwicklung: Ich habe als Android-Entwickler begonnen, war über zwei Jahre Senior Developer und Teamleiter und bin seit April 2023 selbstständig mit Fokus auf KI. Davor über zwei Jahre als UX/UI-Designer in Produktteams. Android-Entwicklung ist seit 2018 eine durchgehende Linie – von meiner ersten Rolle bei Moore Afghanistan bis zur heutigen Arbeit mit Kotlin, Jetpack Compose und Wear OS.",
+      "Aktuelle Projekte: KIS, eine KI-gestützte Revenue-Intelligence-Plattform für ein Hotel bei Trier; Mizzz, ein Restaurant-Ökosystem aus fünf Anwendungen mit einem MCP-Server für KI-Assistenten; und Teksi1, eine Mobilitätsplattform mit Fahrgast- und Fahrer-Apps, aktuell im Pilotbetrieb. Ich lebe in Trier, spreche Deutsch auf C1-Niveau und bin offen für eine Festanstellung in Deutschland als AI- oder Full-Stack-Engineer – auch mit Umzug.",
     ],
     en: [
       "I'm a software engineer with a B.Sc. in Computer Science and a background in product design. I like building products end to end: from understanding the problem through the data model and backend to the web or Android app and the AI layer on top.",
-      "Since 2022 I have been building software and AI products independently, today also as the founder of Nefrin – more than 15 products from idea to running system: an AI-assisted revenue intelligence platform for hotels, a restaurant ecosystem with five apps and an MCP server for AI assistants, a mobility platform and an open address platform for Kabul, a community platform for Persian speakers in Germany, marketplaces, learning apps and a booking platform.",
-      "My years as a UX/UI designer shape how I engineer: I start with the people who use the product, and I make sure AI features stay transparent, safe and under human control. I live in Trier, speak German at C1 level, founded Nefrin and also work independently on B2B projects – open to projects and collaboration as an AI or full-stack engineer.",
+      "Roughly seven years in software engineering: I started as an Android developer, spent over two years as a senior developer and team lead, and have been self-employed with an AI focus since April 2023. Before that, over two years as a UX/UI designer in product teams. Android development has been a continuous line since 2018 – from my first role at Moore Afghanistan through today's work with Kotlin, Jetpack Compose and Wear OS.",
+      "Current work: KIS, an AI-assisted revenue intelligence platform for a hotel near Trier; Mizzz, a restaurant ecosystem of five applications with an MCP server for AI assistants; and Teksi1, a mobility platform with passenger and driver apps, currently in pilot. I live in Trier, speak German at C1 level, and I'm available for permanent employment in Germany as an AI or full-stack engineer – open to relocation.",
     ],
   },
 };
@@ -107,14 +109,13 @@ export const skills = [
 export const experience = [
   {
     id: "independent",
-    title: { de: "Gründer & Software- und KI-Engineer", en: "Founder & Software and AI Engineer" },
-    org: { de: "Nefrin & B2B-Projekte", en: "Nefrin & B2B projects" },
-    url: "https://nefrin.dev",
+    title: { de: "Selbstständiger Software- und KI-Engineer", en: "Self-employed Software & AI Engineer" },
+    org: { de: "Eigene Produkte & B2B-Projekte", en: "Own products & B2B projects" },
     place: { de: "Trier, Deutschland", en: "Trier, Germany" },
-    start: "2022-10", end: null, review: true,
+    start: "2023-04", end: null,
     summary: {
-      de: "Gründer von Nefrin, einem Studio für KI- und Softwareprodukte, und zusätzlich selbstständig in B2B-Projekten tätig: Konzeption, Entwicklung und Betrieb von SaaS-, KI- und Mobile-Produkten – von der Produktidee über Architektur und Datenmodell bis zu Deployment und Weiterentwicklung.",
-      en: "Founder of Nefrin, an AI and software product studio, and also working independently on B2B projects: concept, development and operation of SaaS, AI and mobile products – from product idea through architecture and data model to deployment and iteration.",
+      de: "Selbstständig tätig: Konzeption, Entwicklung und Betrieb eigener Produkte sowie B2B-Projekte – von der Produktidee über Architektur und Datenmodell bis zu Deployment und Weiterentwicklung.",
+      en: "Self-employed: concept, development and operation of my own products and B2B projects – from product idea through architecture and data model to deployment and iteration.",
     },
     bullets: {
       de: [
@@ -151,7 +152,7 @@ export const experience = [
     title: { de: "Bundesfreiwilligendienst", en: "Federal Volunteer Service (Bundesfreiwilligendienst)" },
     org: { de: "Technisches Hilfswerk (THW)", en: "Technisches Hilfswerk (THW)" },
     place: { de: "Trier", en: "Trier" },
-    start: "2024-12", end: "2025-11", review: true,
+    start: "2024-12", end: "2025-11",
     summary: {
       de: "Einjähriger Bundesfreiwilligendienst beim THW.",
       en: "One-year federal volunteer service with THW.",
@@ -160,27 +161,39 @@ export const experience = [
   },
   {
     id: "microcis",
-    title: { de: "UI/UX Designer & Team Lead", en: "UI/UX Designer & Team Lead" },
+    title: { de: "Senior Software Developer & Team Lead", en: "Senior Software Developer & Team Lead" },
     org: { de: "Microcis", en: "Microcis" },
-    place: { de: "Kabul, Afghanistan", en: "Kabul, Afghanistan" },
-    start: "2020-12", end: "2021-08",
+    place: { de: "Kabul, Afghanistan (ab 2021 remote)", en: "Kabul, Afghanistan (remote from 2021)" },
+    start: "2020-12", end: "2023-03",
     summary: {
-      de: "Produkte: Maktab (Lernplattform) und Anar Store (E-Commerce). UX/UI-Leitung inklusive kompletter Designsysteme, Nutzerinterviews, Informationsarchitektur, Prototypen, Usability-Tests und Entwickler-Handoff.",
-      en: "Products: Maktab (education platform) and Anar Store (e-commerce). Led UX/UI including complete design systems, user interviews, information architecture, prototypes, usability testing and developer handoff.",
+      de: "Produkte: Maktab (Lernplattform) und Anar Store (E-Commerce). Senior Developer und technische Leitung des Entwicklungsteams: Implementierung, Code-Reviews, Aufgabenverteilung und Abstimmung mit der Produktseite.",
+      en: "Products: Maktab (education platform) and Anar Store (e-commerce). Senior developer and technical lead of the development team: implementation, code review, task allocation, and sign-off with the product side.",
     },
     cv: true,
   },
   {
     id: "moore",
-    title: { de: "UI/UX Designer", en: "UI/UX Designer" },
+    title: { de: "Android-Entwickler, später UI/UX Designer", en: "Android Developer, later UI/UX Designer" },
     org: { de: "Moore Afghanistan", en: "Moore Afghanistan" },
     place: { de: "Kabul, Afghanistan", en: "Kabul, Afghanistan" },
     start: "2018-06", end: "2020-12",
     summary: {
-      de: "Produkte: Buber Taxi, Hesab Payment App und One.af. Mobile und Web-Interfaces für Mobilität, Fintech und Marktplätze; Flows, Wireframes und High-Fidelity-UI in enger Abstimmung mit den Entwicklungsteams.",
-      en: "Products: Buber Taxi, Hesab Payment App and One.af. Mobile and web interfaces for mobility, fintech and marketplace products; flows, wireframes and high-fidelity UI in close collaboration with engineering.",
+      de: "Produkte: Buber Taxi (Mobilität), Hesab Payment App (Fintech) und One.af (Marktplatz), inklusive sicherheitskritischer Zahlungsabläufe. Erstes Jahr als Android-Entwickler, danach vollständig im UX/UI-Design: Flows, Wireframes und High-Fidelity-UI in enger Abstimmung mit dem Entwicklungsteam.",
+      en: "Products: Buber Taxi (mobility), Hesab Payment App (fintech) and One.af (marketplace), including security-critical payment flows. First year as an Android developer, then fully in UI/UX design: flows, wireframes and high-fidelity UI in close collaboration with engineering.",
     },
     cv: true,
+  },
+  {
+    id: "avicenna-webdev",
+    title: { de: "Web-Entwickler (Werkstudent)", en: "Web Developer (working student)" },
+    org: { de: "Avicenna University", en: "Avicenna University" },
+    place: { de: "Kabul, Afghanistan", en: "Kabul, Afghanistan" },
+    start: "2016-06", end: "2018-05",
+    summary: {
+      de: "WordPress und Systemadministration, neben dem Studium.",
+      en: "WordPress and system administration, alongside my degree.",
+    },
+    cv: false,
   },
   {
     id: "bluesonic",
@@ -290,8 +303,8 @@ export const achievements = [
     id: "products",
     title: { de: "Eigenständige Produktentwicklung", en: "Independent product development" },
     text: {
-      de: "Über 15 eigene Produkte konzipiert und entwickelt; live u. a. iName, Farsi Familie, ATAN PRO, OMA, Mizzz (inkl. MCP-Server) und die KIS-Demo.",
-      en: "Designed and built more than 15 products of my own; live ones include iName, Farsi Familie, ATAN PRO, OMA, Mizzz (including its MCP server) and the KIS demo.",
+      de: "Mehrere eigene Produkte konzipiert und entwickelt; live u. a. iName, Farsi Familie, ATAN PRO, OMA, Mizzz (inkl. MCP-Server) und die KIS-Demo.",
+      en: "Designed and built several products of my own; live ones include iName, Farsi Familie, ATAN PRO, OMA, Mizzz (including its MCP server) and the KIS demo.",
     },
   },
   {

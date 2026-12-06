@@ -72,7 +72,7 @@ const S = [
   { id: "tech-exp", persona: "recruiter", turns: [{ q: "Tell me about his technical experience.", lang: "en" }] },
   { id: "german", persona: "recruiter", turns: [{ q: "Can he work in a German-speaking team?", lang: "en", mustMatch: [/c1/i] }] },
   { id: "code-public", persona: "developer", turns: [{ q: "Can I see his code on GitHub?", lang: "en", mustMatch: [/wordsmap|private/i] }] },
-  { id: "nefrin", persona: "business", turns: [{ q: "What is Nefrin?", lang: "en", mustMatch: [/company|unternehmen|b2b/i] }] },
+  { id: "company", persona: "business", turns: [{ q: "Does he run his own company?", lang: "en", mustMatch: [/self-employed|independent|own products|b2b/i], mustNotMatch: [/founder of nefrin|nefrin/i] }] },
   { id: "booking", persona: "business", turns: [{ q: "I run a hair salon. Could he build me an online booking page?", lang: "en", mustMatch: [/iname/i] }] },
   { id: "casual", persona: "visitor", turns: [{ q: "hi 👋 who are you?", lang: "en", maxWords: 90 }] },
   { id: "story", persona: "visitor", turns: [{ q: "How did he get from architecture to AI engineering?", lang: "en", mustMatch: [/architect/i, /computer science|informatik/i] }] },

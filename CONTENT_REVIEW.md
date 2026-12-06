@@ -8,15 +8,16 @@ Legend: ✅ verified · ⚠️ needs confirmation · ❌ contradicts the evidenc
 
 | Item | Shown as | Evidence / question |
 |---|---|---|
-| Founder & Software and AI Engineer, Nefrin & B2B projects | since **10/2022** | ⚠️ You confirmed you are the founder of Nefrin and also work independently on B2B projects. The start date 10/2022 comes from the old site's freelance role. When was Nefrin founded? Should the site link to Nefrin's website (e.g. nefrin.dev / nefrin.de)? |
-| THW volunteer | **2026 – present** (month unknown, shown as "2026") | ⚠️ Start month? |
-| THW Bundesfreiwilligendienst | 12/2024 – 11/2025, Trier | ⚠️ Location "Trier" assumed. Correct? |
+| Self-employed Software & AI Engineer, own products & B2B projects | since **04/2023** | ✅ Resolved 2026-12-06: Khaled confirmed independent (not "Nefrin"); all mentions of Nefrin as an employer/studio/company removed site-wide (about text, CV, hero line, chat knowledge). Start date corrected 10/2022 → 04/2023. |
+| THW volunteer | **2026 – present** (month unknown, shown as "2026") | ⚠️ Start month? (still unconfirmed) |
+| THW Bundesfreiwilligendienst | 12/2024 – 11/2025, Trier | ✅ Resolved 2026-12-06: Khaled confirmed "THW Trier" directly. |
 | ERA: Generative AI & Agentic AI | "2026" | ⚠️ Exact dates and full name of the provider ("ERA")? Is it completed or ongoing? The topics listed (LLM apps, prompt engineering, RAG, agents/tool calling, MCP, LangChain, workflow automation) come from your brief. Please confirm they match the curriculum. |
 | mdh UX/UI Weiterbildung | 07/2025 – 12/2025 | ✅ from brief (old site said "continuing"; now marked completed). |
 | TASI Academy, German up to C1 | 11/2023 – 07/2025 | ✅ from old site. Do you have the C1 certificate (telc/Goethe)? If yes, name it. |
 | B.Sc. Computer Science, Avicenna University | 04/2016 – 02/2020, thesis "Augmented Reality in Education" | ✅ dates from old site, thesis from brief. |
-| Microcis (UI/UX Designer & Team Lead) | 12/2020 – 08/2021 | ✅ from old site. Kept for a complete timeline. |
-| Moore Afghanistan (UI/UX Designer) | 06/2018 – 12/2020 | ✅ from old site. |
+| Microcis (Senior Software Developer & Team Lead) | 12/2020 – 03/2023, remote from 2021 | ✅ Resolved 2026-12-06: Khaled corrected the role (was shown as UI/UX Designer & Team Lead) and the end date (was 08/2021). This closes the gap between Microcis and the self-employed role — no gaps, no overlaps in the timeline. Products: Maktab, Anar Store. |
+| Moore Afghanistan (Android Developer, later UI/UX Designer) | 06/2018 – 12/2020 | ✅ Resolved 2026-12-06: Khaled confirmed the first year was as an Android developer, then fully UI/UX design — this is now stated explicitly (Android experience is continuous since 2018). |
+| Web Developer (working student), Avicenna University | 06/2016 – 05/2018 | ✅ New, added 2026-12-06 from Khaled's brief: WordPress and system administration, alongside his degree. Website only, not in the CVs (space), same convention as BlueSonic. |
 | BlueSonic (Graphic & UI Designer) | 07/2015 – 05/2016 | ✅ from old site. On the website only, not in the CVs (space). |
 | Google UX Design Certificate | Google – Foundations of UX Design (2025) | ✅ Confirmed by your own CV. |
 | Meta Front-End Development Certificate | Meta – Front-End Development (2025) | ✅ Confirmed by your own CV; now shown. |
@@ -28,15 +29,15 @@ Legend: ✅ verified · ⚠️ needs confirmation · ❌ contradicts the evidenc
 | Item | Question |
 |---|---|
 | 1st place, national ICPC contest Afghanistan | ⚠️ Year, official contest name (e.g. "ICPC Afghanistan National Programming Contest"), and were you a contestant or a coach? |
-| ICPC World Finals Moscow 2021, Team Coach | ✅ Old site: "Coached the first Afghanistan university team at the ICPC World Finals in Moscow, Oct 2021". Please confirm that "first Afghan university team" is accurate. |
+| ICPC World Finals Moscow 2021, Team Coach | ✅ Confirmed 2026-12-06 by Khaled: "the first Afghan university team to reach the finals." |
 | Founder of Avitech | ⚠️ What is/was Avitech (company, student club, startup)? Years? Website? Currently shown as "a technology and software development initiative". |
 
 ## Projects
 
 | Project | Status shown | Evidence | Open questions |
 |---|---|---|---|
-| KIS | **MVP** | Live at kis.mizzz.net (login page); code: FastAPI/Next.js; autopilot, approval center, safety engine and AI copilot implemented; the channel manager is only a **sandbox simulator**; competitor data defaults to **test data**. | ❌ Your brief lists "Channel Manager integration" as a capability. It's shown under *planned*. The live login page is branded with a specific hotel's name. That name is **not** used on the portfolio; tell me if you want to name the hotel as a pilot partner. No public screenshot, so an architecture diagram is used instead. |
-| Mizzz | **MVP** | mizzz.net live; Supabase + Next.js; Rust/Tauri local server (macOS stages 1–6 of 7 done). | ❌ **No MCP server exists in the code** (Supabase MCP was only used as a dev tool). "MCP server integration" and "AI-powered access to restaurant data" are shown as *planned*. Full inventory is not built yet (per-item stock counters are). Team/working hours exist as tables for the mobile app; that code wasn't reviewed. |
+| KIS | **MVP** | Live at kis.mizzz.net (login page); code: FastAPI/Next.js; autopilot, approval center, safety engine and AI copilot implemented; the channel manager is only a **sandbox simulator**; competitor data defaults to **test data**. | ✅ Resolved 2026-12-06: Khaled confirmed the pilot partner is **Hotel Karlsmühle** (near Trier) and authorized naming it on the site. Start date added: since September 2026. Channel-manager integration remains *planned* (unchanged). |
+| Mizzz | **Live** (was MVP) | mizzz.net live; Supabase + Next.js; Rust/Tauri local server (macOS stages 1–6 of 7 done). MCP server confirmed live at mcp.mizzz.net (see below). | ✅ Resolved 2026-12-06: Khaled confirmed production facts: in use since December 2024, in production in two restaurants with ~35 users, and the core apps (Mizzz, Timz, Orderz) are now **live** on the Apple App Store and Google Play. **Open question:** this reverses the 30 Nov 2026 finding that Google Play was in closed testing — please send the current production Play Store listing URLs so the site's download links (currently pointing at `/apps/testing/dev.nefrin.*` internal test-track URLs) can be updated. |
 | Teksi1 | **MVP** | teksi1.com live; Android driver app v1.0 (Kotlin/Compose/Supabase); payments, wallet and driver approval are demo. | ❌ Your brief says "commission-free business model", but the project documentation describes a commission model. The portfolio doesn't mention commission. Which is correct? Is the rider app public (Play Store link)? |
 | Open Map Afghanistan | **MVP** | oma.teksi1.com live ("live test environment"); README: "OpenStreetMap roads of Kabul, imported 2026-10-29 (34,396 segments)". | ✅ Segment count verified (34,396, OSM/ODbL). "Road segment classification" from your brief is not explicitly shown. Add it if implemented. |
 | WordsMap | **Live** | Public repo github.com/KhaledJawan/words-map; README lists Google Play `com.merlinict.wordmap` and App Store `dev.nefrin.wordsmap`; Kotlin/Compose Multiplatform; "3,600+ words". | ⚠️ **wordsmap.nefrin.dev has no DNS record (site unreachable)**, so the website link is omitted and the GitHub link is shown instead. Please confirm the store listings are live and send the store URLs. Your brief says "native Android/Kotlin"; the repo is Kotlin Multiplatform (Android + iOS), and the old site said Flutter (earlier version). |
@@ -86,3 +87,13 @@ Reviewed all repositories in your GitHub account. **Added**: Miz AI, Mizzz Mini,
 
 ## Update – December 2026
 Farsi Führerschein was removed from the portfolio and the assistant at Khaled's request (the app may be updated or unpublished). The old case-study URLs redirect to the project list.
+
+## Update – 2026-12-06: seniority, timeline and identity correction
+Khaled sent a full ground-truth brief to keep the website, both CVs and LinkedIn consistent for recruiters. Applied:
+- Removed every mention of "Nefrin" as an employer/studio/company (about text, CV title and profile line, hero tagline, footer-adjacent chat knowledge, FAQ, story, personal values). He is self-employed, not a founder of a named company.
+- Timeline corrected to be gap-free and overlap-free: self-employed since **04/2023** (was 10/2022); Microcis recast as **Senior Software Developer & Team Lead**, **12/2020–03/2023** remote from 2021 (was "UI/UX Designer & Team Lead", ending 08/2021); Moore Afghanistan now states the first year was as an **Android developer** before UX/UI design; added a new **Web Developer (working student), Avicenna University, 06/2016–05/2018** entry (website only, per the BlueSonic convention).
+- Removed the "15+ / more than 15 products" claim everywhere (about text, achievements, FAQ, story) — replaced with the three named projects plus "several/many" where a list is still useful, no count.
+- Added **+49 162 7934711** to both CV PDFs only (not the public website — see DNA.md §5.9), per Khaled's explicit instruction.
+- **Not added anywhere** (site, CVs or chat), per DNA §5.7 (no non-tech jobs) and Khaled's own fallback instruction: Federal Voluntary Service / THW volunteering stays exactly where it already was (Volunteering section of the CV and website, since civil protection isn't hospitality); the new fact about part-time event planning at Hotel Nells Park was intentionally **left out entirely**, since it's a hospitality job and DNA §5.7 already excludes those from the engineering-facing site, CVs and chat.
+- **Still residual, not fixed (flagging, not a content decision):** the Google Play test-track URLs in `projects.mjs` (`dev.nefrin.mizzz`, `dev.nefrin.timz`, `dev.nefrin.orderz`, `dev.nefrin.teksi`, `dev.nefrin.teksi1`) and the Creator Page project's live domain (`meta.nefrin.dev`) still contain "nefrin" — these are real Android package IDs and a real hosting domain, not editable from site content without changing the actual published app/domain.
+- Mizzz status bumped MVP → Live given confirmed production use; see the open question above about the Play Store URLs.

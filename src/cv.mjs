@@ -29,10 +29,10 @@ const edu = (id) => P.education.find((e) => e.id === id);
 // ---------------------------------------------------------------- CV text (facts only)
 const C = {
   en: {
-    title: "AI & Full-Stack Software Engineer | Founder of Nefrin",
+    title: "AI & Full-Stack Software Engineer",
     location: "Trier, Germany",
     h: { profile: "Profile", skills: "Core Skills", experience: "Professional Experience", education: "Education", certs: "Certificates", cp: "Competitive Programming", volunteer: "Volunteering", languages: "Languages", strengths: "Strengths", products: "Selected Products", furtherEdu: "Continuing Education" },
-    profile: "Software engineer with a Computer Science degree and a product design background, building complete digital products – from data model and backend to web and Android apps and the AI layer on top. Experienced with LLM integration, AI agents and tool calling, RAG and MCP, Python/FastAPI, Next.js/TypeScript, Kotlin/Jetpack Compose and Supabase/PostgreSQL. Founder of Nefrin and available for B2B projects. German C1.",
+    profile: "Software engineer with a Computer Science degree and a product design background, building complete digital products – from data model and backend to web and Android apps and the AI layer on top. Experienced with LLM integration, AI agents and tool calling, RAG and MCP, Python/FastAPI, Next.js/TypeScript, Kotlin/Jetpack Compose and Supabase/PostgreSQL. Self-employed since 2023, open to permanent roles in Germany. German C1.",
     skills: [
       ["AI", "LLM integration (OpenAI, Anthropic, Gemini), AI agents & tool calling, RAG, MCP, structured outputs, AI workflow automation"],
       ["Backend", "Python, FastAPI, Node.js, REST APIs, authentication & authorisation, Celery/Redis"],
@@ -41,19 +41,19 @@ const C = {
       ["Data & Infra", "PostgreSQL, PostGIS, Supabase, SQLite, Redis, Docker, CI/CD, Vercel, Cloudflare"],
       ["Design", "UX/UI, Figma, Adobe Creative Suite, design systems, prototyping, UX research"],
     ],
-    nefrin: [
+    independent: [
       "Design, build and run SaaS, AI and mobile products end to end – product idea, architecture, data model, backend, web and Android apps, deployment.",
       "Integrate LLMs into real workflows: tool calling with strict schemas, grounding validation, human approval steps and MCP access to business data.",
       "Write a project DNA before development to keep vision, architecture, design and implementation consistent.",
     ],
     productsList: [
-      ["Mizzz — Restaurant Platform & App Ecosystem", "Supabase backend for web apps and native Android apps (management, staff, floor service, Wear OS); live MCP server with its own OAuth 2.1 server that lets ChatGPT and Claude read restaurant data with the owner's permissions; offline local server in Rust."],
-      ["KIS — AI Hotel Revenue Intelligence (MVP)", "FastAPI, PostgreSQL and Next.js; AI copilot built on a tool registry with grounding validation; autopilot with approval center, rollback and a pricing safety engine."],
-      ["Teksi1 — Mobility Platform for Afghanistan", "Native Android rider and driver apps (Kotlin, Compose, Google Maps) on a shared Supabase backend; admin dashboard with two-factor sign-in."],
+      ["Mizzz — restaurant ecosystem of five applications", "Next.js platform, four Android apps (Kotlin, Jetpack Compose, Wear OS), a local offline server, and an MCP server that lets ChatGPT and Claude reach operational data under row-level-security permissions. Since December 2024. In production in two restaurants, around 35 users. Live on the Apple App Store and Google Play."],
+      ["KIS — revenue-intelligence platform, Hotel Karlsmühle (near Trier)", "Python/FastAPI, PostgreSQL/PostGIS, SQLAlchemy, Celery/Redis. Continuous competitor rate monitoring and an AI copilot with an approval workflow: the model proposes pricing decisions and is never permitted to execute them. Since September 2026."],
+      ["Teksi1 — mobility platform", "Passenger and driver apps (Kotlin, Jetpack Compose, Hilt), Google Maps, Supabase, admin dashboard, trilingual. Currently in pilot."],
       ["Farsi Familie, iName, OMA, ATAN PRO — live platforms", "Next.js, Supabase/PostGIS and Cloudflare Workers with row-level security, versioned APIs and tested tenant isolation."],
     ],
-    microcis: ["Led UX/UI design and built complete design systems.", "Created user flows, wireframes and high-fidelity UI; ran iterative usability improvements.", "Worked closely with developers for pixel-perfect implementation."],
-    moore: ["Designed mobile and web interfaces for mobility, fintech and marketplace products.", "Produced flows, wireframes and high-fidelity UI over multiple iteration rounds with engineering."],
+    microcis: ["Senior developer and technical lead of the development team.", "Implementation, code review and task allocation; sign-off with the product side.", "Remote from 2021."],
+    moore: ["First year as an Android developer (Kotlin/Java), then fully in UI/UX design.", "Mobile and web interfaces for mobility, fintech and marketplace products, including security-critical payment flows."],
     productsLabel: "Products",
     microcisProducts: "Maktab (education platform) & Anar Store (e-commerce)",
     mooreProducts: "Buber Taxi, Hesab Payment App, One.af",
@@ -63,10 +63,10 @@ const C = {
     languages: [["German", "C1"], ["English", "Fluent"], ["Dari / Persian", "Native"]],
   },
   de: {
-    title: "AI & Full-Stack Software Engineer | Gründer von Nefrin",
+    title: "AI & Full-Stack Software Engineer",
     location: "Trier, Deutschland",
     h: { profile: "Profil", skills: "Kernkompetenzen", experience: "Berufserfahrung", education: "Ausbildung", certs: "Zertifikate", cp: "Programmierwettbewerbe", volunteer: "Ehrenamt", languages: "Sprachen", strengths: "Stärken", products: "Ausgewählte Produkte", furtherEdu: "Weiterbildung" },
-    profile: "Software Engineer mit Informatikstudium und Hintergrund im Produktdesign. Ich entwickle digitale Produkte vollständig – vom Datenmodell über Backend, Web- und Android-Apps bis zur KI-Schicht. Erfahrung mit LLM-Integration, KI-Agenten und Tool Calling, RAG und MCP, Python/FastAPI, Next.js/TypeScript, Kotlin/Jetpack Compose und Supabase/PostgreSQL. Gründer von Nefrin und offen für B2B-Projekte. Deutsch C1.",
+    profile: "Software Engineer mit Informatikstudium und Hintergrund im Produktdesign. Ich entwickle digitale Produkte vollständig – vom Datenmodell über Backend, Web- und Android-Apps bis zur KI-Schicht. Erfahrung mit LLM-Integration, KI-Agenten und Tool Calling, RAG und MCP, Python/FastAPI, Next.js/TypeScript, Kotlin/Jetpack Compose und Supabase/PostgreSQL. Selbstständig seit 2023, offen für eine Festanstellung in Deutschland. Deutsch C1.",
     skills: [
       ["KI", "LLM-Integration (OpenAI, Anthropic, Gemini), KI-Agenten & Tool Calling, RAG, MCP, Structured Outputs, KI-Workflow-Automatisierung"],
       ["Backend", "Python, FastAPI, Node.js, REST-APIs, Authentifizierung & Autorisierung, Celery/Redis"],
@@ -75,19 +75,19 @@ const C = {
       ["Daten & Infra", "PostgreSQL, PostGIS, Supabase, SQLite, Redis, Docker, CI/CD, Vercel, Cloudflare"],
       ["Design", "UX/UI, Figma, Adobe Creative Suite, Designsysteme, Prototyping, UX-Research"],
     ],
-    nefrin: [
+    independent: [
       "Konzeption, Entwicklung und Betrieb von SaaS-, KI- und Mobile-Produkten – von Produktidee, Architektur und Datenmodell über Backend, Web- und Android-Apps bis zum Deployment.",
       "Integration von LLMs in echte Abläufe: Tool Calling mit strikten Schemas, Grounding-Validierung, menschliche Freigaben und MCP-Zugriff auf Geschäftsdaten.",
       "Vor jeder Entwicklung eine Projekt-DNA, die Vision, Architektur, Design und Umsetzung konsistent hält.",
     ],
     productsList: [
-      ["Mizzz — Restaurant-Plattform & App-Ökosystem", "Supabase-Backend für Web-Apps und native Android-Apps (Management, Team, Service, Wear OS); Live-MCP-Server mit eigenem OAuth-2.1-Server, über den ChatGPT und Claude Restaurantdaten mit den Rechten des Inhabers lesen; lokaler Offline-Server in Rust."],
-      ["KIS — KI-gestützte Revenue Intelligence für Hotels (MVP)", "FastAPI, PostgreSQL und Next.js; KI-Copilot auf einem Tool-Registry mit Grounding-Validierung; Autopilot mit Freigabe-Center, Rollback und Pricing-Safety-Engine."],
-      ["Teksi1 — Mobilitätsplattform für Afghanistan", "Native Android-Apps für Fahrgäste und Fahrer (Kotlin, Compose, Google Maps) auf gemeinsamem Supabase-Backend; Admin-Dashboard mit Zwei-Faktor-Anmeldung."],
+      ["Mizzz — Restaurant-Ökosystem aus fünf Anwendungen", "Next.js-Plattform, vier Android-Apps (Kotlin, Jetpack Compose, Wear OS), ein lokaler Offline-Server und ein MCP-Server, über den ChatGPT und Claude unter Row-Level-Security-Rechten auf Betriebsdaten zugreifen. Seit Dezember 2024. In Produktion in zwei Restaurants, rund 35 Nutzerinnen und Nutzern. Live im Apple App Store und bei Google Play."],
+      ["KIS — Revenue-Intelligence-Plattform, Hotel Karlsmühle (bei Trier)", "Python/FastAPI, PostgreSQL/PostGIS, SQLAlchemy, Celery/Redis. Laufende Beobachtung der Wettbewerbspreise und ein KI-Copilot mit Freigabe-Workflow: Das Modell schlägt Preisentscheidungen vor, darf sie aber nie selbst ausführen. Seit September 2026."],
+      ["Teksi1 — Mobilitätsplattform", "Fahrgast- und Fahrer-Apps (Kotlin, Jetpack Compose, Hilt), Google Maps, Supabase, Admin-Dashboard, dreisprachig. Aktuell im Pilotbetrieb."],
       ["Farsi Familie, iName, OMA, ATAN PRO — Live-Plattformen", "Next.js, Supabase/PostGIS und Cloudflare Workers mit Row-Level-Security, versionierten APIs und getesteter Mandantenisolation."],
     ],
-    microcis: ["UX/UI-Leitung und Aufbau kompletter Designsysteme.", "User Flows, Wireframes und High-Fidelity-UI; iterative Verbesserung der Usability.", "Enge Zusammenarbeit mit der Entwicklung für eine pixelgenaue Umsetzung."],
-    moore: ["Mobile und Web-Interfaces für Mobilität, Fintech und Marktplätze.", "Flows, Wireframes und High-Fidelity-UI in mehreren Iterationen mit dem Engineering-Team."],
+    microcis: ["Senior Developer und technische Leitung des Entwicklungsteams.", "Implementierung, Code-Reviews und Aufgabenverteilung; Abstimmung mit der Produktseite.", "Ab 2021 remote."],
+    moore: ["Erstes Jahr als Android-Entwickler (Kotlin/Java), danach vollständig im UX/UI-Design.", "Mobile und Web-Interfaces für Mobilität, Fintech und Marktplätze, inklusive sicherheitskritischer Zahlungsabläufe."],
     productsLabel: "Produkte",
     microcisProducts: "Maktab (Lernplattform) & Anar Store (E-Commerce)",
     mooreProducts: "Buber Taxi, Hesab Payment App, One.af",
@@ -105,6 +105,7 @@ const ICON = {
   link: '<svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
   web: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
   code: '<svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4"/></svg>',
+  phone: '<svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1Z"/></svg>',
 };
 
 function cvHtml(l) {
@@ -152,6 +153,7 @@ li { margin: 0 0 2px; }
   <ul class="contact">
     <li>${ICON.pin}${esc(c.location)}</li>
     <li>${ICON.mail}<a href="mailto:${P.person.email}">${P.person.email}</a></li>
+    <li>${ICON.phone}<a href="tel:${P.person.phone.replace(/\s/g, "")}">${esc(P.person.phone)}</a></li>
     <li>${ICON.link}<a href="${P.person.links.linkedin}">linkedin.com/in/khaled-jawan</a></li>
     <li>${ICON.code}<a href="${P.person.links.github}">github.com/KhaledJawan</a></li>
     <li>${ICON.web}<a href="${P.SITE_URL}">www.khaledux.de</a></li>
@@ -163,7 +165,7 @@ li { margin: 0 0 2px; }
 <section class="skills"><h2>${c.h.skills}</h2><div class="indent">${c.skills.map(([k, v]) => `<p><b>${esc(k)}:</b> ${esc(v)}</p>`).join("")}</div></section>
 
 <section><h2>${c.h.experience}</h2>
-  <div class="item">${role(t(n.title, l), "Nefrin & B2B", "", range(n, l))}${ul(c.nefrin.map(esc))}</div>
+  <div class="item">${role(t(n.title, l), t(n.org, l), "", range(n, l))}${ul(c.independent.map(esc))}</div>
   <p class="sub">${c.h.products}</p>
   ${c.productsList.map(([name, text]) => `<div class="item"><p class="prod indent">${esc(name)}</p>${ul([esc(text)])}</div>`).join("")}
   <div class="item">${role(t(mi.title, l), "Microcis", "Kabul", range(mi, l))}<p class="indent"><b>${c.productsLabel}:</b> ${esc(c.microcisProducts)}</p>${ul(c.microcis.map(esc))}</div>
